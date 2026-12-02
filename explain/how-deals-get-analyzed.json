@@ -1,0 +1,316 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW DEALS GET ANALYZED",
+ "hook": {
+  "text": "Is it a *good deal?*",
+  "sub": "How most people find out."
+ },
+ "post_title": "How most people analyze a rental deal, and where it goes wrong.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "LISTING",
+   "SHEET",
+   "AI CHAT",
+   "GAPS",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "lst",
+    "kind": "listing",
+    "x": 540,
+    "y": 1070,
+    "s": 1.3,
+    "off": "chat",
+    "rows": [
+     {
+      "label": "PRICE",
+      "on": "r1",
+      "mark": "check"
+     },
+     {
+      "label": "RENT",
+      "on": "r2",
+      "mark": "q"
+     },
+     {
+      "label": "TAXES",
+      "on": "r3",
+      "mark": "q"
+     },
+     {
+      "label": "INSURANCE",
+      "on": "r4",
+      "mark": "q"
+     }
+    ],
+    "moves": [
+     {
+      "on": "sh",
+      "x": 250,
+      "y": 1250,
+      "s": 0.75
+     }
+    ]
+   },
+   {
+    "id": "qm",
+    "kind": "qmark",
+    "x": 870,
+    "y": 640,
+    "s": 1.0,
+    "on": "hk",
+    "off": "r2"
+   },
+   {
+    "id": "sheet",
+    "kind": "sheet",
+    "x": 750,
+    "y": 1170,
+    "s": 1.15,
+    "on": "sh",
+    "off": "chat",
+    "fills": [
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "error": "err"
+   },
+   {
+    "id": "scr1",
+    "kind": "scraps",
+    "on": "f1",
+    "off": "chat",
+    "from": [
+     290,
+     1180
+    ],
+    "to": [
+     740,
+     1080
+    ],
+    "text": "$"
+   },
+   {
+    "id": "scr2",
+    "kind": "scraps",
+    "on": "f2",
+    "off": "chat",
+    "from": [
+     290,
+     1240
+    ],
+    "to": [
+     740,
+     1140
+    ],
+    "text": "?"
+   },
+   {
+    "id": "chat",
+    "kind": "chat",
+    "x": 540,
+    "y": 1045,
+    "s": 1.25,
+    "on": "chat",
+    "off": "clk",
+    "bubbles": [
+     {
+      "side": "user",
+      "text": "Is this a good deal?",
+      "on": "chat"
+     },
+     {
+      "side": "bot",
+      "text": "Great deal!",
+      "on": "b1"
+     },
+     {
+      "side": "user",
+      "text": "Are you sure?",
+      "on": "b2"
+     },
+     {
+      "side": "bot",
+      "text": "Hmm... maybe not.",
+      "on": "b3"
+     }
+    ],
+    "guess": "b4"
+   },
+   {
+    "id": "clk",
+    "kind": "clock",
+    "x": 270,
+    "y": 1270,
+    "s": 1.2,
+    "on": "clk",
+    "off": "ph"
+   },
+   {
+    "id": "miss",
+    "kind": "checklist",
+    "x": 770,
+    "y": 1180,
+    "s": 1.2,
+    "on": "clk",
+    "off": "ph",
+    "title": "MISSED?",
+    "rows": [
+     {
+      "label": "Vacancy",
+      "on": "x1"
+     },
+     {
+      "label": "Big repairs",
+      "on": "x2"
+     },
+     {
+      "label": "Numbers you trust",
+      "on": "x3"
+     }
+    ]
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 720,
+    "y": 985,
+    "s": 1.2,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "analysis",
+      "on": "ph"
+     },
+     {
+      "img": "strategies",
+      "on": "s3"
+     },
+     {
+      "img": "aitake",
+      "on": "s5"
+     }
+    ],
+    "sparkle": "s4"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 640,
+    "s": 1.1,
+    "on": "ph",
+    "text": "ONE\nSTEP"
+   },
+   {
+    "id": "pin",
+    "kind": "addressbar",
+    "x": 250,
+    "y": 1220,
+    "s": 1.0,
+    "on": "s1",
+    "text": "123 Any St"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "You found a rental on Zillow. Is it a *good* deal? Here's how most people figure it out.",
+     "do": [
+      "hk~good"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "The listing shows the *price*. But not the *rent* you'll get, the real *taxes*, or *insurance*.",
+     "do": [
+      "r1~price",
+      "r2~rent",
+      "r3~taxes",
+      "r4~insurance"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "So you open a *spreadsheet*. Copy the price. Google the *rent*. Guess the *repairs*. Then one broken *formula*, and it's all wrong.",
+     "do": [
+      "sh~spreadsheet",
+      "f1~copy",
+      "f2~rent",
+      "f3~repairs",
+      "err~formula"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "Or you paste it into an AI *chatbot*. It sounds *sure* of itself. But ask *twice*, and you might get *two* different answers. And it may be *guessing* the rent.",
+     "do": [
+      "chat~chatbot",
+      "b1~sure",
+      "b2~twice",
+      "b3~two",
+      "b4~guessing"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "Add it up: a lot of *time* per deal, missed costs like *vacancy* and *repairs*, and numbers you can't fully *trust*.",
+     "do": [
+      "clk~time",
+      "x1~vacancy",
+      "x2~repairs",
+      "x3~trust"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 4,
+   "lines": [
+    {
+     "voice": "DealCaddie does it in one step. Paste an *address*, and get a rent estimate, cash flow for *six* strategies, a deal *score*, and an AI *take*.",
+     "do": [
+      "ph~dealcaddie",
+      "s1~address",
+      "s3~six",
+      "s4~score",
+      "s5~take"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Run any listing through DealCaddie. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "How most people analyze a rental deal:\n\n1. Find it on a listing site. You get the price, but not the rent, the real taxes or insurance.\n2. Build a spreadsheet. Copy, Google, guess, and hope no formula breaks.\n3. Paste it into an AI chatbot. It sounds sure, but ask twice and you can get two different answers, and it may be guessing the rent.\n\nThe result: a lot of time per deal, missed costs like vacancy and big repairs, and numbers you can't fully trust.\n\nDealCaddie does it in one step: paste an address and get a rent estimate, cash flow for 6 strategies, a deal score and an AI take.\n\n#realestateinvesting #rentalproperty #dealanalysis #realestatetips"
+}

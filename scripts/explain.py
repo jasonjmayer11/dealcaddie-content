@@ -1338,7 +1338,19 @@ def cartoon_frame(now):
         place(f, plate, CX, cy_ - 22); place(f, cap, CX, cy_)
     return f
 
+SKETCH = None
+if M.get("style") == "sketch":
+    import sketch as _sk
+    SKETCH = _sk.make({"W": W, "H": H, "M": M, "since": since, "place": place, "ROOT": ROOT, "ease_out": ease_out, "ease_in_out": ease_in_out,
+                       "F_HEAD": F_HEAD, "F_SEMI": F_SEMI, "LEADIN": LEADIN, "scenes": scenes, "now": 0})
+
 def frame(now):
+    if SKETCH is not None:
+        e0 = scenes[-1]["_t0"] - 0.15 if scenes[-1].get("end") else 1e9
+        if now < e0: return SKETCH(now).convert("RGB")
+        s_ = now - e0; e = end_frame(now)
+        if s_ < 0.5: e = Image.blend(SKETCH(e0 - 0.01), e, ease_in_out(s_ / 0.5))
+        return e.convert("RGB")
     if M.get("style") == "cartoon" and not (scenes[-1].get("end") and now >= scenes[-1]["_t0"] - 0.15):
         f = cartoon_frame(now)
         if scenes[-1].get("end") and now >= scenes[-1]["_t0"] - 0.65:
