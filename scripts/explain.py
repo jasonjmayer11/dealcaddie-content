@@ -887,8 +887,8 @@ def cloud(im, x, y, s):
 
 def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 160), hair_style="short", hold=None, jump=0.0, pants=(52, 64, 110)):
     """Modern flat-illustration character: ~8 heads tall, long tapered limbs, two-tone shading, simple face."""
-    w = int(h * .62); hh = int(h * 1.03); im = _canvas(w, hh); g = ImageDraw.Draw(im); k = SS
-    cx = w / 2; top = h * .02
+    w = int(h * .66); hh = int(h * 1.2); im = _canvas(w, hh); g = ImageDraw.Draw(im); k = SS
+    cx = w / 2; top = h * .18                                       # headroom so a raised (waving) arm is never clipped
     def P(x, y): return (x * k, y * k)
     def seg(p0, p1, w0, w1, col):
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(dx, dy) or 1; nx, ny = -dy / L, dx / L
@@ -902,12 +902,14 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
     def arm(sgn, far):
         col = dk(shirt, 34) if far else shirt; sk = dk(skin, 22) if far else skin; s0 = (cx + sgn * h * .088, sh_y + h * .02)
         if wave and sgn == facing:
-            a1 = math.radians(165) * sgn; a2 = math.radians(150 + 25 * math.sin(now * 10)) * sgn
+            a1 = math.radians(138) * sgn; a2 = math.radians(172 + 20 * math.sin(now * 9)) * sgn          # elbow out, forearm up, hand waves above the shoulder
         else:
             a1 = -sgn * sw * .75 + .06 * sgn; a2 = a1 - .3 * facing - .1 * sgn
         e = at(s0, a1, h * .15); wr = at(e, a2, h * .14)
         seg(s0, e, h * .05, h * .04, col); seg(e, wr, h * .036, h * .026, sk)
-        g.ellipse([P(wr[0] - h * .019, wr[1] - h * .012), P(wr[0] + h * .019, wr[1] + h * .026)], fill=sk + (255,))
+        g.ellipse([P(wr[0] - h * .021, wr[1] - h * .021), P(wr[0] + h * .021, wr[1] + h * .021)], fill=sk + (255,))       # hand
+        if wave and sgn == facing:                                                                      # little thumb so the waving hand reads as a hand
+            g.ellipse([P(wr[0] - sgn * h * .022 - h * .008, wr[1] + h * .002), P(wr[0] - sgn * h * .022 + h * .008, wr[1] + h * .016)], fill=sk + (255,))
     arm(-facing, True)
     for sgn in (-facing, facing):                                   # far leg first
         lead = 1 if sgn > 0 else -1; a = lead * sw
@@ -915,7 +917,9 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
         col = dk(pants, 22) if sgn == -facing else pants; hp = (cx + sgn * h * .04, hipy - h * .01)
         kn = at(hp, a, h * .245); an = at(kn, a - knee, h * .235)
         seg(hp, kn, h * .078, h * .056, col); seg(kn, an, h * .054, h * .036, col)
-        g.ellipse([P(an[0] - h * .022 - (facing < 0) * h * .035, an[1] - h * .018), P(an[0] + h * .022 + (facing > 0) * h * .035, an[1] + h * .02)], fill=(40, 38, 50, 255))
+        x0s, x1s = an[0] - h * .024 - (facing < 0) * h * .036, an[0] + h * .024 + (facing > 0) * h * .036
+        g.rounded_rectangle([P(x0s, an[1] - h * .02), P(x1s, an[1] + h * .022)], radius=h * .018 * k, fill=(40, 38, 50, 255))          # shoe
+        g.rectangle([P(x0s + h * .006, an[1] + h * .014), P(x1s - h * .006, an[1] + h * .022)], fill=(225, 222, 215, 255))           # sole
     # pants top / hips
     g.rounded_rectangle([P(cx - h * .085, waist - h * .01), P(cx + h * .085, hipy + h * .02)], radius=h * .03 * k, fill=pants + (255,))
     # torso with two-tone shading (light from the facing side)
@@ -940,6 +944,7 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
     g.chord([P(hc[0] - rx * 1.08, hc[1] - ry * 1.12), P(hc[0] + rx * 1.08, hc[1] + ry * .55)], 180, 360, fill=hair + (255,))
     g.polygon([P(hc[0] - facing * rx * 1.05, hc[1] - ry * .1), P(hc[0] + facing * rx * .2, hc[1] - ry * .95), P(hc[0] + facing * rx * 1.0, hc[1] - ry * .35),
                P(hc[0] + facing * rx * .35, hc[1] - ry * .3)], fill=hair + (255,))
+    g.arc([P(hc[0] - rx * .7, hc[1] - ry * .95), P(hc[0] + rx * .5, hc[1] - ry * .2)], 200, 250, fill=tuple(min(255, c + 45) for c in hair) + (200,), width=max(1, int(h * .006 * k)))   # hair shine
     if hair_style != "long":                                      # sideburn on the back of the head
         xa, xb = sorted((hc[0] - facing * rx * 1.04, hc[0] - facing * rx * .78)); g.rectangle([P(xa, hc[1] - ry * .3), P(xb, hc[1] + ry * .15)], fill=hair + (255,))
     # face: dot eyes (blink), little nose, smile, blush
@@ -955,6 +960,8 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
     return _down(im, w, hh)
 
 def stand(im, spr, x, feet_y, a=1.0, bob=0.0):
+    sh = Image.new("RGBA", (int(spr.width * .7), 24), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([0, 0, sh.width - 1, 23], fill=(20, 40, 25, int(70 * a)))
+    place(im, sh.filter(ImageFilter.GaussianBlur(4)), x, feet_y - 16)                                # soft ground shadow
     place(im, spr, x, feet_y - spr.height + 6 - bob, a)
 
 def building(kind, lit=(False, False), sold=0.0):
@@ -1165,7 +1172,11 @@ def stage_world(now, final=False):
                 if ws(hk["on"]) is not None and (hk.get("off") is None or ws(hk["off"]) is None or final): hold = hk["kind"]
             if hold:
                 hs = {"suitcase": 120, "mop": 200, "briefcase": 80, "toolbox": 90}[hold]; ps = prop(hold, hs)
-                place(f, ps, x + dirx * it.get("size", 360) * .3, y + 70 - ps.height - (it.get("size", 360) * .18 if hold in ("briefcase", "toolbox") else 0), a)
+                ph_ = int(it.get("size", 360) * 1.15)
+                if hold in ("briefcase", "toolbox"):                     # carried: handle sits in the hand, not on the ground
+                    place(f, ps, x + dirx * ph_ * .12, y + 70 - ph_ * .52 - ps.height * .1, a)
+                else:                                                    # suitcase rolls / mop rests on the ground beside them
+                    place(f, ps, x + dirx * ph_ * .24, y + 70 - ps.height, a)
         else:
             s = it.get("size", 300)
             if "scale_keys" in it:
