@@ -134,7 +134,7 @@ def make(ctx):
         p.rect(10, 10, w - 10, h - 10, r=26, fill=CREAM)
         p.line([(10, 70), (w - 10, 70)], width=5)
         for i, c in enumerate(((240, 110, 100), (245, 200, 90), (120, 200, 120))): p.ell(46 + i * 36, 40, 11, 11, fill=c, width=3)
-        p.text("LISTING", w / 2 + 40, 40, 34)
+        p.text(it.get("title", "LISTING"), w / 2 + 40, 40, 34)
         house_doodle(p, w / 2, 210, 230)
         for i, r in enumerate(it["rows"]):
             y = 400 + i * 58; s_ = S(r.get("on"))
@@ -142,6 +142,7 @@ def make(ctx):
             n = max(1, int(len(r["label"]) * min(1, s_ / 0.35))); p.text(r["label"][:n], 60, y, 42, anchor="lm")
             if s_ > 0.25:
                 if r.get("mark") == "check": check(p, w - 80, y, 44)
+                elif r.get("mark") == "none": pass
                 else: p.text("?", w - 80, y - 2, 64 * min(1, (s_ - .25) / .2 + .3), REDC)
         return p.done()
 
@@ -210,7 +211,9 @@ def make(ctx):
             p.rect(40, y - 30, 100, y + 30, r=8, fill=(255, 255, 255), width=5)
             if s_ is None: continue
             p.text(r["label"], 128, y, 42, anchor="lm")
-            if s_ > .2: cross(p, 70, y, 56)
+            if s_ > .2:
+                if it.get("mark") == "q": p.text("?", 70, y - 2, 64, (214, 120, 30))
+                else: cross(p, 70, y, 56)
         return p.done()
 
     _dev = {}
@@ -249,7 +252,7 @@ def make(ctx):
         return p.done().rotate(-12, resample=Image.BICUBIC)
 
     def o_addressbar(it, now):
-        w, h = 420, 110; p = Pen(w, h, boil(now, 8)); s_ = S(it.get("on")) or 0
+        w, h = it.get("w") or 420, 110; p = Pen(w, h, boil(now, 8)); s_ = S(it.get("on")) or 0
         p.rect(8, 8, w - 8, h - 8, r=50, fill=(255, 255, 255), width=6)
         p.ell(56, h / 2, 20, 20, outline=INKC, width=5); p.line([(70, h / 2 + 14), (84, h / 2 + 28)], width=6)
         t = it["text"][:max(1, int(len(it["text"]) * min(1, s_ / .5)))]
@@ -261,7 +264,50 @@ def make(ctx):
         p.text("?", w / 2, h / 2 - 10, 300, REDC); out = p.done()
         return out.rotate(math.sin(now * 5) * 8, resample=Image.BICUBIC)
 
-    OBJ = {"qmark": o_qmark, "listing": o_listing, "sheet": o_sheet, "chat": o_chat, "clock": o_clock, "checklist": o_checklist,
+    def o_note(it, now):                                                     # sticky note with handwritten lines
+        w, h = it.get("w", 340), it.get("h", 300); p = Pen(w, h, boil(now, 10 + len(it.get("text", ""))))
+        col = tuple(it.get("color", (255, 236, 140)))
+        p.shape([(16, 22), (w - 12, 14), (w - 18, h - 16), (20, h - 10)], fill=col, width=5)
+        p.rect(w / 2 - 50, 4, w / 2 + 50, 40, r=4, fill=(236, 236, 228), width=3)          # tape
+        lines = it.get("text", "").split("\n"); fs = it.get("fs", 50)
+        for i, l in enumerate(lines): p.text(l, w / 2, h / 2 + (i - (len(lines) - 1) / 2) * fs * 1.1 + 8, fs, tuple(it.get("ink", INKC)))
+        return p.done().rotate(it.get("rot", -4), resample=Image.BICUBIC, expand=True)
+
+    def o_stamp(it, now):                                                    # slams in with a shake
+        w, h = it.get("w", 460), 150; p = Pen(w, h, boil(now, 11)); c = tuple(it.get("color", REDC))
+        p.rect(10, 10, w - 10, h - 10, r=18, fill=None, outline=c, width=10); p.rect(26, 26, w - 26, h - 26, r=10, fill=None, outline=c, width=4)
+        p.text(it["text"], w / 2, h / 2 + 2, 84, c)
+        return p.done().rotate(it.get("rot", 10), resample=Image.BICUBIC, expand=True)
+
+    def o_feed(it, now):                                                     # sketchy phone, endless listings scrolling by
+        w, h = 400, 760; p = Pen(w, h, boil(now, 12)); s_ = S(it.get("on")) if it.get("on") else now
+        p.rect(10, 10, w - 10, h - 10, r=50, fill=(250, 250, 250), width=7)
+        p.text(it.get("clock", "11:48 PM"), w / 2, 56, 38)
+        off = (s_ * it.get("speed", 260)) % 200
+        for i in range(-1, 5):
+            y = 100 + i * 200 - off
+            if y < 60 or y > h - 200: continue
+            p.rect(36, y, w - 36, y + 176, r=16, fill=(255, 255, 255), width=4)
+            house_doodle(p, 110, y + 80, 100)
+            p.line([(190, y + 60), (w - 60, y + 60)], width=10, color=(200, 200, 200), amp=.4)
+            p.line([(190, y + 100), (w - 110, y + 100)], width=10, color=(220, 220, 220), amp=.4)
+        p.rect(10, 10, w - 10, 92, r=50, fill=(250, 250, 250), outline=None, width=0)
+        p.text(it.get("clock", "11:48 PM"), w / 2, 56, 38)
+        return p.done()
+
+    def o_tabs(it, now):                                                     # browser with too many tabs, flicking between them
+        w, h = 760, 560; p = Pen(w, h, boil(now, 13)); s_ = S(it.get("on")) if it.get("on") else now; n = it.get("n", 7)
+        p.rect(10, 60, w - 10, h - 10, r=20, fill=CREAM)
+        act = int(s_ * 3) % n
+        for i in range(n):
+            x0 = 20 + i * (w - 40) / n; x1 = x0 + (w - 40) / n + 6
+            p.rect(x0, 14, x1, 70, r=12, fill=(255, 255, 255) if i == act else (220, 216, 206), width=4)
+            p.text("Deal " + str(i + 1), (x0 + x1) / 2, 42, 26 if n > 5 else 32)
+        house_doodle(p, 190, 260, 220 - (act % 3) * 20)
+        for j in range(4): p.line([(340, 190 + j * 60), (w - 60 - (act * 37 + j * 53) % 160, 190 + j * 60)], width=12, color=(200, 200, 200), amp=.5)
+        return p.done()
+
+    OBJ = {"note": o_note, "stamp": o_stamp, "feed": o_feed, "tabs": o_tabs, "qmark": o_qmark, "listing": o_listing, "sheet": o_sheet, "chat": o_chat, "clock": o_clock, "checklist": o_checklist,
            "phone": o_phone, "burst": o_burst, "addressbar": o_addressbar}
 
     def scrap(im, it, now):
@@ -302,11 +348,10 @@ def make(ctx):
             x = (W - sum(wd for _, wd in row) - sp * (len(row) - 1)) / 2; y = y0 + 38 + r * lh
             for u, wd in row:
                 s_ = now - (u["t0"] - LEADIN)
-                if units is scenes[0]["_units"][0] and now < units[0]["t0"]: s_ = 9.0          # first frame = thumbnail: show the whole opening line
-                if s_ >= 0:
-                    if u["accent"]:
-                        k = ease_out(min(1, s_ / .18)); g.rectangle([x - 6, y + 10, x - 6 + (wd + 12) * k, y + 62], fill=MARK)
-                    g.text((x, y), u["show"], font=f, fill=INKC)
+                if units is scenes[0]["_units"][0] and now < units[0]["t0"]: s_ = 9.0          # first frame = thumbnail: opening line already highlighted
+                if u["accent"] and s_ >= 0:                                                    # whole phrase is readable; the marker lands on the spoken word
+                    k = ease_out(min(1, s_ / .18)); g.rectangle([x - 6, y + 10, x - 6 + (wd + 12) * k, y + 62], fill=MARK)
+                g.text((x, y), u["show"], font=f, fill=INKC)
                 x += wd + sp
 
     # ---------------------------------------------------------------- the frame

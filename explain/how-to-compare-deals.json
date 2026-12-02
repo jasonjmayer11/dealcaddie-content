@@ -1,0 +1,198 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW DEALS GET COMPARED",
+ "hook": {
+  "text": "Three deals. *Which one?*",
+  "sub": "How most people decide."
+ },
+ "post_title": "How most people compare rental deals, and how to stop guessing.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "THE DEALS",
+   "NOTES",
+   "GUT",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "tb",
+    "kind": "tabs",
+    "x": 540,
+    "y": 1000,
+    "s": 1.25,
+    "n": 3,
+    "off": "ph",
+    "moves": [
+     {
+      "on": "nt",
+      "x": 540,
+      "y": 760,
+      "s": 0.95
+     }
+    ]
+   },
+   {
+    "id": "qm",
+    "kind": "qmark",
+    "x": 880,
+    "y": 600,
+    "on": "buy",
+    "off": "nt"
+   },
+   {
+    "id": "n1",
+    "kind": "note",
+    "x": 220,
+    "y": 1260,
+    "on": "nt",
+    "off": "ph",
+    "text": "Deal 1:\ngood rent?",
+    "fs": 46,
+    "rot": -6,
+    "w": 300,
+    "h": 250
+   },
+   {
+    "id": "n2",
+    "kind": "note",
+    "x": 540,
+    "y": 1280,
+    "on": "n2",
+    "off": "ph",
+    "text": "Deal 2:\ncheaper?",
+    "fs": 46,
+    "rot": 4,
+    "w": 300,
+    "h": 250,
+    "color": [
+     190,
+     226,
+     250
+    ]
+   },
+   {
+    "id": "n3",
+    "kind": "note",
+    "x": 860,
+    "y": 1260,
+    "on": "rn",
+    "off": "ph",
+    "text": "Deal 3:\n???",
+    "fs": 46,
+    "rot": -3,
+    "w": 300,
+    "h": 250,
+    "color": [
+     255,
+     205,
+     200
+    ]
+   },
+   {
+    "id": "st",
+    "kind": "stamp",
+    "x": 540,
+    "y": 980,
+    "on": "gut",
+    "off": "ph",
+    "text": "GUT CALL",
+    "w": 560,
+    "rot": -9,
+    "color": [
+     214,
+     120,
+     30
+    ]
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 720,
+    "y": 985,
+    "s": 1.2,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "compare",
+      "on": "ph"
+     }
+    ],
+    "sparkle": "mk"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 800,
+    "s": 1.1,
+    "on": "ask",
+    "text": "ASK\nCADDIE"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "You've got *three* deals you like. Which one do you *buy*?",
+     "do": [
+      "t3~three",
+      "buy~buy"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "So you flip between *tabs*, scribble *notes*, and try to remember which one had the better *rent*.",
+     "do": [
+      "tbs~tabs",
+      "nt~notes",
+      "n2~remember",
+      "rn~rent"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "In the end, most people just go with their *gut*.",
+     "do": [
+      "gut~gut"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "DealCaddie lines them up side by *side*. The best number in every row is *marked*. Still stuck? *Ask* Caddie which one.",
+     "do": [
+      "ph~dealcaddie",
+      "sd~side",
+      "mk~marked",
+      "ask~ask"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Compare, then commit. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "How most people compare rental deals:\n\nFlip between tabs. Scribble notes. Try to remember which one had the better rent. Then go with your gut.\n\nDealCaddie lines up 2 to 4 deals side by side. The best number in every row is marked, and if you're still stuck, you can ask Caddie which one.\n\n#realestateinvesting #rentalproperty #dealanalysis #realestatetips"
+}

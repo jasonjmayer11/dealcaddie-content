@@ -1,0 +1,237 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW DEALS GET FOUND",
+ "hook": {
+  "text": "Still *scrolling* for deals?",
+  "sub": "There's a better way."
+ },
+ "post_title": "How most investors hunt for deals, and how to let them come to you.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "SCROLL",
+   "CHECK",
+   "MISS",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "feed",
+    "kind": "feed",
+    "x": 540,
+    "y": 1100,
+    "s": 1.05,
+    "off": "pend",
+    "clock": "11:48 PM",
+    "moves": [
+     {
+      "on": "hd",
+      "x": 250,
+      "y": 1220,
+      "s": 0.68
+     }
+    ]
+   },
+   {
+    "id": "n1",
+    "kind": "note",
+    "x": 700,
+    "y": 700,
+    "on": "r1",
+    "off": "pend",
+    "text": "Rent?",
+    "fs": 56,
+    "rot": -6,
+    "w": 280,
+    "h": 220
+   },
+   {
+    "id": "n2",
+    "kind": "note",
+    "x": 860,
+    "y": 980,
+    "on": "r2",
+    "off": "pend",
+    "text": "Taxes?",
+    "fs": 56,
+    "rot": 5,
+    "w": 280,
+    "h": 220,
+    "color": [
+     190,
+     226,
+     250
+    ]
+   },
+   {
+    "id": "n3",
+    "kind": "note",
+    "x": 640,
+    "y": 1230,
+    "on": "r3",
+    "off": "pend",
+    "text": "Repairs?",
+    "fs": 56,
+    "rot": -3,
+    "w": 300,
+    "h": 220,
+    "color": [
+     255,
+     205,
+     200
+    ]
+   },
+   {
+    "id": "clk",
+    "kind": "clock",
+    "x": 880,
+    "y": 1300,
+    "s": 0.9,
+    "on": "m",
+    "off": "pend"
+   },
+   {
+    "id": "lst",
+    "kind": "listing",
+    "title": "THE GOOD ONE",
+    "x": 540,
+    "y": 1070,
+    "s": 1.3,
+    "on": "pend",
+    "off": "ph",
+    "rows": [
+     {
+      "label": "NUMBERS WORK",
+      "on": "pend",
+      "mark": "check"
+     }
+    ]
+   },
+   {
+    "id": "st",
+    "kind": "stamp",
+    "x": 540,
+    "y": 1000,
+    "on": "pst",
+    "off": "ph",
+    "text": "PENDING",
+    "w": 560,
+    "rot": -10
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 720,
+    "y": 985,
+    "s": 1.2,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "buybox",
+      "on": "ph"
+     },
+     {
+      "img": "deals",
+      "on": "mt"
+     }
+    ],
+    "sparkle": "mt"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 800,
+    "s": 1.1,
+    "on": "day",
+    "text": "DEALS\nFIND YOU"
+   },
+   {
+    "id": "bar",
+    "kind": "addressbar",
+    "x": 540,
+    "y": 430,
+    "s": 1.0,
+    "w": 860,
+    "on": "en",
+    "off": "day",
+    "text": "3 bed, under $500K, +$200/mo"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "Most investors hunt for deals the same way: *scrolling* listings, late at night.",
+     "do": [
+      "sc~scrolling"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "Every house that looks good gets checked by *hand*. *Rent*, *taxes*, *repairs*, the *math*. One at a time.",
+     "do": [
+      "hd~hand",
+      "r1~rent",
+      "r2~taxes",
+      "r3~repairs",
+      "m~math"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "And by the time the numbers check out, the good one is already *pending*.",
+     "do": [
+      "pend~numbers",
+      "pst~good"
+     ],
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "DealCaddie flips it. Type what you want in plain *English*: three beds, under five hundred thousand, that cash flows two hundred a month.",
+     "do": [
+      "ph~dealcaddie",
+      "en~english"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "It checks new listings every *day*, runs the numbers, and shows you the *matches*.",
+     "do": [
+      "day~day",
+      "mt~matches"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Let the deals come to you. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "How most investors hunt for deals:\n\nScroll listings late at night. Check every good-looking house by hand: rent, taxes, repairs, the math. One at a time. And by the time the numbers check out, the good one is pending.\n\nDealCaddie flips it. Type your buy box in plain English (\"3 beds, under $500K, cash flows $200 a month\"). It checks new listings every day, runs the numbers, and shows you the matches.\n\nExample buy box.\n#realestateinvesting #rentalproperty #dealfinding #realestatetips"
+}

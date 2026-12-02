@@ -1,0 +1,235 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW OFFERS GET MADE",
+ "hook": {
+  "text": "What should you *offer?*",
+  "sub": "How most people decide."
+ },
+ "post_title": "How most people pick an offer price, and the better way.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "GUESS",
+   "ROUND #",
+   "DEPENDS",
+   "RISK",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "lst",
+    "kind": "listing",
+    "title": "EXAMPLE LISTING",
+    "x": 540,
+    "y": 1070,
+    "s": 1.3,
+    "off": "hi",
+    "rows": [
+     {
+      "label": "ASKING  $465,000",
+      "on": "hk",
+      "mark": "none"
+     }
+    ],
+    "moves": [
+     {
+      "on": "nt",
+      "x": 250,
+      "y": 1250,
+      "s": 0.75
+     }
+    ]
+   },
+   {
+    "id": "qm",
+    "kind": "qmark",
+    "x": 870,
+    "y": 640,
+    "on": "feel",
+    "off": "nt"
+   },
+   {
+    "id": "nt",
+    "kind": "note",
+    "x": 740,
+    "y": 1080,
+    "on": "nt",
+    "off": "w",
+    "text": "$455,000?\nsounds fair",
+    "fs": 54,
+    "rot": -5
+   },
+   {
+    "id": "ck",
+    "kind": "checklist",
+    "x": 760,
+    "y": 1180,
+    "s": 1.2,
+    "on": "w",
+    "off": "hi",
+    "title": "IT DEPENDS ON",
+    "mark": "q",
+    "rows": [
+     {
+      "label": "Rent",
+      "on": "c1"
+     },
+     {
+      "label": "Your loan",
+      "on": "c2"
+     },
+     {
+      "label": "Similar sales",
+      "on": "c3"
+     }
+    ]
+   },
+   {
+    "id": "n1",
+    "kind": "note",
+    "x": 290,
+    "y": 900,
+    "on": "hi",
+    "off": "ph",
+    "text": "TOO HIGH\n= no cash flow",
+    "fs": 48,
+    "rot": -6,
+    "ink": [
+     200,
+     50,
+     40
+    ]
+   },
+   {
+    "id": "n2",
+    "kind": "note",
+    "x": 780,
+    "y": 1180,
+    "on": "lo",
+    "off": "ph",
+    "text": "TOO LOW\n= lost it",
+    "fs": 48,
+    "rot": 5,
+    "color": [
+     190,
+     226,
+     250
+    ]
+   },
+   {
+    "id": "st",
+    "kind": "stamp",
+    "x": 540,
+    "y": 1300,
+    "on": "lo",
+    "off": "ph",
+    "text": "SOLD",
+    "rot": -8
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 720,
+    "y": 985,
+    "s": 1.2,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "maxoffer",
+      "on": "ph"
+     },
+     {
+      "img": "comps",
+      "on": "sold"
+     }
+    ],
+    "sparkle": "pay"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 660,
+    "s": 1.1,
+    "on": "r",
+    "text": "KNOW\nYOUR MAX"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "You found a house you love. So what do you *offer*? Most people pick a number that *feels* right.",
+     "do": [
+      "hk~offer",
+      "feel~feels"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "Or they knock a *round* number off. Ten thousand less. Sounds *fair*, right?",
+     "do": [
+      "nt~round"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "But the price that *works* depends on the *rent* it'll get, your *loan*, and what *similar* homes sold for.",
+     "do": [
+      "w~works",
+      "c1~rent",
+      "c2~loan",
+      "c3~similar"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "Offer too *high*, and it may never cash flow. Too *low*, and someone else gets the house.",
+     "do": [
+      "hi~high",
+      "lo~low"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "tab": 4,
+   "lines": [
+    {
+     "voice": "DealCaddie works backward. Pick the *return* you want, and the Max Offer Calculator shows the most you can *pay*. Plus what similar homes actually *sold* for.",
+     "do": [
+      "ph~dealcaddie",
+      "r~return",
+      "pay~pay",
+      "sold~sold"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Know your number before you offer. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "How most people pick an offer price:\n\n1. A number that feels right.\n2. A round number off asking. \"$10K less sounds fair.\"\n\nBut the price that works depends on the rent, your loan and what similar homes sold for. Too high and it may never cash flow. Too low and someone else gets the house.\n\nDealCaddie works backward: pick the return you want, and the Max Offer Calculator shows the most you can pay, next to comparable sales.\n\nExample numbers.\n#realestateinvesting #rentalproperty #makinganoffer #realestatetips"
+}

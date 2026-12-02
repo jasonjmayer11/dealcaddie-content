@@ -318,11 +318,11 @@
    "tab": 4,
    "lines": [
     {
-     "voice": "DealCaddie does it in one step. Paste an *address*, and get a rent estimate, cash flow for *six* strategies, a deal *score*, and an AI *take*.",
+     "voice": "DealCaddie does it in one step. Paste an *address*, and get a rent estimate, cash flow for *seven* strategies, a deal *score*, and an AI *take*.",
      "do": [
       "ph~dealcaddie",
       "s1~address",
-      "s3~six",
+      "s3~seven",
       "s4~score",
       "s5~take"
      ]
@@ -333,10 +333,11 @@
    "end": true,
    "lines": [
     {
-     "voice": "Run any listing through DealCaddie. We read the green. You take the shot."
+     "voice": "Run any listing through DealCaddie. We read the green. You take the shot.",
+     "do": []
     }
    ]
   }
  ],
- "caption": "How most people analyze a rental deal:\n\n1. Find it on a listing site. You get the price, but not the rent, the real taxes or insurance.\n2. Build a spreadsheet. Copy, Google, guess, and hope no formula breaks.\n3. Paste it into an AI chatbot. It sounds sure, but ask twice and you can get two different answers, and it may be guessing the rent.\n\nThe result: a lot of time per deal, missed costs like vacancy and big repairs, and numbers you can't fully trust.\n\nDealCaddie does it in one step: paste an address and get a rent estimate, cash flow for 6 strategies, a deal score and an AI take.\n\n#realestateinvesting #rentalproperty #dealanalysis #realestatetips"
+ "caption": "How most people analyze a rental deal:\n\n1. Find it on a listing site. You get the price, but not the rent, the real taxes or insurance.\n2. Build a spreadsheet. Copy, Google, guess, and hope no formula breaks.\n3. Paste it into an AI chatbot. It sounds sure, but ask twice and you can get two different answers, and it may be guessing the rent.\n\nThe result: a lot of time per deal, missed costs like vacancy and big repairs, and numbers you can't fully trust.\n\nDealCaddie does it in one step: paste an address and get a rent estimate, cash flow for 7 strategies, a deal score and an AI take.\n\n#realestateinvesting #rentalproperty #dealanalysis #realestatetips"
 }
