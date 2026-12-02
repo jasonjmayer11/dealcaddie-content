@@ -80,7 +80,7 @@
       "on": "f1"
      },
      {
-      "label": "Rent",
+      "label": "Rent /mo",
       "value": "$2,100?",
       "on": "f2",
       "guess": true
@@ -92,7 +92,7 @@
       "guess": true
      },
      {
-      "label": "Taxes",
+      "label": "Taxes /mo",
       "value": "$250?",
       "on": "f3",
       "guess": true
