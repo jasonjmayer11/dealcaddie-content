@@ -16,7 +16,31 @@
      90,
      50
     ],
-    "hook_wave": true
+    "hook_wave": true,
+    "moves": [
+     {
+      "on": "ways",
+      "x": 300,
+      "dur": 0.7
+     }
+    ],
+    "acts": [
+     {
+      "on": "upg",
+      "off": "m2",
+      "tool": "roller",
+      "hook": false
+     }
+    ]
+   },
+   {
+    "id": "can",
+    "kind": "paintcan",
+    "x": 400,
+    "size": 80,
+    "on": "upg",
+    "off": "m2",
+    "hook": false
    },
    {
     "id": "h",
@@ -79,7 +103,7 @@
     "kind": "pill",
     "on": "ways",
     "off": "m2",
-    "text": "Paydown · Value growth · Upgrades",
+    "text": "Paydown \u00b7 Value growth \u00b7 Upgrades",
     "fill": [
      255,
      255,
@@ -150,10 +174,11 @@
      ]
     },
     {
-     "voice": "It grows three *ways*. Each *payment* shrinks the loan. The value can rise. And upgrades can add value.",
+     "voice": "It grows three *ways*. Each *payment* shrinks the loan. The value can rise. And *upgrades* can add value.",
      "do": [
       "ways~ways",
-      "pay~payment"
+      "pay~payment",
+      "upg~upgrades"
      ]
     },
     {
@@ -180,7 +205,7 @@
    ]
   }
  ],
- "caption": "What is equity? The part of the house that's actually yours.\n\nEquity = what the house is worth − what you owe.\nExample: worth $300K, owe $240K → $60K equity.\n\nIt grows three ways: each payment shrinks the loan, the value can rise, and upgrades can add value.\n\nYears later (worth $360K, owe $230K) that's $130K, and you can tap it to buy your next property.\n\nExample numbers for illustration; values can also fall.\n\n#realestateinvesting #realestateexplained #rentalproperty #equity",
+ "caption": "What is equity? The part of the house that's actually yours.\n\nEquity = what the house is worth \u2212 what you owe.\nExample: worth $300K, owe $240K \u2192 $60K equity.\n\nIt grows three ways: each payment shrinks the loan, the value can rise, and upgrades can add value.\n\nYears later (worth $360K, owe $230K) that's $130K, and you can tap it to buy your next property.\n\nExample numbers for illustration; values can also fall.\n\n#realestateinvesting #realestateexplained #rentalproperty #equity",
  "style": "cartoon",
  "voice_speed": 1.22
 }

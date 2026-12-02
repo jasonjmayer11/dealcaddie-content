@@ -4,9 +4,24 @@
   "sub": "Section 8, explained."
  },
  "post_title": "The government pays part of the rent: Section 8, explained.",
- "example": "How it usually works · rules vary by housing authority",
+ "example": "How it usually works \u00b7 rules vary by housing authority",
  "stage": {
   "items": [
+   {
+    "id": "can",
+    "kind": "paintcan",
+    "x": 380,
+    "size": 76,
+    "on": "insp",
+    "off": "law",
+    "hook": false
+   },
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
    {
     "id": "you",
     "kind": "person",
@@ -16,13 +31,22 @@
      90,
      50
     ],
-    "hook_wave": true
-   },
-   {
-    "id": "h",
-    "kind": "house",
-    "x": 520,
-    "size": 400
+    "hook_wave": true,
+    "moves": [
+     {
+      "on": "insp",
+      "x": 290,
+      "dur": 0.7
+     }
+    ],
+    "acts": [
+     {
+      "on": "insp",
+      "off": "law",
+      "tool": "brush",
+      "hook": false
+     }
+    ]
    },
    {
     "id": "ha",
@@ -47,6 +71,12 @@
       "on": "ten",
       "x": 360,
       "dur": 1.6
+     },
+     {
+      "on": "insp",
+      "x": 40,
+      "dur": 0.8,
+      "face": 1
      }
     ],
     "hook": true

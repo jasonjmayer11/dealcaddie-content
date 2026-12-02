@@ -4,7 +4,7 @@
   "sub": "Hint: it's not just the down payment."
  },
  "post_title": "How much cash do you really need to buy a rental?",
- "example": "Example: $300K rental · numbers vary by lender and property",
+ "example": "Example: $300K rental \u00b7 numbers vary by lender and property",
  "stage": {
   "items": [
    {
@@ -16,7 +16,15 @@
      90,
      50
     ],
-    "hair_style": "long"
+    "hair_style": "long",
+    "acts": [
+     {
+      "on": "rp",
+      "off": "rs",
+      "tool": "hammer",
+      "hook": false
+     }
+    ]
    },
    {
     "id": "bag",

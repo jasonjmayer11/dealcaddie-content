@@ -16,7 +16,40 @@
      90,
      50
     ],
-    "hair_style": "long"
+    "hair_style": "long",
+    "moves": [
+     {
+      "on": "gone",
+      "x": 330,
+      "dur": 0.8
+     }
+    ],
+    "acts": [
+     {
+      "on": "paint",
+      "off": "tt",
+      "tool": "roller",
+      "hook": false
+     }
+    ]
+   },
+   {
+    "id": "can",
+    "kind": "paintcan",
+    "x": 440,
+    "size": 80,
+    "on": "paint",
+    "off": "tt",
+    "hook": false
+   },
+   {
+    "id": "wood",
+    "kind": "planks",
+    "x": 200,
+    "size": 120,
+    "on": "fix",
+    "off": "tt",
+    "hook": false
    },
    {
     "id": "h",
@@ -154,8 +187,9 @@
      ]
     },
     {
-     "voice": "Then add cleaning, paint, and *repairs* before the next tenant moves in.",
+     "voice": "Then add cleaning, *paint*, and *repairs* before the next tenant moves in.",
      "do": [
+      "paint~paint",
       "fix~repairs"
      ]
     },
