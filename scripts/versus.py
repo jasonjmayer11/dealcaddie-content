@@ -292,7 +292,7 @@ def property_card(side, now):
     return card, pad, doors, gy
 
 # ------------------------------------------------------------------ hole panel (bottom card)
-HP_Y, HP_H = (900 if SB_STYLE == "cards" else 990), 380
+HP_Y, HP_H = (880 if SB_STYLE == "cards" else 950), 320          # tightened so captions + footnote stay above the TikTok/Reels caption area
 def hole_panel(i, now, slide):
     h = holes[i]; card, pad = shadowed_card(W - 120, HP_H)
     g = ImageDraw.Draw(card)
@@ -367,12 +367,12 @@ def _word(show, acc, size):
         _lay_cache[key] = text_layer(show, F_HEAD, size, FOREST if acc else INK, tracking=-0.01)
     return _lay_cache[key]
 
-def caption(units, now, size=60, max_rows=2):
+def caption(units, now, size=58, max_rows=1):
     """Each word appears the moment it is spoken; long lines page, two rows at a time."""
     rows, cur, wsum = [], [], 0
     for u in units:
         l = _word(u["show"], u["accent"], size)
-        if cur and wsum + 16 + l.width > 940: rows.append(cur); cur, wsum = [], 0
+        if cur and wsum + 16 + l.width > 820: rows.append(cur); cur, wsum = [], 0
         cur.append((u, l)); wsum += (16 if len(cur) > 1 else 0) + l.width
     if cur: rows.append(cur)
     pages = [rows[i:i + max_rows] for i in range(0, len(rows), max_rows)]
@@ -425,16 +425,16 @@ def scoreboard(now):
 
 TITLE = text_layer(M["title"], F_NUM, 64, INK, tracking=-0.03)
 TAG = text_layer(M.get("tag", "HEAD TO HEAD"), F_NUM, 22, GOLD_D, tracking=0.3)
-_fl = wrap(M["footnote"], F_MED, 22, 960)
-FOOT = Image.new("RGBA", (W, 30 * len(_fl)), (0, 0, 0, 0))
+_fl = wrap(M["footnote"], F_MED, 21, 900)
+FOOT = Image.new("RGBA", (W, 26 * len(_fl)), (0, 0, 0, 0))
 for _i, _l in enumerate(_fl):
-    _t = text_layer(_l, F_MED, 22, MUTED); FOOT.alpha_composite(_t, ((W - _t.width) // 2, 30 * _i))
+    _t = text_layer(_l, F_MED, 21, MUTED); FOOT.alpha_composite(_t, ((W - _t.width) // 2, 26 * _i))
 BG = gradient_bg().convert("RGBA")
 
 # ------------------------------------------------------------------ frame
 APP = M.get("app_screen", "compare.png")
 _ap = Image.open(os.path.join(ROOT, "assets", "showcase", APP))
-PHONE, PPAD = device_layer(os.path.join(ROOT, "assets", "showcase", APP), 980 if _ap.width > _ap.height * 0.8 else 560, 900)
+PHONE, PPAD = device_layer(os.path.join(ROOT, "assets", "showcase", APP), 980 if _ap.width > _ap.height * 0.8 else 520, 820)
 rng = random.Random(3)
 def frame(now):
     f = BG.copy()
@@ -460,13 +460,13 @@ def frame(now):
         place(f, card, 60 - pad + (1 - k) * 900 + card.width / 2, HP_Y - pad + rev * 120, alpha=1 - rev)
         tag = holes[cur].get("tag", M.get("round_tag"))
         if tag and k > .6:                              # e.g. "DealCaddie calculates this for you"
-            tg = text_layer(tag.upper(), F_SEMI, 24, GOLD_D, tracking=0.08); place(f, tg, CX, HP_Y + HP_H + 14, alpha=min(1, (k - .6) / .4) * (1 - rev))
+            tg = text_layer(tag.upper(), F_SEMI, 24, GOLD_D, tracking=0.08); place(f, tg, CX, HP_Y + HP_H + 8, alpha=min(1, (k - .6) / .4) * (1 - rev))
     elif cur is not None and rev < 1:
         k = prog(f"h{cur}", now, .5); card, pad = hole_panel(cur, now, k)
         place(f, card, 60 - pad + (1 - k) * 900 + card.width / 2, HP_Y - pad + rev * 120, alpha=1 - rev)
         tag = holes[cur].get("tag", M.get("round_tag"))
         if tag and k > .6:                              # e.g. "DealCaddie calculates this for you"
-            tg = text_layer(tag.upper(), F_SEMI, 24, GOLD_D, tracking=0.08); place(f, tg, CX, HP_Y + HP_H + 14, alpha=min(1, (k - .6) / .4) * (1 - rev))
+            tg = text_layer(tag.upper(), F_SEMI, 24, GOLD_D, tracking=0.08); place(f, tg, CX, HP_Y + HP_H + 8, alpha=min(1, (k - .6) / .4) * (1 - rev))
         # outgoing previous hole
         if cur > 0 and k < 1:
             pc, pp = hole_panel(cur - 1, now, 1)
@@ -494,9 +494,9 @@ def frame(now):
         if pt0 - 0.1 <= now < pt0 + pd + GAP + ph.get("pause", 0.25) + ph.get("_hold", 0): cur_ph = units
     if cur_ph:
         cl = caption(cur_ph, now)
-        cy = HP_Y + HP_H + 82 if rev < .5 else 1460
+        cy = HP_Y + HP_H + 38 if rev < .5 else 1300
         f.alpha_composite(cl, (0, cy))
-    place(f, FOOT, CX, 1690, alpha=0.9 * (1 - rev))
+    place(f, FOOT, CX, 1384, alpha=0.9 * (1 - rev))
     return f.convert("RGB")
 
 # ------------------------------------------------------------------ cover (thumbnail + 0.5 s lead)
