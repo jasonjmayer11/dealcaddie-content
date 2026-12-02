@@ -235,7 +235,9 @@ def make(ctx):
             if s_ is not None: prev, cur = cur, (sc, s_)
         out = device(cur[0]["img"], tw).copy()
         if prev and cur[1] < .3:
-            k = ease_in_out(cur[1] / .3); out = Image.blend(device(prev[0]["img"], tw), out, k)
+            k = ease_in_out(cur[1] / .3); pv = device(prev[0]["img"], tw)
+            if pv.size != out.size: pv = pv.resize(out.size, Image.LANCZOS)        # screenshots can differ in shape
+            out = Image.blend(pv, out, k)
         w, h = out.size; sp = S(it.get("sparkle"))
         if sp is not None and sp < 1.6:
             g = ImageDraw.Draw(out); a = int(255 * max(0, 1 - sp / 1.6))
