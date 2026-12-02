@@ -22,7 +22,11 @@
      255,
      255,
      255
-    ]
+    ],
+    "reno": {
+     "on": "paint",
+     "dur": 4.2
+    }
    },
    {
     "id": "tk",
@@ -43,6 +47,30 @@
     ]
    },
    {
+    "id": "can",
+    "kind": "paintcan",
+    "x": 215,
+    "size": 80,
+    "on": "paint",
+    "hook": false
+   },
+   {
+    "id": "lad",
+    "kind": "ladder",
+    "x": 445,
+    "size": 300,
+    "on": "paint",
+    "hook": false
+   },
+   {
+    "id": "wood",
+    "kind": "planks",
+    "x": 30,
+    "size": 120,
+    "on": "fix",
+    "hook": false
+   },
+   {
     "id": "bld",
     "kind": "person",
     "x": -150,
@@ -57,10 +85,22 @@
      {
       "on": "work",
       "x": 110,
-      "dur": 1.4
+      "dur": 1.0
      }
     ],
-    "hook": true
+    "hook": true,
+    "acts": [
+     {
+      "on": "paint",
+      "off": "fix",
+      "tool": "roller",
+      "hook": false
+     },
+     {
+      "on": "fix",
+      "tool": "hammer"
+     }
+    ]
    },
    {
     "id": "ten",
@@ -116,6 +156,35 @@
     "y": 420
    },
    {
+    "kind": "meter",
+    "on": "fix",
+    "off": "rent",
+    "y": 530,
+    "title": "Repair budget",
+    "segs": [
+     {
+      "on": "fix",
+      "frac": 0.62,
+      "color": [
+       226,
+       120,
+       60
+      ],
+      "text": "Planned"
+     },
+     {
+      "on": "over",
+      "frac": 0.3,
+      "color": [
+       214,
+       60,
+       50
+      ],
+      "text": "Surprises"
+     }
+    ]
+   },
+   {
     "kind": "pill",
     "on": "rent",
     "off": "tt",
@@ -151,6 +220,58 @@
     "on": "tt",
     "text": "Your time, or *your money?*"
    }
+  ],
+  "flights": [
+   {
+    "on": "fix",
+    "from": "bld",
+    "to": [
+     -90,
+     930
+    ],
+    "from_dy": -170,
+    "n": 5,
+    "size": 80,
+    "arc": -220,
+    "stagger": 0.3
+   },
+   {
+    "on": "over",
+    "from": "bld",
+    "to": [
+     -90,
+     930
+    ],
+    "from_dy": -170,
+    "n": 9,
+    "size": 80,
+    "arc": -220,
+    "stagger": 0.18
+   },
+   {
+    "on": "rent",
+    "from": "ten",
+    "to": "tk",
+    "from_dy": -240,
+    "to_dy": -200,
+    "n": 4,
+    "size": 80,
+    "arc": -110,
+    "stagger": 0.3
+   },
+   {
+    "on": "more",
+    "from": [
+     1180,
+     700
+    ],
+    "to": "tk",
+    "to_dy": -220,
+    "n": 7,
+    "size": 80,
+    "arc": -90,
+    "stagger": 0.15
+   }
   ]
  },
  "scenes": [
@@ -175,9 +296,12 @@
      ]
     },
     {
-     "voice": "You can add value, but repairs take *time*, and often cost more than planned.",
+     "voice": "You can *add* value, but *repairs* take *time*, and often *cost* more than planned.",
      "do": [
-      "time~time"
+      "paint~add",
+      "fix~repairs",
+      "time~time",
+      "over~cost"
      ]
     },
     {

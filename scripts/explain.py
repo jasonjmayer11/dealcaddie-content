@@ -885,9 +885,9 @@ def cloud(im, x, y, s):
         g.ellipse([(ox - r) * s * k, (oy - r) * s * k, (ox + r) * s * k, (oy + r) * s * k], fill=(255, 255, 255, 235))
     place(im, _down(c, int(s * 2.2), s), x, y)
 
-def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 160), hair_style="short", hold=None, jump=0.0, pants=(52, 64, 110)):
+def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 160), hair_style="short", hold=None, jump=0.0, pants=(52, 64, 110), tool=None):
     """Modern flat-illustration character: ~8 heads tall, long tapered limbs, two-tone shading, simple face."""
-    w = int(h * .66); hh = int(h * 1.2); im = _canvas(w, hh); g = ImageDraw.Draw(im); k = SS
+    w = int(h * (1.1 if tool else .66)); hh = int(h * 1.2); im = _canvas(w, hh); g = ImageDraw.Draw(im); k = SS     # wider when a tool reaches forward
     cx = w / 2; top = h * .18                                       # headroom so a raised (waving) arm is never clipped
     def P(x, y): return (x * k, y * k)
     def seg(p0, p1, w0, w1, col):
@@ -901,7 +901,12 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
     sh_y = top + h * .17; waist = top + h * .45; hipy = top + h * .5
     def arm(sgn, far):
         col = dk(shirt, 34) if far else shirt; sk = dk(skin, 22) if far else skin; s0 = (cx + sgn * h * .088, sh_y + h * .02)
-        if wave and sgn == facing:
+        if tool and sgn == facing:
+            if tool == "hammer":                                                                        # wind up, strike down, repeat
+                sw_ = max(0.0, math.sin(now * 8)); a1 = 1.05 * sgn; a2 = (1.35 + 1.25 * sw_) * sgn
+            else:                                                                                       # brush / roller: long up-down strokes
+                st = math.sin(now * 6); a1 = (1.25 + .12 * st) * sgn; a2 = (2.05 + .55 * st) * sgn
+        elif wave and sgn == facing:
             a1 = math.radians(138) * sgn; a2 = math.radians(172 + 20 * math.sin(now * 9)) * sgn          # elbow out, forearm up, hand waves above the shoulder
         else:
             a1 = -sgn * sw * .75 + .06 * sgn; a2 = a1 - .3 * facing - .1 * sgn
@@ -910,6 +915,21 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
         g.ellipse([P(wr[0] - h * .021, wr[1] - h * .021), P(wr[0] + h * .021, wr[1] + h * .021)], fill=sk + (255,))       # hand
         if wave and sgn == facing:                                                                      # little thumb so the waving hand reads as a hand
             g.ellipse([P(wr[0] - sgn * h * .022 - h * .008, wr[1] + h * .002), P(wr[0] - sgn * h * .022 + h * .008, wr[1] + h * .016)], fill=sk + (255,))
+        if tool and sgn == facing:                                                                      # the tool sits in the hand, along the forearm
+            dx_, dy_ = wr[0] - e[0], wr[1] - e[1]; L_ = math.hypot(dx_, dy_) or 1; ux, uy = dx_ / L_, dy_ / L_; nx_, ny_ = -uy, ux
+            if tool == "hammer":
+                t1 = (wr[0] + ux * h * .13, wr[1] + uy * h * .13)
+                seg((wr[0] - ux * h * .02, wr[1] - uy * h * .02), t1, h * .02, h * .02, (150, 100, 50))
+                seg((t1[0] - nx_ * h * .045, t1[1] - ny_ * h * .045), (t1[0] + nx_ * h * .035, t1[1] + ny_ * h * .035), h * .04, h * .034, (90, 96, 100))
+            else:
+                paint = TOOL_PAINT
+                if tool == "roller":
+                    t1 = (wr[0] + ux * h * .12, wr[1] + uy * h * .12); seg(wr, t1, h * .014, h * .014, (70, 70, 80))
+                    seg((t1[0] - nx_ * h * .06, t1[1] - ny_ * h * .06), (t1[0] + nx_ * h * .06, t1[1] + ny_ * h * .06), h * .05, h * .05, paint)
+                else:
+                    t1 = (wr[0] + ux * h * .09, wr[1] + uy * h * .09); seg((wr[0] - ux * h * .02, wr[1] - uy * h * .02), t1, h * .018, h * .022, (200, 150, 80))
+                    t2 = (t1[0] + ux * h * .05, t1[1] + uy * h * .05); seg(t1, t2, h * .04, h * .034, paint)
+            g.ellipse([P(wr[0] - h * .021, wr[1] - h * .021), P(wr[0] + h * .021, wr[1] + h * .021)], fill=sk + (255,))        # fingers wrap over the handle
     arm(-facing, True)
     for sgn in (-facing, facing):                                   # far leg first
         lead = 1 if sgn > 0 else -1; a = lead * sw
@@ -958,6 +978,8 @@ def person(h, shirt, hair, now, walk=0.0, wave=False, facing=1, skin=(240, 196, 
     g.ellipse([P(fx0 + facing * rx * .52 - rx * .12, ey + ry * .2), P(fx0 + facing * rx * .52 + rx * .12, ey + ry * .38)], fill=(245, 160, 150, 110))
     arm(facing, False)
     return _down(im, w, hh)
+
+TOOL_PAINT = (110, 170, 120)
 
 def stand(im, spr, x, feet_y, a=1.0, bob=0.0):
     sh = Image.new("RGBA", (int(spr.width * .7), 24), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([0, 0, sh.width - 1, 23], fill=(20, 40, 25, int(70 * a)))
@@ -1101,6 +1123,24 @@ def prop(kind, s, text=None):
         w, h = s, int(s * .66); im = _canvas(w, h); g = ImageDraw.Draw(im); k = SS
         g.rectangle([.33 * w * k, 0, .67 * w * k, .25 * h * k], outline=(120, 30, 30, 255), width=int(.06 * w * k))
         g.rounded_rectangle([0, .2 * h * k, w * k, h * k - 1], radius=.08 * w * k, fill=(214, 60, 50, 255)); out = _down(im, w, h)
+    elif kind == "paintcan":
+        w, h = s, s; im = _canvas(w, h); g = ImageDraw.Draw(im); k = SS
+        g.arc([.12 * w * k, 0, .88 * w * k, .55 * h * k], 180, 360, fill=(90, 90, 100, 255), width=int(.04 * w * k))     # handle
+        g.rounded_rectangle([.1 * w * k, .25 * h * k, .9 * w * k, h * k - 1], radius=.06 * w * k, fill=(196, 200, 206, 255))
+        g.ellipse([.1 * w * k, .18 * h * k, .9 * w * k, .34 * h * k], fill=TOOL_PAINT + (255,))                    # paint inside
+        g.polygon([(.3 * w * k, .3 * h * k), (.42 * w * k, .3 * h * k), (.4 * w * k, .55 * h * k), (.32 * w * k, .52 * h * k)], fill=TOOL_PAINT + (255,))   # drip
+        g.rounded_rectangle([.2 * w * k, .58 * h * k, .8 * w * k, .82 * h * k], radius=.03 * w * k, fill=(255, 255, 255, 255))
+        out = _down(im, w, h)
+    elif kind == "planks":
+        w, h = s, int(s * .5); im = _canvas(w, h); g = ImageDraw.Draw(im); k = SS
+        for i, (x0, x1) in enumerate(((0, .92), (.06, 1.0), (.02, .95))):
+            y0 = h * (.68 - i * .3); g.rounded_rectangle([x0 * w * k, y0 * k, x1 * w * k, (y0 + h * .3) * k - 1], radius=4 * k, fill=((214, 170, 110), (196, 150, 92), (226, 184, 124))[i] + (255,), outline=(150, 105, 60, 255), width=2 * k)
+        out = _down(im, w, h)
+    elif kind == "ladder":
+        w, h = int(s * .4), s; im = _canvas(w, h); g = ImageDraw.Draw(im); k = SS
+        for xx in (.08, .92): g.line([(xx * w * k, 0), (xx * w * k, h * k)], fill=(200, 150, 70, 255), width=int(.12 * w * k))
+        for i in range(6): yy = (.08 + i * .17) * h * k; g.line([(.08 * w * k, yy), (.92 * w * k, yy)], fill=(200, 150, 70, 255), width=int(.08 * w * k))
+        out = _down(im, w, h)
     elif kind == "envelope":
         w, h = s, int(s * .66); im = _canvas(w, h); g = ImageDraw.Draw(im); k = SS
         g.rounded_rectangle([0, 0, w * k - 1, h * k - 1], radius=10 * k, fill=WHITE + (255,), outline=(200, 60, 50, 255), width=int(.03 * w * k))
@@ -1163,13 +1203,16 @@ def stage_world(now, final=False):
         a, sc = (1, 1) if final or it.get("on") is None else pop(it["on"], now, 0.45)
         kind = it["kind"]
         if kind == "person":
+            tool = None
+            for ac in it.get("acts", []):
+                if not moving and ws(ac["on"]) is not None and (ac.get("off") is None or ws(ac["off"]) is None) and not (final and ac.get("hook") is False): tool = ac["tool"]
             wv = any(ws(w0) is not None and (ws(w1) is None if w1 else ws(w0) < 2.5) for w0, w1 in it.get("waves", []))
             spr = person(int(it.get("size", 360) * 1.15), tuple(it.get("shirt", (70, 110, 168))), tuple(it.get("hair", (40, 30, 25))), now, walk=moving, wave=wv or (final and it.get("hook_wave")),
-                         facing=dirx, hair_style=it.get("hair_style", "short"))
+                         facing=dirx, hair_style=it.get("hair_style", "short"), tool=tool)
             stand(f, spr, x, y + 70, a, abs(math.sin(now * 9)) * 6 if moving else 0)
-            hold = it.get("hold")
+            hold = None if tool else it.get("hold")
             for hk in it.get("holds", []):
-                if ws(hk["on"]) is not None and (hk.get("off") is None or ws(hk["off"]) is None or final): hold = hk["kind"]
+                if not tool and ws(hk["on"]) is not None and (hk.get("off") is None or ws(hk["off"]) is None or final): hold = hk["kind"]
             if hold:
                 hs = {"suitcase": 120, "mop": 200, "briefcase": 80, "toolbox": 90}[hold]; ps = prop(hold, hs)
                 ph_ = int(it.get("size", 360) * 1.15)
@@ -1192,6 +1235,20 @@ def stage_world(now, final=False):
                 s_ = ws(it["on"]); bob = -(1 - ease_out(min(1, s_ / 0.6))) * 900
                 a, sc = 1, 1
             place(f, ps, x, y - ps.height + 6 + bob, a, sc)
+            rv = it.get("reno")
+            if rv and not final and ws(rv["on"]) is not None:                       # fresh paint sweeps across: the fixer becomes the finished house
+                u = 1.0 if final else min(1.0, ws(rv["on"]) / rv.get("dur", 2.4)); nh = prop(rv.get("to", "house"), s)
+                cw = int(nh.width * ease_in_out(u))
+                if cw > 2:
+                    tmp = Image.new("RGBA", nh.size, (0, 0, 0, 0)); tmp.paste(nh.crop((0, 0, cw, nh.height)), (0, 0)); place(f, tmp, x, y - nh.height + 6 + bob, a, sc)
+                    if u < 1:                                         # wet edge of the paint stroke
+                        ex = x - nh.width / 2 + cw
+                        sparkle(f, ex, y - nh.height * (.35 + .2 * math.sin(now * 7)), 20, 0.9)
+                if u >= 1 and not final:
+                    t_ = ws(rv["on"]) - rv.get("dur", 2.4)
+                    if t_ < 1.2:
+                        for j, (ox, oy) in enumerate(((-.3, -.75), (.32, -.6), (0, -.95))):
+                            sparkle(f, x + ox * nh.width, y + oy * nh.height, 26 * (1 + .3 * math.sin(t_ * 9 + j)), max(0, 1 - t_ / 1.2))
         if it.get("label") and (it.get("label_on") is None or ws(it["label_on"]) is not None):
             la, lsc = (1, 1) if final or not it.get("label_on") else pop(it["label_on"], now, 0.4)
             ly = it.get("label_y", y + 14)
@@ -1304,6 +1361,7 @@ def frame(now):
     return f.convert("RGB")
 
 if os.environ.get("STILL"):
+    print("EVENTS", {k: round(v, 2) for k, v in events.items()})
     for s in os.environ["STILL"].split(","):
         frame(float(s)).save(out_mp4[:-4] + f"-{s}.png")
     print("stills", os.environ["STILL"]); sys.exit(0)
