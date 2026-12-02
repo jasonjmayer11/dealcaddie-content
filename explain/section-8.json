@@ -138,6 +138,24 @@
     "size": 38
    },
    {
+    "kind": "pill",
+    "on": "law",
+    "off": "tt",
+    "text": "Many places: can't refuse voucher holders",
+    "fill": [
+     64,
+     78,
+     72
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 470
+   },
+   {
     "kind": "title",
     "on": "tt",
     "text": "Steady checks. *More paperwork.*"
@@ -184,6 +202,12 @@
      ]
     },
     {
+     "voice": "And in many states and cities, it's illegal to turn a tenant away just because they have a *voucher*.",
+     "do": [
+      "law~voucher"
+     ]
+    },
+    {
      "voice": "Steady checks, more paperwork. That's Section 8.",
      "do": [
       "tt~steady"
@@ -201,7 +225,7 @@
    ]
   }
  ],
- "caption": "The government pays part of the rent. It's called Section 8 (the Housing Choice Voucher program).\n\nThe tenant pays part of the rent, usually about 30% of their income. The local housing authority pays the rest directly to the landlord.\n\nThe catch: the home has to pass an inspection, and the rent has to be reasonable for the area.\n\nSteady checks, more paperwork. Rules vary by housing authority.\n\n#realestateinvesting #realestateexplained #rentalproperty #section8",
+ "caption": "The government pays part of the rent. It's called Section 8 (the Housing Choice Voucher program).\n\nThe tenant pays part of the rent, usually about 30% of their income. The local housing authority pays the rest directly to the landlord.\n\nThe catch: the home has to pass an inspection, and the rent has to be reasonable for the area.\n\nIn many states and cities, it's illegal to turn away a tenant just because they use a voucher (source-of-income laws), so know your local rules.\n\nSteady checks, more paperwork. Rules vary by housing authority.\n\n#realestateinvesting #realestateexplained #rentalproperty #section8",
  "style": "cartoon",
  "voice_speed": 1.22
 }
