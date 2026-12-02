@@ -22,6 +22,7 @@ def make(ctx):
     LEADIN = ctx["LEADIN"]; scenes = ctx["scenes"]
     SK = M["sketch"]; HAND = os.path.join(ROOT, "fonts", "PatrickHand-Regular.woff")
     _fc = {}
+    SCL = [1.0]
 
     def font(path, size):
         if (path, size) not in _fc: _fc[(path, size)] = ImageFont.truetype(path, size)
@@ -83,7 +84,7 @@ def make(ctx):
                 self.g.ellipse([(cx + s * .5) * K, (cy - s * .25) * K, (cx + s * .62) * K, (cy - s * .05) * K], fill=BLUEC + (255,), outline=INKC, width=int(3 * K))
             else: self.line([(cx - s * .15, my), (cx + s * .15, my)], width=s * .05, amp=.3)
 
-        def done(self): return self.im.resize((self.w, self.h), Image.LANCZOS)
+        def done(self): return self.im.resize((max(1, int(self.w * SCL[0])), max(1, int(self.h * SCL[0]))), Image.LANCZOS)     # drawn once at final size: stays sharp
 
     def rr_pts(x0, y0, x1, y1, r):
         pts = []
@@ -145,22 +146,23 @@ def make(ctx):
         return p.done()
 
     def o_sheet(it, now):
-        w, h = 520, 560; p = Pen(w, h, boil(now, 2)); err = S(it.get("error"))
+        w, h = 560, 600; p = Pen(w, h, boil(now, 2)); err = S(it.get("error"))
         p.rect(10, 10, w - 10, h - 10, r=14, fill=(255, 255, 255))
         p.rect(10, 10, w - 10, 120, r=14, fill=(196, 232, 200))
         p.face(w / 2, 62, 90, "worried" if err is not None else "happy", (now % 2.9) < .12)
-        for c in range(1, 4): p.line([(10 + c * (w - 20) / 4, 120), (10 + c * (w - 20) / 4, h - 10)], width=3, color=(150, 160, 170), amp=.6)
-        for r_ in range(1, 7): p.line([(10, 120 + r_ * 62), (w - 10, 120 + r_ * 62)], width=3, color=(150, 160, 170), amp=.6)
-        vals = ["$", "?", "~"]
-        for i, ev in enumerate(it.get("fills", [])):
-            s_ = S(ev)
+        cx_ = 290; rh = 70; top = 120
+        p.line([(cx_, top), (cx_, h - 10)], width=3, color=(150, 160, 170), amp=.6)
+        for r_ in range(1, 7): p.line([(10, top + r_ * rh), (w - 10, top + r_ * rh)], width=3, color=(150, 160, 170), amp=.6)
+        for i, row in enumerate(it.get("rows", [])):
+            s_ = S(row.get("on")); y = top + i * rh + rh / 2
             if s_ is None: continue
-            for j in range(3):
-                if s_ > j * .12:
-                    p.text(vals[i] + ("" if vals[i] != "$" else "___"), 10 + (j + 1) * (w - 20) / 4 + (w - 20) / 8, 120 + (i + 1) * 62 + 31, 40, INKC)
+            p.text(row["label"], 34, y, 40, anchor="lm")
+            v = row["value"]; n = max(1, int(len(v) * min(1, (s_ - .1) / .35))) if s_ > .1 else 0
+            if n: p.text(v[:n], w - 34, y, 42, REDC if v.startswith("#") else ((200, 120, 30) if row.get("guess") else INKC), anchor="rm")
         if err is not None:
-            a = min(1, err / .2); p.rect(w * .18, 380, w * .82, 470, r=14, fill=REDC, width=5)
-            p.text("#REF!", w / 2, 424, 60, (255, 255, 255))
+            p.rect(w * .14, 470, w * .86, 556, r=14, fill=REDC, width=5)
+            p.text("FORMULA BROKE", w / 2, 512, 46, (255, 255, 255))
+        if it.get("note"): p.text(it["note"], 30, 30, 28, (70, 100, 80), anchor="lm")              # e.g. "example numbers"
         out = p.done()
         if err is not None and err < 0.6: out = out.rotate(math.sin(err * 40) * 3 * (1 - err / .6), resample=Image.BICUBIC, expand=False)
         return out
@@ -211,26 +213,31 @@ def make(ctx):
             if s_ > .2: cross(p, 70, y, 56)
         return p.done()
 
+    _dev = {}
+    def device(name, tw):
+        if (name, tw) not in _dev:
+            im = Image.open(os.path.join(ROOT, "assets", "showcase", name + ".png")).convert("RGBA")
+            im = im.resize((tw, int(im.height * tw / im.width)), Image.LANCZOS)
+            pad = 12; can = Image.new("RGBA", (tw + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+            al = Image.new("L", can.size, 0); al.paste(im.getchannel("A"), (pad, pad)); ring = al.filter(ImageFilter.MaxFilter(11))
+            ink = Image.new("RGBA", can.size, INKC + (255,)); ink.putalpha(ring); can.alpha_composite(ink); can.alpha_composite(im, (pad, pad))
+            _dev[(name, tw)] = can
+        return _dev[(name, tw)]
+
     def o_phone(it, now):
-        w, h = 430, 860; p = Pen(w, h, boil(now, 6))
-        p.rect(10, 10, w - 10, h - 10, r=60, fill=(36, 36, 40), width=7)
-        out = p.done(); sw, sh = w - 56, h - 70
-        cur = None; prev = None
+        tw = int(430 * SCL[0]); cur = None; prev = None
         for sc in it["screens"]:
             s_ = S(sc["on"])
             if s_ is not None: prev, cur = cur, (sc, s_)
-        if cur:
-            scr = shot(cur[0]["img"], sw, sh); m = Image.new("L", (sw, sh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, sw - 1, sh - 1], radius=42, fill=255)
-            if prev and cur[1] < .35:
-                old = shot(prev[0]["img"], sw, sh); k = ease_in_out(cur[1] / .35); off = int(sw * k)
-                tmp = Image.new("RGBA", (sw, sh)); tmp.paste(old, (-off, 0)); tmp.paste(scr, (sw - off, 0)); scr = tmp
-            layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0)); layer.paste(scr, (0, 0), m); out.alpha_composite(layer, (28, 35))
-        sp = S(it.get("sparkle"))
+        out = device(cur[0]["img"], tw).copy()
+        if prev and cur[1] < .3:
+            k = ease_in_out(cur[1] / .3); out = Image.blend(device(prev[0]["img"], tw), out, k)
+        w, h = out.size; sp = S(it.get("sparkle"))
         if sp is not None and sp < 1.6:
             g = ImageDraw.Draw(out); a = int(255 * max(0, 1 - sp / 1.6))
             for j, (ox, oy) in enumerate(((.25, .2), (.78, .14), (.85, .36))):
-                r = 26 * (1 + .3 * math.sin(sp * 9 + j)); x, y = w * ox, h * oy
-                g.polygon([(x, y - r), (x + r * .25, y - r * .25), (x + r, y), (x + r * .25, y + r * .25), (x, y + r), (x - r * .25, y + r * .25), (x - r, y), (x - r * .25, y - r * .25)], fill=MARK + (a,))
+                r = 30 * (1 + .3 * math.sin(sp * 9 + j)); x, y = w * ox, h * oy
+                g.polygon([(x, y - r), (x + r * .25, y - r * .25), (x + r, y), (x + r * .25, y + r * .25), (x, y + r), (x - r * .25, y + r * .25), (x - r, y), (x - r * .25, y - r * .25)], fill=MARK + (a,), outline=INKC)
         return out
 
     def o_burst(it, now):
@@ -327,8 +334,7 @@ def make(ctx):
                 m_ = S(mv["on"])
                 if m_ is None: break
                 k = ease_in_out(min(1, m_ / .6)); x, y, s = x + (mv.get("x", x) - x) * k, y + (mv.get("y", y) - y) * k, s + (mv.get("s", s) - s) * k
-            spr = OBJ[it["kind"]](it, now)
-            if s != 1: spr = spr.resize((max(1, int(spr.width * s)), max(1, int(spr.height * s))), Image.LANCZOS)
+            SCL[0] = s; spr = OBJ[it["kind"]](it, now); SCL[0] = 1.0
             sh = Image.new("RGBA", (spr.width, 28), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([spr.width * .1, 0, spr.width * .9, 27], fill=(60, 40, 20, 60))
             if y + spr.height / 2 > DESK - 60: place(im, sh.filter(ImageFilter.GaussianBlur(6)), x, y + spr.height / 2 - 18, a * fade)
             place(im, spr, x, y - spr.height * sc_ / 2, a * fade, sc_)

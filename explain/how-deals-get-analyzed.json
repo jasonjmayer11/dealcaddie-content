@@ -68,16 +68,42 @@
     "id": "sheet",
     "kind": "sheet",
     "x": 750,
-    "y": 1170,
-    "s": 1.15,
+    "y": 1160,
+    "s": 1.08,
     "on": "sh",
     "off": "chat",
-    "fills": [
-     "f1",
-     "f2",
-     "f3"
+    "error": "err",
+    "rows": [
+     {
+      "label": "Price",
+      "value": "$300,000",
+      "on": "f1"
+     },
+     {
+      "label": "Rent",
+      "value": "$2,100?",
+      "on": "f2",
+      "guess": true
+     },
+     {
+      "label": "Repairs",
+      "value": "$5,000??",
+      "on": "f3",
+      "guess": true
+     },
+     {
+      "label": "Taxes",
+      "value": "$250?",
+      "on": "f3",
+      "guess": true
+     },
+     {
+      "label": "Cash flow",
+      "value": "#REF!",
+      "on": "err"
+     }
     ],
-    "error": "err"
+    "note": "example numbers"
    },
    {
     "id": "scr1",
@@ -107,7 +133,7 @@
      740,
      1140
     ],
-    "text": "?"
+    "text": "$?"
    },
    {
     "id": "chat",
