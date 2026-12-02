@@ -12,7 +12,6 @@
     "x": 290,
     "size": 380,
     "label": "Long-term",
-    "label_y": 1378,
     "label_fill": [
      70,
      110,
@@ -30,7 +29,6 @@
     "x": 790,
     "size": 380,
     "label": "Short-term",
-    "label_y": 1378,
     "label_fill": [
      201,
      168,
@@ -149,7 +147,7 @@
      110,
      168
     ],
-    "foot": "Jan  ·  ·  ·  Dec"
+    "foot": "Jan  \u00b7  \u00b7  \u00b7  Dec"
    },
    {
     "kind": "calendar",
@@ -175,7 +173,7 @@
      168,
      76
     ],
-    "foot": "Jan  ·  ·  ·  Dec"
+    "foot": "Jan  \u00b7  \u00b7  \u00b7  Dec"
    },
    {
     "kind": "pill",

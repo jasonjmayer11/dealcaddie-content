@@ -12,7 +12,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 PAPER = (247, 243, 233); GRID = (212, 220, 228); INKC = (30, 30, 34); WOOD = (226, 205, 176); WOOD2 = (214, 190, 158)
 MARK = (255, 214, 92); REDC = (222, 64, 52); GREENC = (34, 150, 74); BLUEC = (178, 214, 240); CREAM = (255, 252, 244)
 GOLDC = (201, 168, 76); FOREST = (12, 74, 42)
-DESK = 1500
+DESK = 1450
+YOFF = -50                                                 # stage lifted 50px so nothing important sits in the platform caption area
 K = 2                                                         # supersample
 
 
@@ -316,20 +317,19 @@ def make(ctx):
         for i in range(4):
             u = (s_ - i * .16) / .6
             if not 0 < u < 1: continue
-            e = ease_in_out(u); x = it["from"][0] + (it["to"][0] - it["from"][0]) * e; y = it["from"][1] + (it["to"][1] - it["from"][1]) * e - 160 * 4 * e * (1 - e)
+            e = ease_in_out(u); x = it["from"][0] + (it["to"][0] - it["from"][0]) * e; y = it["from"][1] + (it["to"][1] - it["from"][1]) * e - 160 * 4 * e * (1 - e) + YOFF
             p = Pen(90, 70, i * 13 + int(now * 7)); p.rect(6, 6, 84, 64, r=8, fill=(255, 255, 255), width=4); p.text(it.get("text", "$"), 45, 35, 40)
             place(im, p.done().rotate((i * 40 + u * 200) % 60 - 30, expand=True, resample=Image.BICUBIC), x, y - 35, min(1, u * 5, (1 - u) * 5))
 
     # ---------------------------------------------------------------- header: title + chapter tabs
     def header(im, now, tab):
         g = ImageDraw.Draw(im); t = SK.get("title", "")
-        f = font(F_SEMI, 28); g.text((W / 2, 60), t, font=f, fill=(80, 80, 86), anchor="mm")
-        tabs = SK["tabs"]; tw, gap = 182, 10; x0 = (W - (len(tabs) * tw + (len(tabs) - 1) * gap)) / 2
+        tabs = SK["tabs"]; tw, gap = 170, 10; x0 = (W - (len(tabs) * tw + (len(tabs) - 1) * gap)) / 2      # below TikTok's top tabs
         f2 = font(F_SEMI, 27)
         for i, name in enumerate(tabs):
             x = x0 + i * (tw + gap); on = i == tab
-            g.rounded_rectangle([x, 88, x + tw, 146], radius=12, fill=(GOLDC if on else (238, 234, 224)), outline=(INKC if on else (190, 186, 176)), width=4 if on else 2)
-            g.text((x + tw / 2, 117), name, font=f2, fill=(INKC if on else (130, 130, 134)), anchor="mm")
+            g.rounded_rectangle([x, 248, x + tw, 302], radius=12, fill=(GOLDC if on else (238, 234, 224)), outline=(INKC if on else (190, 186, 176)), width=4 if on else 2)
+            g.text((x + tw / 2, 275), name, font=f2, fill=(INKC if on else (130, 130, 134)), anchor="mm")
 
     def caption_card(im, units, now):
         f = font(F_HEAD, 58); sp = 16; rows, cur, ws = [], [], 0
@@ -341,7 +341,7 @@ def make(ctx):
         pages = [rows[i:i + 2] for i in range(0, len(rows), 2)]; page = pages[0]
         for pg in pages:
             if pg[0][0][0]["t0"] - LEADIN <= now: page = pg
-        lh = 76; ch = 60 + lh * len(page); y0 = 186
+        lh = 76; ch = 60 + lh * len(page); y0 = 322
         p = Pen(960, ch + 20, int(now * 7)); p.rect(8, 8, 952, ch + 8, r=26, fill=(255, 255, 255), width=5); place(im, p.done(), W / 2, y0)
         g = ImageDraw.Draw(im)
         for r, row in enumerate(page):
@@ -374,11 +374,11 @@ def make(ctx):
                 if off > .3: continue
                 fade = 1 - off / .3
             a, sc_ = (1.0, 1.0) if not it.get("on") else pop_k(on)
-            x, y, s = it["x"], it["y"], it.get("s", 1.0)
+            x, y, s = it["x"], it["y"] + YOFF, it.get("s", 1.0)
             for mv in it.get("moves", []):
                 m_ = S(mv["on"])
                 if m_ is None: break
-                k = ease_in_out(min(1, m_ / .6)); x, y, s = x + (mv.get("x", x) - x) * k, y + (mv.get("y", y) - y) * k, s + (mv.get("s", s) - s) * k
+                k = ease_in_out(min(1, m_ / .6)); ty_ = mv["y"] + YOFF if "y" in mv else y; x, y, s = x + (mv.get("x", x) - x) * k, y + (ty_ - y) * k, s + (mv.get("s", s) - s) * k
             SCL[0] = s; spr = OBJ[it["kind"]](it, now); SCL[0] = 1.0
             sh = Image.new("RGBA", (spr.width, 28), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([spr.width * .1, 0, spr.width * .9, 27], fill=(60, 40, 20, 60))
             if y + spr.height / 2 > DESK - 60: place(im, sh.filter(ImageFilter.GaussianBlur(6)), x, y + spr.height / 2 - 18, a * fade)

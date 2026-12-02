@@ -62,7 +62,6 @@
     "size": 150,
     "on": "dp",
     "label": "Down",
-    "label_y": 1378,
     "label_size": 28,
     "hook": true
    },
@@ -75,7 +74,6 @@
     "text": "CLOSING",
     "on": "cc",
     "label": "Closing",
-    "label_y": 1378,
     "label_size": 28,
     "hook": true
    },
@@ -86,7 +84,6 @@
     "size": 130,
     "on": "rp",
     "label": "Repairs",
-    "label_y": 1378,
     "label_size": 28,
     "hook": true
    },
@@ -97,7 +94,6 @@
     "size": 140,
     "on": "rs",
     "label": "Reserves",
-    "label_y": 1378,
     "label_size": 28,
     "hook": true
    }

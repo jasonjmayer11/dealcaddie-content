@@ -4,7 +4,7 @@
   "sub": "The 1031 exchange, explained."
  },
  "post_title": "Sell a rental and delay the tax bill: the 1031 exchange, explained.",
- "example": "Not tax advice · rules are strict, talk to a tax pro",
+ "example": "Not tax advice \u00b7 rules are strict, talk to a tax pro",
  "stage": {
   "items": [
    {
@@ -57,7 +57,6 @@
     ],
     "hook": false,
     "label": "Middleman",
-    "label_y": 1378,
     "label_on": "mid"
    },
    {

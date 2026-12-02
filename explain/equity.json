@@ -53,8 +53,7 @@
     "kind": "bank",
     "x": 950,
     "size": 190,
-    "label": "Your loan",
-    "label_y": 1378
+    "label": "Your loan"
    }
   ],
   "flights": [

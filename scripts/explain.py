@@ -28,7 +28,9 @@ LINE = (226, 222, 210); DEEP = (10, 52, 31); DEEP2 = (22, 92, 53)
 TONE = {"good": GREEN, "bad": RED, "warn": AMBER, "gold": GOLD_D, None: INK, "ink": INK}
 CX = W // 2
 VIS_Y = 470                      # top of the visual area
-CAP_Y = 1370                     # captions (kept above the platform UI at the bottom)
+CAP_Y = 1275                     # captions: inside the TikTok/Reels safe zone (y < ~1440, clear of the right-side buttons)
+SAFE_CX = 522                    # caption centre, nudged left of the like/comment column
+CAP_W = 800
 
 # ------------------------------------------------------------------ voice + timeline
 LEAD, GAP, LEADIN = 0.2, 0.06, 0.04
@@ -174,7 +176,7 @@ def icon(kind, d=58):
 ICON = {k: icon(k) for k in ("check", "x")}
 
 # ------------------------------------------------------------------ visuals (each returns an RGBA layer W x ~880)
-VH = 800
+VH = 730
 
 def v_stack(sp, now):
     """Rows of label/value cards joined by operator badges; the result row is highlighted."""
@@ -747,11 +749,12 @@ def v_people(sp, now):
 VIS = {"shield": v_shield, "timeline": v_timeline, "people": v_people, "split": v_split, "screen": v_screen, "journey": v_journey, "flow": v_flow, "house": v_house, "compare": v_compare, "stack": v_stack, "bars": v_bars, "check": v_check, "big": v_big, "gauge": v_gauge, "morph": v_morph}
 
 # ------------------------------------------------------------------ captions (spoken words pop as they're heard)
-def caption(units, now, size=64, max_rows=2):
+def caption(units, now, size=64, max_rows=2, maxw=None):
+    maxw = maxw or CAP_W
     rows, cur, wsum = [], [], 0
     for u in units:
         l = T(u["show"], F_HEAD, size, FOREST if u["accent"] else INK, -0.01)
-        if cur and wsum + 16 + l.width > 940: rows.append(cur); cur, wsum = [], 0
+        if cur and wsum + 16 + l.width > maxw: rows.append(cur); cur, wsum = [], 0
         cur.append((u, l)); wsum += (16 if len(cur) > 1 else 0) + l.width
     if cur: rows.append(cur)
     pages = [rows[i:i + max_rows] for i in range(0, len(rows), max_rows)]; page = pages[0]
@@ -828,7 +831,7 @@ def body(now):
     for units in sc["_units"]:                                 # caption = the line being spoken now
         if units and units[0]["t0"] - LEADIN <= now: cu = units
     if sc["_units"] and now >= sc["_units"][0][0]["t0"] - LEADIN:
-        place(f, caption(cu, now), CX, CAP_Y)
+        place(f, caption(cu, now), SAFE_CX, CAP_Y)
     return f
 
 BADGE_H = 104
@@ -856,7 +859,7 @@ def end_frame(now):
     return f
 
 # ------------------------------------------------------------------ cartoon story mode: one living street, characters acting out the idea
-GROUND = 1330
+GROUND = 1170                    # lifted so captions sit above the TikTok/Reels caption area
 BSC = 1.2                                        # building scale
 SKY_T, SKY_B = (150, 205, 240), (214, 236, 248)
 _WB = None
@@ -1251,7 +1254,7 @@ def stage_world(now, final=False):
                             sparkle(f, x + ox * nh.width, y + oy * nh.height, 26 * (1 + .3 * math.sin(t_ * 9 + j)), max(0, 1 - t_ / 1.2))
         if it.get("label") and (it.get("label_on") is None or ws(it["label_on"]) is not None):
             la, lsc = (1, 1) if final or not it.get("label_on") else pop(it["label_on"], now, 0.4)
-            ly = it.get("label_y", y + 14)
+            ly = it.get("label_y", y + 4)                                   # just above the caption plate
             place(f, pill(it["label"], fill=tuple(it.get("label_fill", WHITE)), color=tuple(it.get("label_color", INK)), size=it.get("label_size", 32), track=0.02, padx=24, pady=14), x, ly, la, lsc)
     if not final:
         for fl in ST.get("flights", []):
@@ -1333,9 +1336,9 @@ def cartoon_frame(now):
     for units in sc_["_units"]:
         if units and units[0]["t0"] - LEADIN <= now: cu = units
     if cu:
-        cy_ = GROUND + 170; cap = caption(cu, now)
-        plate = Image.new("RGBA", (1000, cap.height + 40), (0, 0, 0, 0)); ImageDraw.Draw(plate).rounded_rectangle([0, 0, 999, cap.height + 39], radius=30, fill=(255, 255, 255, 238))
-        place(f, plate, CX, cy_ - 22); place(f, cap, CX, cy_)
+        cy_ = GROUND + 96; cap = caption(cu, now, 58, maxw=760)                 # plate ends above ~1440: clear of the TikTok/Reels caption area
+        plate = Image.new("RGBA", (830, cap.height + 36), (0, 0, 0, 0)); ImageDraw.Draw(plate).rounded_rectangle([0, 0, 829, cap.height + 35], radius=30, fill=(255, 255, 255, 240))
+        place(f, plate, SAFE_CX, cy_ - 20); place(f, cap, SAFE_CX, cy_)
     return f
 
 SKETCH = None
