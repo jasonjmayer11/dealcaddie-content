@@ -13,7 +13,8 @@ PAPER = (247, 243, 233); GRID = (212, 220, 228); INKC = (30, 30, 34); WOOD = (22
 MARK = (255, 214, 92); REDC = (222, 64, 52); GREENC = (34, 150, 74); BLUEC = (178, 214, 240); CREAM = (255, 252, 244)
 GOLDC = (201, 168, 76); FOREST = (12, 74, 42)
 DESK = 1450
-YOFF = -50                                                 # stage lifted 50px so nothing important sits in the platform caption area
+YOFF = -50
+STAGE_TOP = 565                                            # nothing may tuck under the caption card                                                 # stage lifted 50px so nothing important sits in the platform caption area
 K = 2                                                         # supersample
 
 
@@ -323,6 +324,22 @@ def make(ctx):
             p = Pen(90, 70, i * 13 + int(now * 7)); p.rect(6, 6, 84, 64, r=8, fill=(255, 255, 255), width=4); p.text(it.get("text", "$"), 45, 35, 40)
             place(im, p.done().rotate((i * 40 + u * 200) % 60 - 30, expand=True, resample=Image.BICUBIC), x, y - 35, min(1, u * 5, (1 - u) * 5))
 
+    def flow(im, it, now, fade):
+        s_ = S(it["on"]); st = S(it.get("stamp")); vals = it["values"]; x0, x1 = it["from"][0], it["to"][0]
+        for i, v in enumerate(vals):
+            u = (s_ - i * it.get("gap", .42)) / 1.5
+            if not 0 < u < 1: continue
+            lane = it["from"][1] + (i % 3) * 120 + YOFF; ty = it["to"][1] + YOFF
+            e = ease_in_out(min(1, u / .8)); x = x0 + (x1 - x0) * e; y = lane + (ty - lane) * e
+            sc = 1.4 * (1 - .55 * max(0, (u - .7) / .3)); a = fade * min(1, u * 6) * (1 - max(0, (u - .85) / .15))
+            p = Pen(190, 170, i * 31 + int(now * 7)); p.rect(8, 8, 182, 118, r=14, fill=(255, 255, 255), width=4); house_doodle(p, 95, 58, 80)
+            if st is not None and u > .35:
+                good = v.startswith("+"); p.rect(20, 112, 170, 162, r=20, fill=(GREENC if good else REDC), width=4)
+                p.text(v + "/mo", 95, 136, 34, (255, 255, 255))
+            spr = p.done()
+            if sc != 1: spr = spr.resize((max(1, int(spr.width * sc)), max(1, int(spr.height * sc))), Image.LANCZOS)
+            place(im, spr, x, y - spr.height / 2, a)
+
     # ---------------------------------------------------------------- header: title + chapter tabs
     def header(im, now, tab):
         g = ImageDraw.Draw(im); t = SK.get("title", "")
@@ -371,6 +388,9 @@ def make(ctx):
             if it["kind"] == "scraps":
                 if off is None: scrap(im, it, now)
                 continue
+            if it["kind"] == "flow":
+                if off is None or off < .3: flow(im, it, now, 1 if off is None else 1 - off / .3)
+                continue
             fade = 1.0
             if off is not None:
                 if off > .3: continue
@@ -383,6 +403,7 @@ def make(ctx):
                 k = ease_in_out(min(1, m_ / .6)); ty_ = mv["y"] + YOFF if "y" in mv else y; x, y, s = x + (mv.get("x", x) - x) * k, y + (ty_ - y) * k, s + (mv.get("s", s) - s) * k
             SCL[0] = s; spr = OBJ[it["kind"]](it, now); SCL[0] = 1.0
             sh = Image.new("RGBA", (spr.width, 28), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([spr.width * .1, 0, spr.width * .9, 27], fill=(60, 40, 20, 60))
+            if y - spr.height / 2 < STAGE_TOP and it["kind"] != "flow": y = STAGE_TOP + spr.height / 2
             if y + spr.height / 2 > DESK - 60: place(im, sh.filter(ImageFilter.GaussianBlur(6)), x, y + spr.height / 2 - 18, a * fade)
             place(im, spr, x, y - spr.height * sc_ / 2, a * fade, sc_)
         cu = None
