@@ -204,7 +204,7 @@ def make(ctx):
         return out.rotate(math.sin(now * 30) * 2.5, resample=Image.BICUBIC)            # rattling alarm clock
 
     def o_checklist(it, now):
-        w, h = 480, 520; p = Pen(w, h, boil(now, 5))
+        w, h = 480, 220 + 100 * len(it["rows"]); p = Pen(w, h, boil(now, 5))
         p.rect(10, 30, w - 10, h - 10, r=14, fill=(255, 250, 200))
         for i in range(6): p.ell(60 + i * 72, 30, 12, 18, fill=(200, 200, 200), width=4)
         p.text(it.get("title", ""), w / 2, 110, 56)

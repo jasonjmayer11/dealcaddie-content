@@ -1,0 +1,246 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW STRATEGIES GET PICKED",
+ "hook": {
+  "text": "Airbnb or a *lease?*",
+  "sub": ""
+ },
+ "post_title": "How most people pick a rental strategy, and a better way.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "HYPE",
+   "COSTS",
+   "OPTIONS",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "house",
+    "kind": "listing",
+    "title": "ONE HOUSE",
+    "x": 540,
+    "y": 1070,
+    "s": 1.25,
+    "off": "c0",
+    "rows": [
+     {
+      "label": "WHICH STRATEGY?",
+      "on": "hk",
+      "mark": "q"
+     }
+    ]
+   },
+   {
+    "id": "hype",
+    "kind": "burst",
+    "x": 800,
+    "y": 700,
+    "s": 1.05,
+    "on": "hot",
+    "off": "c0",
+    "text": "AIRBNB\n= $$$?"
+   },
+   {
+    "id": "ck",
+    "kind": "checklist",
+    "x": 540,
+    "y": 1060,
+    "s": 1.15,
+    "on": "c0",
+    "off": "opt",
+    "title": "SHORT-TERM COSTS",
+    "mark": "q",
+    "rows": [
+     {
+      "label": "Furniture",
+      "on": "c1"
+     },
+     {
+      "label": "Cleaning",
+      "on": "c2"
+     },
+     {
+      "label": "Empty nights",
+      "on": "c3"
+     },
+     {
+      "label": "City rules",
+      "on": "c4"
+     }
+    ]
+   },
+   {
+    "id": "o1",
+    "kind": "note",
+    "x": 250,
+    "y": 760,
+    "on": "opt",
+    "off": "ph",
+    "text": "Medium-\nterm",
+    "fs": 46,
+    "rot": -6,
+    "w": 280,
+    "h": 230
+   },
+   {
+    "id": "o2",
+    "kind": "note",
+    "x": 820,
+    "y": 760,
+    "on": "o2",
+    "off": "ph",
+    "text": "Section 8",
+    "fs": 46,
+    "rot": 5,
+    "w": 300,
+    "h": 200,
+    "color": [
+     190,
+     226,
+     250
+    ]
+   },
+   {
+    "id": "o3",
+    "kind": "note",
+    "x": 270,
+    "y": 1150,
+    "on": "o3",
+    "off": "ph",
+    "text": "House\nhack",
+    "fs": 46,
+    "rot": 4,
+    "w": 280,
+    "h": 230,
+    "color": [
+     255,
+     205,
+     200
+    ]
+   },
+   {
+    "id": "o4",
+    "kind": "note",
+    "x": 810,
+    "y": 1160,
+    "on": "o4",
+    "off": "ph",
+    "text": "BRRRR",
+    "fs": 50,
+    "rot": -4,
+    "w": 280,
+    "h": 200,
+    "color": [
+     200,
+     236,
+     200
+    ]
+   },
+   {
+    "id": "o5",
+    "kind": "note",
+    "x": 540,
+    "y": 1320,
+    "on": "o5",
+    "off": "ph",
+    "text": "Fix & flip",
+    "fs": 46,
+    "rot": 2,
+    "w": 300,
+    "h": 190
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 660,
+    "y": 1052,
+    "s": 0.92,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "strategies",
+      "on": "ph"
+     }
+    ],
+    "sparkle": "cf"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 700,
+    "s": 1.0,
+    "on": "sv",
+    "text": "7 IN\nONE"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "Airbnb, or a regular *lease*? Most people pick whatever's *hot* on social media.",
+     "do": [
+      "hk~lease",
+      "hot~hot"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "But short-term rentals cost more to *run*. *Furniture*, *cleaning*, *empty* nights between guests. And some cities *restrict* them.",
+     "do": [
+      "c0~run",
+      "c1~furniture",
+      "c2~cleaning",
+      "c3~empty",
+      "c4~restrict"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "And there are more *options*: medium-term, *Section* 8, *house* hacking, *BRRRR*, fix and *flip*.",
+     "do": [
+      "opt~options",
+      "o2~section",
+      "o3~house",
+      "o4~brrrr",
+      "o5~flip"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "DealCaddie runs all *seven* strategies on the same house, so you can see which one actually *cash flows* best.",
+     "do": [
+      "ph~dealcaddie",
+      "sv~seven",
+      "cf~cash"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Pick the strategy, not the hype. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "Airbnb or a regular lease? Most people pick whatever's hot on social media.\n\nBut short-term rentals cost more to run (furniture, cleaning, empty nights) and some cities restrict them. And there are more options: medium-term, Section 8, house hacking, BRRRR, fix and flip.\n\nDealCaddie runs all 7 strategies on the same house, so you can see which one actually cash flows best.\n\n#realestateinvesting #rentalproperty #airbnb #realestatetips"
+}

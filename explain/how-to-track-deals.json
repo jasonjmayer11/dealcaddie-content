@@ -1,0 +1,223 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW DEALS GET TRACKED",
+ "hook": {
+  "text": "Where did that *deal* go?",
+  "sub": ""
+ },
+ "post_title": "How most people keep track of deals they like, and what they miss.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "SAVE",
+   "FORGET",
+   "MISS",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "lst",
+    "kind": "listing",
+    "title": "EXAMPLE LISTING",
+    "x": 540,
+    "y": 1070,
+    "s": 1.25,
+    "off": "fg",
+    "rows": [
+     {
+      "label": "ASKING  $465,000",
+      "on": "hk",
+      "mark": "none"
+     }
+    ]
+   },
+   {
+    "id": "st0",
+    "kind": "stamp",
+    "x": 540,
+    "y": 1330,
+    "on": "ss",
+    "off": "bk",
+    "text": "SCREENSHOT",
+    "w": 620,
+    "rot": -6,
+    "color": [
+     60,
+     60,
+     66
+    ]
+   },
+   {
+    "id": "n1",
+    "kind": "note",
+    "x": 250,
+    "y": 760,
+    "on": "bk",
+    "off": "fg",
+    "text": "bookmark\n#47",
+    "fs": 46,
+    "rot": -6,
+    "w": 280,
+    "h": 230
+   },
+   {
+    "id": "n2",
+    "kind": "note",
+    "x": 830,
+    "y": 1280,
+    "on": "me",
+    "off": "fg",
+    "text": "Me: check\nthis one!",
+    "fs": 44,
+    "rot": 5,
+    "w": 320,
+    "h": 230,
+    "color": [
+     190,
+     226,
+     250
+    ]
+   },
+   {
+    "id": "feed",
+    "kind": "feed",
+    "x": 540,
+    "y": 1080,
+    "s": 1.0,
+    "on": "fg",
+    "off": "dr",
+    "clock": "2 weeks later"
+   },
+   {
+    "id": "qm",
+    "kind": "qmark",
+    "x": 850,
+    "y": 760,
+    "on": "nb",
+    "off": "dr"
+   },
+   {
+    "id": "l2",
+    "kind": "listing",
+    "title": "THAT SAME HOUSE",
+    "x": 540,
+    "y": 1070,
+    "s": 1.25,
+    "on": "dr",
+    "off": "ph",
+    "rows": [
+     {
+      "label": "WAS  $465,000",
+      "on": "dr",
+      "mark": "none"
+     },
+     {
+      "label": "NOW  $445,000",
+      "on": "dr2",
+      "mark": "check"
+     }
+    ]
+   },
+   {
+    "id": "st",
+    "kind": "stamp",
+    "x": 540,
+    "y": 1395,
+    "on": "miss",
+    "off": "ph",
+    "text": "MISSED IT",
+    "w": 560,
+    "rot": -9
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 660,
+    "y": 1052,
+    "s": 0.92,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "pipeline",
+      "on": "ph"
+     }
+    ],
+    "sparkle": "al"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 700,
+    "s": 1.0,
+    "on": "al",
+    "text": "PRICE\nDROP!"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "You find a deal you like, but you're not *ready*. So you *screenshot* it. Or *bookmark* it. Or text it to *yourself*.",
+     "do": [
+      "hk~ready",
+      "ss~screenshot",
+      "bk~bookmark",
+      "me~yourself"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "Two weeks *later*, you can't remember which one it was, or what the *numbers* were.",
+     "do": [
+      "fg~later",
+      "nb~numbers"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "And you never saw the price *drop* that made it a *deal*.",
+     "do": [
+      "dr~drop",
+      "dr2~deal",
+      "miss~deal"
+     ],
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "DealCaddie saves every deal to your *pipeline*, with its numbers and status. And it *alerts* you when the price drops, or the house goes pending.",
+     "do": [
+      "ph~dealcaddie",
+      "pl~pipeline",
+      "al~alerts"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Save it once. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "How most people keep track of deals they like: screenshots, bookmarks, texts to themselves.\n\nTwo weeks later, you can't remember which one it was or what the numbers were. And you never saw the price drop that made it a deal.\n\nDealCaddie saves every deal to your pipeline with its numbers and status, and alerts you when the price drops or it goes pending.\n\nExample listing.\n#realestateinvesting #rentalproperty #dealflow #realestatetips"
+}

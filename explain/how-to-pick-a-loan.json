@@ -1,0 +1,212 @@
+{
+ "style": "sketch",
+ "voice_speed": 1.22,
+ "series": "HOW LOANS GET PICKED",
+ "hook": {
+  "text": "Is 20% down *the best?*",
+  "sub": ""
+ },
+ "post_title": "How most buyers pick a loan, and why comparing matters.",
+ "sketch": {
+  "title": "DEALCADDIE \u00b7 EXPLAINED",
+  "tabs": [
+   "ONE LOAN",
+   "WHAT IF",
+   "REDO",
+   "FIX"
+  ],
+  "items": [
+   {
+    "id": "sheet",
+    "kind": "sheet",
+    "x": 560,
+    "y": 1100,
+    "s": 1.05,
+    "off": "ph",
+    "note": "example numbers",
+    "rows": [
+     {
+      "label": "Price",
+      "value": "$300,000",
+      "on": "hk"
+     },
+     {
+      "label": "Down",
+      "value": "20%",
+      "on": "d"
+     },
+     {
+      "label": "Rate",
+      "value": "7.0%",
+      "on": "r"
+     },
+     {
+      "label": "Term",
+      "value": "30 yrs",
+      "on": "t"
+     },
+     {
+      "label": "Payment",
+      "value": "$1,597",
+      "on": "t"
+     }
+    ],
+    "error": "err",
+    "moves": [
+     {
+      "on": "w1",
+      "x": 700,
+      "y": 1140,
+      "s": 0.85
+     }
+    ]
+   },
+   {
+    "id": "n1",
+    "kind": "note",
+    "x": 240,
+    "y": 760,
+    "on": "w1",
+    "off": "ph",
+    "text": "5% down?",
+    "fs": 48,
+    "rot": -6,
+    "w": 290,
+    "h": 200
+   },
+   {
+    "id": "n2",
+    "kind": "note",
+    "x": 250,
+    "y": 1020,
+    "on": "w2",
+    "off": "ph",
+    "text": "Buy\npoints?",
+    "fs": 48,
+    "rot": 4,
+    "w": 280,
+    "h": 230,
+    "color": [
+     190,
+     226,
+     250
+    ]
+   },
+   {
+    "id": "n3",
+    "kind": "note",
+    "x": 260,
+    "y": 1290,
+    "on": "w3",
+    "off": "ph",
+    "text": "15-year?",
+    "fs": 48,
+    "rot": -3,
+    "w": 290,
+    "h": 200,
+    "color": [
+     255,
+     205,
+     200
+    ]
+   },
+   {
+    "id": "clk",
+    "kind": "clock",
+    "x": 860,
+    "y": 700,
+    "s": 0.75,
+    "on": "hand",
+    "off": "ph"
+   },
+   {
+    "id": "ph",
+    "kind": "phone",
+    "x": 660,
+    "y": 1052,
+    "s": 0.92,
+    "on": "ph",
+    "screens": [
+     {
+      "img": "scenarios",
+      "on": "ph"
+     }
+    ],
+    "sparkle": "sd"
+   },
+   {
+    "id": "one",
+    "kind": "burst",
+    "x": 250,
+    "y": 700,
+    "s": 1.0,
+    "on": "sd",
+    "text": "SIDE BY\nSIDE"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "tab": 0,
+   "lines": [
+    {
+     "voice": "Most buyers run the numbers on *one* loan. Twenty percent *down*, a seven percent *rate*, thirty *years*. Done.",
+     "do": [
+      "hk~one",
+      "d~down",
+      "r~rate",
+      "t~years"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 1,
+   "lines": [
+    {
+     "voice": "But what if you put *five* percent down? Or paid *points* for a lower rate? Or took a *fifteen* year loan?",
+     "do": [
+      "w1~five",
+      "w2~points",
+      "w3~fifteen"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": 2,
+   "lines": [
+    {
+     "voice": "Every *what if* means rebuilding the *spreadsheet* by hand.",
+     "do": [
+      "hand~what",
+      "err~spreadsheet"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "tab": 3,
+   "lines": [
+    {
+     "voice": "DealCaddie puts up to four loan *scenarios* side by *side*: the payment, cash flow, and cash to close for each.",
+     "do": [
+      "ph~dealcaddie",
+      "sc~scenarios",
+      "sd~side"
+     ]
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "Compare the loans before you commit. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "Most buyers run the numbers on one loan: 20% down, one rate, 30 years.\n\nBut what if you put 5% down? Paid points for a lower rate? Took a 15-year loan? Every what-if means rebuilding the spreadsheet.\n\nDealCaddie puts up to 4 loan scenarios side by side, with the payment, cash flow and cash to close for each.\n\nExample numbers. Not financial advice.\n#realestateinvesting #rentalproperty #mortgage #realestatetips"
+}
