@@ -271,7 +271,8 @@
       "day~day",
       "nm~numbers",
       "mt~matches"
-     ]
+     ],
+     "pause": 1.2
     }
    ]
   },
