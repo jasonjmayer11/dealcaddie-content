@@ -1,10 +1,11 @@
 name: Daily Deal Verdict reel
 
 on:
-  schedule:
-    # Twice a day (UTC). GitHub may start scheduled runs a few minutes late.
-    - cron: "17 13 * * *"   # ~6–7am Denver
-    - cron: "47 21 * * *"   # ~2–3pm Denver
+  # Schedule paused Dec 4 2026 (verdict reels aren't in the rotation; queue.txt is empty).
+  # To resume, restore:
+  # schedule:
+  #   - cron: "17 13 * * *"   # ~6–7am Denver
+  #   - cron: "47 21 * * *"   # ~2–3pm Denver
   workflow_dispatch:
     inputs:
       listing:
