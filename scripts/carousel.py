@@ -59,7 +59,7 @@ def slide(S, M, i, n, kind):
             A.shadow(L, ac, W * .38, y + ac.height / 2, blur=10, a=45)
             if S.get("verdict"): A.place(L, A.stamp(S["verdict"][0], 380, A.RED if S["verdict"][1] == "red" else A.TURF, 9, 56), W * .8, y + ac.height / 2)
             y += ac.height + 10
-            gl.text((W - 70, y + 20), "Example: a real DealCaddie analysis", font=A.font(A.F_MED, 28), fill=(110, 110, 116), anchor="ra"); y += 60
+            gl.text((W - 70, y + 20), "Example: a real DealCaddie analysis (8.3 BUY)", font=A.font(A.F_MED, 28), fill=(110, 110, 116), anchor="ra"); y += 60
         bt, bb = top + 70, desk - 20; oy = int(bt + max(0, (bb - bt - y) / 2))
         im.alpha_composite(L.crop((0, 0, W, H - oy)), (0, oy))
     elif t == "cta":

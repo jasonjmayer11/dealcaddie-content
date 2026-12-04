@@ -6,7 +6,7 @@
    "type": "cover",
    "title": "7 numbers to check before you *buy* *a* *rental*",
    "sub": "Most first-time buyers only look at the price.",
-   "phone": "analysis",
+   "phone": "analysis-8",
    "note": "save this\nfor your next\nshowing"
   },
   {
@@ -19,7 +19,7 @@
     "= your realistic rent"
    ],
    "example": [
-    "$3,630/mo",
+    "$3,150/mo",
     "estimated rent"
    ]
   },
@@ -33,7 +33,7 @@
     "\u2212 insurance \u2212 repairs \u2212 vacancy"
    ],
    "example": [
-    "+$325/mo",
+    "+$672/mo",
     "monthly cash flow"
    ],
    "verdict": [
@@ -51,12 +51,12 @@
     "cash you put in"
    ],
    "example": [
-    "2.54%",
+    "10.02%",
     "cash-on-cash return"
    ],
    "verdict": [
-    "BELOW 8%",
-    "red"
+    "ABOVE 8%",
+    "green"
    ]
   },
   {
@@ -69,7 +69,7 @@
     "\u00f7 price"
    ],
    "example": [
-    "6.15%",
+    "6.92%",
     "cap rate"
    ]
   },
@@ -83,7 +83,7 @@
     "+ repairs + reserves"
    ],
    "example": [
-    "$148,170",
+    "$80,500",
     "cash to close"
    ]
   },
@@ -97,11 +97,11 @@
     "for empty months and fixes"
    ],
    "example": [
-    "86%",
+    "76%",
     "break-even occupancy"
    ],
    "verdict": [
-    "14% CUSHION",
+    "24% CUSHION",
     "green"
    ]
   },
@@ -115,21 +115,21 @@
     "the return you want"
    ],
    "example": [
-    "$332K",
+    "$466K",
     "max offer at your target"
    ],
    "verdict": [
-    "ASKING $465K",
-    "red"
+    "ASKING $350K",
+    "green"
    ]
   },
   {
    "type": "cta",
    "title": "Check all 7 in about *10* *seconds.*",
    "sub": "Paste any Zillow link or address into DealCaddie.",
-   "phone": "strategies",
+   "phone": "analysis-8",
    "offer": "Try Pro free\nfor 14 days"
   }
  ],
- "caption": "7 numbers to check before you buy a rental (save this for your next showing):\n\n1. What it will really rent for\n2. Monthly cash flow\n3. Cash-on-cash return\n4. Cap rate\n5. Cash to close\n6. Vacancy and repairs\n7. Your max offer\n\nDealCaddie checks all 7 in about 10 seconds. Paste any Zillow link or address. Try Pro free for 14 days.\n\nExamples come from a real DealCaddie analysis. Education only, not financial advice.\n#realestateinvesting #rentalproperty #firstrental #realestatetips"
+ "caption": "7 numbers to check before you buy a rental (save this for your next showing):\n\n1. What it will really rent for\n2. Monthly cash flow\n3. Cash-on-cash return\n4. Cap rate\n5. Cash to close\n6. Vacancy and repairs\n7. Your max offer\n\nDealCaddie checks all 7 in about 10 seconds. Paste any Zillow link or address. Try Pro free for 14 days.\n\nExamples come from a real DealCaddie analysis (an 8.3 BUY in Denver). Education only, not financial advice.\n#realestateinvesting #rentalproperty #firstrental #realestatetips"
 }
