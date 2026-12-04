@@ -183,12 +183,16 @@ def visual(i, im, W, top, bot):
         place(im, burst("10\nSEC", .9), W * .9, top + 60)
         shadow(im, answer_card("+$325/mo", "cash flow, in 10 sec", 400, TURF, rot=-2, seed=3), W * .25, bot - 120, blur=10, a=50)
         arrow(im, [(W * .25, top + 470), (W * .27, top + 500), (W * .25, bot - 215)])
-    elif i == 1:                                                # deals come to you: map + pushes
-        ph = device("deals.jpg", pw); shadow(im, ph, W * .5, mid - 10, rot=2)
-        ic = ICON()
-        shadow(im, notif(ic, "3 new deals in Aurora under $500K", "1188 Ironton St · +$318/mo and 2 more"), W / 2, top + 110, blur=14, a=60)
-        shadow(im, notif(ic, "Price cut $15K in Aurora under $500K", "2047 Dayton St · +$205/mo"), W / 2, top + 300, blur=14, a=60)
-        place(im, burst("DAILY", .85, 10), W * .86, bot - 150)
+    elif i == 1:                                                # deals come to you: explainer left, full cash-flow map right
+        ph = device("deals", pw); shadow(im, ph, W * .76, mid, rot=3)
+        pill = Pen(540, 92, 4); pill.rect(6, 6, 534, 86, r=42, fill=(255, 255, 255), width=5); pill.text("Downtown Denver · 2+ beds", 270, 46, 38); pl = pill.done()
+        shadow(im, pl, W * .3, top + 55, blur=10, a=50)
+        cards = [("$750K", "your budget and area"), ("+$200/mo", "your cash flow target"), ("+$ / −$", "cash flow on every pin")]
+        gap = (H_ - 150) / 3
+        for j, (b_, s_) in enumerate(cards):
+            shadow(im, answer_card(b_, s_, 470, TURF if j else FOREST, rot=(-2, 1.5, -1)[j], seed=j + 8), W * .28, top + 150 + gap * j + gap / 2, blur=10, a=50)
+        arrow(im, [(W * .52, top + 150 + gap * 2.5), (W * .56, top + 150 + gap * 2.35), (W * .6, top + 150 + gap * 2.05)])
+        place(im, burst("DAILY", .8, 10), W * .93, top + 40)
     elif i == 2:                                                # first rental: Zillow link → 3 plain answers
         ph = device("analysis", pw); shadow(im, ph, W * .76, mid, rot=3)
         pill = Pen(540, 92, 4); pill.rect(6, 6, 534, 86, r=42, fill=(255, 255, 255), width=5); pill.text("zillow.com/homedetails/…", 270, 46, 40); pl = pill.done()
