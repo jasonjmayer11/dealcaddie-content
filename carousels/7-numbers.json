@@ -1,0 +1,135 @@
+{
+ "slug": "7-numbers",
+ "series": "RENTAL BASICS",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "7 numbers to check before you *buy* *a* *rental*",
+   "sub": "Most first-time buyers only look at the price.",
+   "phone": "analysis",
+   "note": "save this\nfor your next\nshowing"
+  },
+  {
+   "type": "tip",
+   "n": 1,
+   "title": "What it will *really* *rent* *for*",
+   "body": "Check rents for similar homes nearby. Not the listing's guess, and not what you hope.",
+   "formula": [
+    "similar homes nearby",
+    "= your realistic rent"
+   ],
+   "example": [
+    "$3,630/mo",
+    "estimated rent"
+   ]
+  },
+  {
+   "type": "tip",
+   "n": 2,
+   "title": "Monthly *cash flow*",
+   "body": "What's left each month after every cost. Positive means the house pays you.",
+   "formula": [
+    "rent \u2212 mortgage \u2212 taxes",
+    "\u2212 insurance \u2212 repairs \u2212 vacancy"
+   ],
+   "example": [
+    "+$325/mo",
+    "monthly cash flow"
+   ],
+   "verdict": [
+    "PAYS YOU",
+    "green"
+   ]
+  },
+  {
+   "type": "tip",
+   "n": 3,
+   "title": "Cash-on-cash *return*",
+   "body": "How hard your own money works. Many investors aim for 8% or more.",
+   "formula": [
+    "yearly cash flow \u00f7",
+    "cash you put in"
+   ],
+   "example": [
+    "2.54%",
+    "cash-on-cash return"
+   ],
+   "verdict": [
+    "BELOW 8%",
+    "red"
+   ]
+  },
+  {
+   "type": "tip",
+   "n": 4,
+   "title": "Cap *rate*",
+   "body": "The return before any loan. Handy for comparing two houses side by side.",
+   "formula": [
+    "yearly income after costs",
+    "\u00f7 price"
+   ],
+   "example": [
+    "6.15%",
+    "cap rate"
+   ]
+  },
+  {
+   "type": "tip",
+   "n": 5,
+   "title": "Cash to *close*",
+   "body": "The money you need on day one. Down payment is only part of it.",
+   "formula": [
+    "down payment + closing costs",
+    "+ repairs + reserves"
+   ],
+   "example": [
+    "$148,170",
+    "cash to close"
+   ]
+  },
+  {
+   "type": "tip",
+   "n": 6,
+   "title": "Vacancy and *repairs*",
+   "body": "Houses sit empty and things break. Set money aside every month, even when nothing's wrong.",
+   "formula": [
+    "a slice of rent, every month,",
+    "for empty months and fixes"
+   ],
+   "example": [
+    "86%",
+    "break-even occupancy"
+   ],
+   "verdict": [
+    "14% CUSHION",
+    "green"
+   ]
+  },
+  {
+   "type": "tip",
+   "n": 7,
+   "title": "Your *max* *offer*",
+   "body": "The highest price where the deal still hits your target. Know it before you make an offer.",
+   "formula": [
+    "work backward from",
+    "the return you want"
+   ],
+   "example": [
+    "$332K",
+    "max offer at your target"
+   ],
+   "verdict": [
+    "ASKING $465K",
+    "red"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Check all 7 in about *10* *seconds.*",
+   "sub": "Paste any Zillow link or address into DealCaddie.",
+   "phone": "strategies",
+   "offer": "Try Pro free\nfor 14 days"
+  }
+ ],
+ "caption": "7 numbers to check before you buy a rental (save this for your next showing):\n\n1. What it will really rent for\n2. Monthly cash flow\n3. Cash-on-cash return\n4. Cap rate\n5. Cash to close\n6. Vacancy and repairs\n7. Your max offer\n\nDealCaddie checks all 7 in about 10 seconds. Paste any Zillow link or address. Try Pro free for 14 days.\n\nExamples come from a real DealCaddie analysis. Education only, not financial advice.\n#realestateinvesting #rentalproperty #firstrental #realestatetips"
+}
