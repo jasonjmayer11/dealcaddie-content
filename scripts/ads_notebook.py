@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.environ.get("AD_SRC", "/tmp/claude-0/ads/src")
+SRC = os.environ.get("AD_SRC") or os.path.join(ROOT, "assets", "brand")
 HAND = os.path.join(ROOT, "fonts", "PatrickHand-Regular.woff")
 IN = "/usr/share/fonts/opentype/inter/"
 F_BLACK, F_XB, F_BOLD, F_SEMI, F_MED = IN + "InterDisplay-Black.otf", IN + "InterDisplay-ExtraBold.otf", IN + "Inter-Bold.otf", IN + "Inter-SemiBold.otf", IN + "Inter-Medium.otf"

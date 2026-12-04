@@ -3,8 +3,8 @@ name: Publish carousel
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Release tag of the carousel (carousel-<slug>-YYYYMMDD)"
+      slug:
+        description: "Carousel file in carousels/ (e.g. 7-numbers)"
         required: true
       platforms:
         description: "Comma list, e.g. instagram,facebook,tiktok or x,threads,linkedin"
@@ -26,20 +26,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch the slides
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Render the slides (4:5 feed + 9:16 TikTok)
         run: |
-          TAG="${{ github.event.inputs.tag }}"
-          gh release download "$TAG" -p "*.png" -D post
-          gh release view "$TAG" --json body --jq .body > post/caption.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter
+          pip install --quiet pillow numpy requests
+          S="${{ github.event.inputs.slug }}"
+          python3 scripts/carousel.py "carousels/$S.json" post feed
+          python3 scripts/carousel.py "carousels/$S.json" post story
+          python3 -c "import json,sys; open('post/caption.txt','w').write(json.load(open('carousels/$S.json'))['caption'])"
           ls post
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slides
+          path: post/*.png
+          retention-days: 14
       - name: Post via Upload-Post
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
           POST_PLATFORMS: ${{ github.event.inputs.platforms }}
           SCHEDULE_AT: ${{ github.event.inputs.schedule_at }}
-        run: |
-          pip install --quiet requests
-          python3 scripts/post_carousel.py post "${{ github.event.inputs.tag }}" post/caption.txt
+        run: python3 scripts/post_carousel.py post "carousel-${{ github.event.inputs.slug }}" post/caption.txt
