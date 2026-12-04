@@ -1,0 +1,89 @@
+{
+ "slug": "cash-flow-map",
+ "series": "FIND DEALS",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Stop scrolling listings. Find *cash* *flow* on a map.",
+   "sub": "How to find rentals that pay you, in 3 steps.",
+   "phone": "deals",
+   "note": "see cash flow\nbefore you\nclick"
+  },
+  {
+   "type": "screen",
+   "title": "Step 1: Set your *area* and *budget*",
+   "body": "Draw it on the map, or type it the way you'd say it.",
+   "phone": "buybox",
+   "points": [
+    [
+     "Draw it",
+     "your area on the map"
+    ],
+    [
+     "Type it",
+     "\"3 beds under $500K\""
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Step 2: Set your *cash flow target*",
+   "body": "Tell it what a good deal means to you.",
+   "phone": "deals",
+   "points": [
+    [
+     "+$200/mo",
+     "your cash flow target"
+    ],
+    [
+     "Mid-term",
+     "your strategy"
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Step 3: Read the map. *Green* *pays* *you.*",
+   "body": "Every pin shows estimated monthly cash flow.",
+   "phone": "deals",
+   "points": [
+    [
+     "+$ green",
+     "pays you every month"
+    ],
+    [
+     "\u2212$ red",
+     "costs you every month"
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Tap a pin. The analysis is *already* *done.*",
+   "body": "Rent, costs, score and max offer, in one tap.",
+   "phone": "analysis-8",
+   "points": [
+    [
+     "8.3",
+     "deal score \u00b7 BUY"
+    ],
+    [
+     "+$672/mo",
+     "long-term cash flow"
+    ],
+    [
+     "$80,500",
+     "cash to close"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Find your next rental on a *cash* *flow* map.",
+   "sub": "Set your area and cash flow target once. DealCaddie checks new listings every day.",
+   "phone": "deals",
+   "offer": "Try Pro free\nfor 14 days"
+  }
+ ],
+ "caption": "Stop scrolling listings. Find cash flow on a map.\n\n1. Set your area and budget (draw it, or type \"3 beds under $500K\")\n2. Set your cash flow target, like +$200/mo\n3. Read the map: every pin shows estimated monthly cash flow. Green pays you, red costs you.\n\nTap any pin and the full analysis is already done.\n\nDealCaddie checks new listings every day. Try Pro free for 14 days.\n\n#realestateinvesting #rentalproperty #cashflow #realestatetips"
+}

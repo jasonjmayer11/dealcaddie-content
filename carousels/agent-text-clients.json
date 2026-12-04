@@ -1,0 +1,94 @@
+{
+ "slug": "agent-text-clients",
+ "series": "FOR AGENTS",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Stop sending clients *listings.* Send them the *numbers.*",
+   "sub": "How agents win (and keep) investor clients.",
+   "phone": "share.jpg",
+   "note": "for agents with\ninvestor clients"
+  },
+  {
+   "type": "chat",
+   "title": "Your client asks: \"*Does* *it* *cash* *flow?*\"",
+   "bubbles": [
+    [
+     "them",
+     "Saw this one on Zillow. Does it cash flow?"
+    ],
+    [
+     "me",
+     "Let me run some numbers and get back to you."
+    ],
+    [
+     "them",
+     "Never mind, it's pending."
+    ]
+   ],
+   "note": "sound\nfamiliar?"
+  },
+  {
+   "type": "screen",
+   "title": "Paste the listing. Get the answer in *seconds.*",
+   "body": "Rent, costs, cash flow and a deal score.",
+   "phone": "analysis-8",
+   "points": [
+    [
+     "8.3",
+     "deal score \u00b7 BUY"
+    ],
+    [
+     "+$672/mo",
+     "cash flow"
+    ],
+    [
+     "10.02%",
+     "cash-on-cash"
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Send a report with *your* *name* *on* *it.*",
+   "body": "Your photo and contact card on every report.",
+   "phone": "share.jpg",
+   "points": [
+    [
+     "One tap",
+     "to text or email it"
+    ],
+    [
+     "Live",
+     "they can tweak the numbers"
+    ]
+   ]
+  },
+  {
+   "type": "chat",
+   "title": "Now your client says *yes* *faster.*",
+   "bubbles": [
+    [
+     "them",
+     "Saw 5795 Biscay on Zillow. Does it cash flow?"
+    ],
+    [
+     "me",
+     "Ran the numbers: 7.5, a BUY at $440K. Report attached."
+    ],
+    [
+     "them",
+     "That was fast. Can we see it Saturday?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Be the agent who *answers* *first.*",
+   "sub": "Branded deal reports, client portals and buy boxes.",
+   "phone": "share.jpg",
+   "offer": "Agents: try it\nfree for 14 days"
+  }
+ ],
+ "caption": "Stop sending investor clients listings. Send them the numbers.\n\nYour client asks \"does it cash flow?\" Most agents say \"let me check\" and the deal is gone.\n\nWith DealCaddie: paste the listing, get rent, costs, cash flow and a deal score in seconds, then text your client a report with your name and photo on it.\n\nBe the agent who answers first. Agents: try it free for 14 days.\n\n#realestateagent #realtorlife #investorfriendly #realestateinvesting"
+}

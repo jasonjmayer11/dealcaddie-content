@@ -1,0 +1,85 @@
+{
+ "slug": "agent-overnight",
+ "series": "FOR AGENTS",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Your clients' deals, *found* *overnight.*",
+   "sub": "Stop running numbers at 10pm. Here's how.",
+   "phone": "portal-new.webp",
+   "note": "for agents who\nwant nights back"
+  },
+  {
+   "type": "screen",
+   "title": "Save each client's *buy* *box*",
+   "body": "Area, budget, beds and the strategy they want.",
+   "phone": "buybox",
+   "points": [
+    [
+     "Priya",
+     "Denver \u00b7 $350K\u2013$650K"
+    ],
+    [
+     "3+ beds",
+     "long-term rental"
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "DealCaddie *checks* *new* *listings* *daily*",
+   "body": "It runs the rental numbers on every match for you.",
+   "phone": "deals",
+   "points": [
+    [
+     "Every day",
+     "new listings checked"
+    ],
+    [
+     "Every match",
+     "fully analyzed"
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Clients wake up to a *shortlist*",
+   "body": "Under your name, with a \"New this week\" tag.",
+   "phone": "portal-new.webp",
+   "points": [
+    [
+     "8.1",
+     "top pick's deal score"
+    ],
+    [
+     "+$2,211/mo",
+     "best cash flow"
+    ]
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "They tap *Interested* or *Pass*",
+   "body": "You know what they like before you call.",
+   "phone": "portal-new.webp",
+   "points": [
+    [
+     "Interested",
+     "book the showing"
+    ],
+    [
+     "Pass",
+     "skip it, no call needed"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Get your *nights* *back.*",
+   "sub": "Client buy boxes, daily deal checks and branded portals.",
+   "phone": "portal-new.webp",
+   "offer": "Agents: try it\nfree for 14 days"
+  }
+ ],
+ "caption": "Your clients' deals, found overnight.\n\n1. Save each client's buy box: area, budget, beds, strategy\n2. DealCaddie checks new listings every day and runs the rental numbers on every match\n3. Clients wake up to a shortlist under your name, with a \"New this week\" tag\n4. They tap Interested or Pass, so you know what they like before you call\n\nGet your nights back. Agents: try it free for 14 days.\n\n#realestateagent #realtorlife #investorfriendly #realestateinvesting"
+}
