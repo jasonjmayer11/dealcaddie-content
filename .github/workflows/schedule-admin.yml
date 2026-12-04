@@ -9,7 +9,7 @@ on:
         required: true
         default: list
       job_id:
-        description: "Upload-Post job_id to cancel"
+        description: "Upload-Post job_id to cancel (or id=ISO;id=ISO for reschedule)"
         required: false
 
 permissions:

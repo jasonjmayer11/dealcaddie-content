@@ -92,3 +92,10 @@ elif sys.argv[1] == "fbpages":
         r = requests.get("https://api.upload-post.com/api/uploadposts/facebook/pages", headers=H, params={"profile": prof}, timeout=60)
         import re as _re
         print(prof, r.status_code, _re.sub(r'"(access_token|token)"\s*:\s*"[^"]*"', '"\\1":"<hidden>"', r.text)[:1500])
+elif sys.argv[1] == "reschedule":
+    # "job_id=2026-12-07T15:42:00Z;job_id=..."  → moves each scheduled job to its new time (media unchanged)
+    import time
+    for pair in [x.strip() for x in sys.argv[2].split(";") if x.strip()]:
+        jid, when = pair.split("=", 1)
+        r = requests.patch(f"{API}/{jid}", headers=H, json={"scheduled_date": when}, timeout=60)
+        print(jid, when, r.status_code, r.text[:160]); time.sleep(1.2)

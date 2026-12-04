@@ -1,0 +1,45 @@
+name: Publish carousel
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag of the carousel (carousel-<slug>-YYYYMMDD)"
+        required: true
+      platforms:
+        description: "Comma list, e.g. instagram,facebook,tiktok or x,threads,linkedin"
+        required: true
+        default: "instagram,facebook,tiktok"
+      schedule_at:
+        description: "Optional publish time, ISO-8601 UTC. Blank = now."
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the slides
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.tag }}"
+          gh release download "$TAG" -p "*.png" -D post
+          gh release view "$TAG" --json body --jq .body > post/caption.txt
+          ls post
+      - name: Post via Upload-Post
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
+          POST_PLATFORMS: ${{ github.event.inputs.platforms }}
+          SCHEDULE_AT: ${{ github.event.inputs.schedule_at }}
+        run: |
+          pip install --quiet requests
+          python3 scripts/post_carousel.py post "${{ github.event.inputs.tag }}" post/caption.txt
