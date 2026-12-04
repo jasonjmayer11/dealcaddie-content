@@ -152,10 +152,9 @@ def bubble(text, me, maxw=560, fs=38):
     return im
 
 def footer(im, W, y):
-    icon = Image.open(os.path.join(SRC, "app-icon.png")).convert("RGBA").resize((88, 88), Image.LANCZOS)
-    g = ImageDraw.Draw(im); f = font(F_XB, 46); tw = 88 + 18 + f.getlength("DealCaddie"); x = (W - tw) / 2
-    g.rounded_rectangle([x - 3, y - 3, x + 91, y + 91], radius=22, fill=INK); g.rounded_rectangle([x, y, x + 88, y + 88], radius=20, fill=(255, 255, 255)); im.alpha_composite(icon, (int(x), int(y)))
-    g.text((x + 106, y + 44), "Deal", font=f, fill=FOREST, anchor="lm"); g.text((x + 106 + f.getlength("Deal"), y + 44), "Caddie", font=f, fill=TURF, anchor="lm")
+    lg = Image.open(os.path.join(SRC, "dealcaddie-logo.png")).convert("RGBA")          # the app's real logo (house mark + wordmark)
+    h = 92; lg = lg.resize((int(lg.width * h / lg.height), h), Image.LANCZOS)
+    im.alpha_composite(lg, (int((W - lg.width) / 2), int(y)))
 
 def arrow(im, pts, width=7, color=INK, head=26):
     p = Pen(im.width, im.height, 9); p.line(pts, width=width, color=color, amp=.8)
@@ -167,7 +166,7 @@ def arrow(im, pts, width=7, color=INK, head=26):
 ICON = lambda: Image.open(os.path.join(SRC, "app-icon.png")).convert("RGBA")
 ADS = [
  ("1-investors-time", "For investors who don't want to spend 10 minutes on every listing.", "Paste any listing. *Know* in *10* *seconds.*"),
- ("2-investors-deals", "For investors who want deals to come to them.", "Set your budget and area. *DealCaddie* *finds* *the* *deals.*"),
+ ("2-investors-deals", "For investors who want deals to come to them.", "Set your area and *cash* *flow* *target.* DealCaddie *finds* *the* *deals.*"),
  ("3-first-rental", "For anyone buying their first rental.", "Paste a Zillow link. *See* *if* *it* *pays* *you.*"),
  ("4-agents-clients", "For agents with investor clients.", "Paste a listing. *Text* *your* *client* *the* *numbers.*"),
  ("5-agents-10pm", "For agents who don't want to run numbers at 10pm.", "DealCaddie *finds* *your* *clients'* *deals* and runs the numbers."),
@@ -187,12 +186,11 @@ def visual(i, im, W, top, bot):
         ph = device("deals", pw); shadow(im, ph, W * .76, mid, rot=3)
         pill = Pen(540, 92, 4); pill.rect(6, 6, 534, 86, r=42, fill=(255, 255, 255), width=5); pill.text("Downtown Denver · 2+ beds", 270, 46, 38); pl = pill.done()
         shadow(im, pl, W * .3, top + 55, blur=10, a=50)
-        cards = [("$750K", "your budget and area"), ("+$200/mo", "your cash flow target"), ("+$ / −$", "cash flow on every pin")]
+        cards = [("+$200/mo", "your cash flow target"), ("+$ / −$", "cash flow on every pin"), ("Daily", "new matches, sent to you")]
         gap = (H_ - 150) / 3
         for j, (b_, s_) in enumerate(cards):
-            shadow(im, answer_card(b_, s_, 470, TURF if j else FOREST, rot=(-2, 1.5, -1)[j], seed=j + 8), W * .28, top + 150 + gap * j + gap / 2, blur=10, a=50)
-        arrow(im, [(W * .52, top + 150 + gap * 2.5), (W * .56, top + 150 + gap * 2.35), (W * .6, top + 150 + gap * 2.05)])
-        place(im, burst("DAILY", .8, 10), W * .93, top + 40)
+            shadow(im, answer_card(b_, s_, 470, FOREST if j == 2 else TURF, rot=(-2, 1.5, -1)[j], seed=j + 8), W * .28, top + 150 + gap * j + gap / 2, blur=10, a=50)
+        arrow(im, [(W * .52, top + 150 + gap * 1.5), (W * .56, top + 150 + gap * 1.4), (W * .6, top + 150 + gap * 1.2)])
     elif i == 2:                                                # first rental: Zillow link → 3 plain answers
         ph = device("analysis", pw); shadow(im, ph, W * .76, mid, rot=3)
         pill = Pen(540, 92, 4); pill.rect(6, 6, 534, 86, r=42, fill=(255, 255, 255), width=5); pill.text("zillow.com/homedetails/…", 270, 46, 40); pl = pill.done()
