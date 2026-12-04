@@ -79,9 +79,10 @@ def device(name, tw):
     return can
 
 def wrap(text, f, maxw):
-    words, lines, cur = text.split(), [], ""
+    text = text.replace("cash flow", "cash\u00a0flow").replace("*cash* *flow*", "*cash\u00a0flow*")   # never split "cash flow"
+    words, lines, cur = [w for w in text.split(" ") if w], [], ""
     for w in words:
-        t = (cur + " " + w).strip()
+        t = (cur + " " + w).strip(" ")
         if f.getlength(t.replace("*", "")) <= maxw: cur = t
         else: lines.append(cur); cur = w
     return lines + [cur]
@@ -90,7 +91,7 @@ def marked_text(im, text, x, y, f, color, maxw, lh, align="left", mark=MARK):
     """*word* gets a highlighter swipe. Returns the bottom y."""
     g = ImageDraw.Draw(im); sp = f.getlength(" ")
     for line in wrap(text, f, maxw):
-        words = line.split(); tw = sum(f.getlength(w.replace("*", "")) for w in words) + sp * (len(words) - 1)
+        words = line.split(" "); tw = sum(f.getlength(w.replace("*", "")) for w in words) + sp * (len(words) - 1)
         cx = x if align == "left" else x - tw / 2
         asc, desc = f.getmetrics(); xs = []; run = None
         for w in words:                                          # one swipe per run of marked words
@@ -102,7 +103,7 @@ def marked_text(im, text, x, y, f, color, maxw, lh, align="left", mark=MARK):
         for a, b in xs: g.rounded_rectangle([a - 8, y + asc * .30, b + 8, y + asc * 1.06], radius=6, fill=mark)
         cx = x if align == "left" else x - tw / 2
         for w in words:
-            clean = w.replace("*", ""); g.text((cx, y), clean, font=f, fill=color); cx += f.getlength(clean) + sp
+            clean = w.replace("*", ""); g.text((cx, y), clean.replace("\u00a0", " "), font=f, fill=color); cx += f.getlength(clean) + sp
         y += lh
     return y
 
@@ -186,11 +187,11 @@ def visual(i, im, W, top, bot):
         ph = device("deals", pw); shadow(im, ph, W * .76, mid, rot=3)
         pill = Pen(540, 92, 4); pill.rect(6, 6, 534, 86, r=42, fill=(255, 255, 255), width=5); pill.text("Downtown Denver · 2+ beds", 270, 46, 38); pl = pill.done()
         shadow(im, pl, W * .3, top + 55, blur=10, a=50)
-        cards = [("+$200/mo", "your cash flow target"), ("+$ / −$", "cash flow on every pin"), ("Daily", "new matches, sent to you")]
+        cards = [("Mid-term", "your strategy: mid-term rental"), ("+$200/mo", "your cash flow target"), ("+$ / −$", "cash flow on every pin")]
         gap = (H_ - 150) / 3
         for j, (b_, s_) in enumerate(cards):
-            shadow(im, answer_card(b_, s_, 470, FOREST if j == 2 else TURF, rot=(-2, 1.5, -1)[j], seed=j + 8), W * .28, top + 150 + gap * j + gap / 2, blur=10, a=50)
-        arrow(im, [(W * .52, top + 150 + gap * 1.5), (W * .56, top + 150 + gap * 1.4), (W * .6, top + 150 + gap * 1.2)])
+            shadow(im, answer_card(b_, s_, 470, FOREST if j == 0 else TURF, rot=(-2, 1.5, -1)[j], seed=j + 8), W * .28, top + 150 + gap * j + gap / 2, blur=10, a=50)
+        arrow(im, [(W * .52, top + 150 + gap * 2.5), (W * .56, top + 150 + gap * 2.35), (W * .6, top + 150 + gap * 2.05)])
     elif i == 2:                                                # first rental: Zillow link → 3 plain answers
         ph = device("analysis", pw); shadow(im, ph, W * .76, mid, rot=3)
         pill = Pen(540, 92, 4); pill.rect(6, 6, 534, 86, r=42, fill=(255, 255, 255), width=5); pill.text("zillow.com/homedetails/…", 270, 46, 40); pl = pill.done()
@@ -227,7 +228,9 @@ def build(i, kind, out):
     top0 = 40 if kind == "feed" else 260; desk = H - (170 if kind == "feed" else 470)
     im = background(W, H, desk)
     y = for_card(im, for_line, top0, W)
-    y = marked_text(im, headline, W / 2, y + 22, font(F_BLACK, 84 if kind == "feed" else 92), FOREST, W - 120, 100 if kind == "feed" else 108, align="center")
+    hs = 84 if kind == "feed" else 92
+    while hs > 64 and len(wrap(headline, font(F_BLACK, hs), W - 120)) > 3: hs -= 2      # shrink until the headline fits in 3 lines
+    y = marked_text(im, headline, W / 2, y + 22, font(F_BLACK, hs), FOREST, W - 120, int(hs * 1.19), align="center")
     visual(i, im, W, y + 10, desk + (40 if kind == "feed" else 60))
     footer(im, W, desk + (42 if kind == "feed" else 56))
     im.convert("RGB").save(os.path.join(out, f"{slug}-{kind}.png"))
