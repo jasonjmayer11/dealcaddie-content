@@ -5,38 +5,80 @@
   {
    "type": "cover",
    "title": "Stop scrolling listings. Find *cash* *flow* on a map.",
-   "sub": "How to find rentals that pay you, in 3 steps.",
+   "sub": "Why finding a rental takes so long, and a faster way.",
    "phone": "deals",
    "note": "see cash flow\nbefore you\nclick"
   },
   {
-   "type": "stat",
-   "kicker": "Finding one good rental can mean checking",
-   "big": "100+",
-   "sub": "listings. *By* *hand.*",
-   "stamp": "EXHAUSTING",
-   "bad": true
+   "type": "problem",
+   "title": "Listing sites show the *price.* Not the *cash* *flow.*",
+   "body": "Every house looks the same until you run the numbers yourself.",
+   "cards": [
+    [
+     "$465,000",
+     "all the listing tells you"
+    ]
+   ],
+   "note": "but does it\npay me?"
   },
   {
-   "type": "versus",
-   "title": "There's a *faster* *way*",
-   "old": [
-    "Scroll listings at night",
-    "Look up rent for each one",
-    "Run the numbers by hand",
-    "The good one goes pending"
+   "type": "problem",
+   "title": "So you check them *one* *by* *one*",
+   "body": "Look up the rent. Guess taxes and insurance. Do the math. Repeat.",
+   "cards": [
+    [
+     "Rent?",
+     "look it up"
+    ],
+    [
+     "Costs?",
+     "guess them"
+    ],
+    [
+     "Cash flow?",
+     "do the math"
+    ]
    ],
-   "new": [
-    "Set your area once",
-    "Rent is pulled for you",
-    "Every listing analyzed",
-    "Cash flow on every pin"
+   "note_color": [
+    190,
+    226,
+    250
+   ],
+   "note": "times 50\nlistings"
+  },
+  {
+   "type": "problem",
+   "title": "And the good one goes *pending*",
+   "body": "By the time the numbers check out, someone faster already made an offer.",
+   "cards": [
+    [
+     "Pending",
+     "3 days on market"
+    ]
+   ],
+   "note": "missed it\nagain"
+  },
+  {
+   "type": "screen",
+   "title": "DealCaddie puts the *cash* *flow* on the map",
+   "body": "Every pin shows estimated monthly cash flow.",
+   "phone": "deals",
+   "points": [
+    [
+     "+$ green",
+     "pays you every month"
+    ],
+    [
+     "\u2212$ red",
+     "costs you every month"
+    ]
    ]
   },
   {
    "type": "screen",
-   "title": "Set your *area* and *cash flow target*",
-   "body": "Draw it on the map, or type it the way you'd say it.",
+   "side": "left",
+   "title": "Set your area and *cash flow target*",
+   "body": "Only see the deals that hit your number.",
    "phone": "deals",
    "points": [
     [
@@ -46,77 +88,34 @@
     [
      "Mid-term",
      "your strategy"
+    ],
+    [
+     "Daily",
+     "new listings checked"
     ]
    ]
   },
   {
-   "type": "pins",
-   "title": "Green *pays* *you.* Red *costs* *you.*",
-   "pins": [
-    [
-     "+$318",
-     0.18,
-     0.22
-    ],
-    [
-     "\u2212$140",
-     0.62,
-     0.14
-    ],
-    [
-     "+$205",
-     0.45,
-     0.42
-    ],
-    [
-     "\u2212$360",
-     0.12,
-     0.62
-    ],
-    [
-     "+$672",
-     0.66,
-     0.58
-    ],
-    [
-     "+$95",
-     0.36,
-     0.8
-    ]
-   ],
-   "note": "every pin =\nmonthly\ncash flow"
-  },
-  {
-   "type": "zoom",
+   "type": "screen",
    "title": "Tap a pin. The analysis is *already* *done.*",
+   "body": "Rent, costs, score and max offer, in one tap.",
    "phone": "analysis-8",
-   "crop": [
-    0.05,
-    0.33,
-    0.95,
-    0.7
-   ],
-   "label": "8.3 BUY\n+$1,962/mo"
-  },
-  {
-   "type": "notify",
-   "title": "New matches, *sent* *to* *you*",
-   "clock": "7:12",
-   "alerts": [
+   "points": [
     [
-     "3 new deals in Denver under $500K",
-     "5543 Hannibal Ct \u00b7 +$672/mo and 2 more"
+     "8.3",
+     "deal score \u00b7 BUY"
     ],
     [
-     "Price cut $20K on a saved deal",
-     "3525 N Saint Paul St \u00b7 8.9 BUY"
+     "+$672/mo",
+     "long-term cash flow"
     ]
-   ]
+   ],
+   "note": "real deal,\nDenver"
   },
   {
    "type": "cta",
    "title": "Find your next rental on a *cash* *flow* map.",
-   "sub": "Set your area and cash flow target once.",
+   "sub": "Set your area and cash flow target once. DealCaddie checks new listings every day.",
    "phone": "deals",
    "offer": "Try Pro free\nfor 14 days"
   }

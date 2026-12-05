@@ -10,32 +10,57 @@
    "note": "for agents who\nwant nights back"
   },
   {
-   "type": "stat",
-   "kicker": "It's 10pm and you're still",
-   "big": "10:02 PM",
-   "sub": "running numbers for a client's *wish* *list.*",
-   "stamp": "AGAIN?",
-   "bad": true
+   "type": "problem",
+   "title": "Every investor client has a *different* *wish* *list*",
+   "body": "Different areas, budgets, strategies and cash flow goals.",
+   "cards": [
+    [
+     "Priya",
+     "Denver \u00b7 under $650K"
+    ],
+    [
+     "Marcus",
+     "Aurora \u00b7 duplexes"
+    ],
+    [
+     "Lena",
+     "mid-term rentals"
+    ]
+   ],
+   "note": "and they all\nwant it now"
   },
   {
-   "type": "versus",
-   "title": "Flip the *workload*",
-   "old_head": "Tonight",
-   "new_head": "With DealCaddie",
-   "old": [
-    "Search listings for each client",
-    "Run every number by hand",
-    "Email a list nobody reads"
+   "type": "problem",
+   "title": "So your nights go to *searching* *and* *spreadsheets*",
+   "body": "Search listings for each client, run every number by hand, then email a list.",
+   "cards": [
+    [
+     "10:02 PM",
+     "still running numbers"
+    ]
    ],
-   "new": [
-    "Save each client's buy box",
-    "Every match analyzed daily",
-    "A shortlist under your name"
-   ]
+   "note_color": [
+    255,
+    205,
+    200
+   ],
+   "note": "again?"
+  },
+  {
+   "type": "problem",
+   "title": "And clients still *don't* *reply*",
+   "body": "A long email of listings is easy to ignore. You never hear what they actually liked.",
+   "cards": [
+    [
+     "0 replies",
+     "to last week's list"
+    ]
+   ],
+   "note": "crickets"
   },
   {
    "type": "screen",
-   "title": "Save each client's *buy* *box*",
+   "title": "DealCaddie saves each client's *buy* *box*",
    "body": "Area, budget, beds and the strategy they want.",
    "phone": "deals",
    "points": [
@@ -50,32 +75,42 @@
    ]
   },
   {
-   "type": "notify",
-   "title": "Your client wakes up to *this*",
-   "clock": "6:48",
-   "alerts": [
+   "type": "screen",
+   "side": "left",
+   "title": "It checks new listings *every* *day*",
+   "body": "And runs the rental numbers on every match, under your name.",
+   "phone": "portal-new.webp",
+   "points": [
     [
-     "Jordan found 3 new homes for you",
-     "1105 S Zenobia St \u00b7 8.1 BUY \u00b7 +$2,211/mo"
+     "8.1",
+     "top pick's deal score"
     ],
     [
-     "New this week in your shortlist",
-     "Rank them, or tap Interested / Pass"
+     "+$2,211/mo",
+     "best cash flow"
+    ],
+    [
+     "New",
+     "this week's matches"
     ]
    ]
   },
   {
-   "type": "zoom",
-   "title": "A shortlist *under* *your* *name*",
-   "body": "Ranked picks, each one already analyzed.",
+   "type": "screen",
+   "title": "Clients tap *Interested* or *Pass*",
+   "body": "You know what they like before you call.",
    "phone": "portal-new.webp",
-   "crop": [
-    0.04,
-    0.07,
-    0.96,
-    0.27
+   "points": [
+    [
+     "Interested",
+     "book the showing"
+    ],
+    [
+     "Pass",
+     "no call needed"
+    ]
    ],
-   "label": "Interested?\nPass? One tap."
+   "note": "they reply\nin one tap"
   },
   {
    "type": "cta",

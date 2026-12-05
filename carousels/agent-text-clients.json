@@ -10,8 +10,24 @@
    "note": "for agents with\ninvestor clients"
   },
   {
+   "type": "problem",
+   "title": "Investor clients don't buy *houses.* They buy *cash* *flow.*",
+   "body": "A listing link answers none of their real questions.",
+   "cards": [
+    [
+     "Rent?",
+     "not on the listing"
+    ],
+    [
+     "Cash flow?",
+     "not on the listing"
+    ]
+   ],
+   "note": "\"does it\ncash flow?\""
+  },
+  {
    "type": "chat",
-   "title": "Your client asks: \"*Does* *it* *cash* *flow?*\"",
+   "title": "So you get *this* *text*",
    "bubbles": [
     [
      "them",
@@ -29,42 +45,58 @@
    "note": "sound\nfamiliar?"
   },
   {
-   "type": "stat",
-   "kicker": "Running the numbers by hand can take",
-   "big": "30 min",
-   "sub": "per listing. Your client won't *wait* *that* *long.*",
-   "stamp": "TOO SLOW",
-   "bad": true
+   "type": "problem",
+   "title": "Running numbers by hand is *slow* (and easy to get wrong)",
+   "body": "Rent comps, taxes, insurance, financing, vacancy, repairs. For every listing.",
+   "cards": [
+    [
+     "#REF!",
+     "one broken formula"
+    ]
+   ],
+   "note_color": [
+    255,
+    205,
+    200
+   ],
+   "note": "10pm\nspreadsheet"
   },
   {
-   "type": "versus",
-   "title": "What your client *actually* *needs*",
-   "old_head": "A listing link",
-   "new_head": "A deal report",
-   "old": [
-    "Just the price",
-    "No rent estimate",
-    "No cash flow",
-    "\"Let me check\u2026\""
-   ],
-   "new": [
-    "Real rent estimate",
-    "Monthly cash flow",
-    "Deal score + max offer",
-    "Your name on it"
+   "type": "screen",
+   "title": "DealCaddie runs the numbers in *seconds*",
+   "body": "Paste the listing. Get rent, costs, cash flow and a score.",
+   "phone": "analysis-8",
+   "points": [
+    [
+     "8.3",
+     "deal score \u00b7 BUY"
+    ],
+    [
+     "+$672/mo",
+     "cash flow"
+    ],
+    [
+     "10.02%",
+     "cash-on-cash"
+    ]
    ]
   },
   {
-   "type": "zoom",
-   "title": "Your *name* *and* *photo* on every report",
+   "type": "screen",
+   "side": "left",
+   "title": "Send a report with *your* *name* *on* *it*",
+   "body": "Your photo and contact card on every report.",
    "phone": "share.jpg",
-   "crop": [
-    0.04,
-    0.06,
-    0.96,
-    0.2
-   ],
-   "label": "one tap to\ntext it"
+   "points": [
+    [
+     "One tap",
+     "to text or email it"
+    ],
+    [
+     "Live",
+     "they can tweak the numbers"
+    ]
+   ]
   },
   {
    "type": "chat",

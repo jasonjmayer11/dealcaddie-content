@@ -46,7 +46,6 @@ def slide(S, M, i, n, kind):
         y = A.marked_text(im, S["title"], 70, top + 110, A.font(A.F_BLACK, fs), A.FOREST, cw, int(fs * 1.15))
         y = A.marked_text(im, S["sub"], 70, y + 16, A.font(A.F_SEMI, 36), A.INK, cw, 48)
         A.place(im, A.note(S.get("note", "save this\nfor later"), 330, 230, fs=44, rot=-6), W * .24, max(y + 170, desk - 330))
-        A.place(im, A.burst("SWIPE\n→", .8, -10), W * .47, desk - 80)
     elif t == "tip":                                             # content drawn on its own layer, then centred in the page
         L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gl = ImageDraw.Draw(L)
         A.place(L, num_badge(S["n"], 170), 160, 85)
@@ -70,17 +69,31 @@ def slide(S, M, i, n, kind):
         y = A.marked_text(im, S["title"], W / 2, top + 80, A.font(A.F_BLACK, hs), A.FOREST, W - 120, int(hs * 1.18), align="center")
         if S.get("body"): y = A.marked_text(im, S["body"], W / 2, y + 6, A.font(A.F_MED, 40), A.INK, W - 140, 52, align="center")
         y += 30; bot = desk - 10; H_ = bot - y
-        ph = A.device(S["phone"], int(H_ * .94 / 2.1)); A.shadow(im, ph, W * .74, (y + bot) / 2, rot=3)
-        pts = S.get("points", []); gap = H_ / max(1, len(pts))
+        left = S.get("side") == "left"; px, cx = (W * .27, W * .73) if left else (W * .74, W * .28)
+        ph = A.device(S["phone"], int(H_ * .94 / 2.1)); A.shadow(im, ph, px, (y + bot) / 2, rot=-3 if left else 3)
+        pts = S.get("points", []); gap = (H_ - (240 if S.get("note") else 0)) / max(1, len(pts))
         for j, (big, small) in enumerate(pts):
             ac = A.answer_card(big, small, 470, A.TURF if big.startswith("+") else A.FOREST, rot=(-2, 1.5, -1)[j % 3], seed=j + i * 3)
-            A.shadow(im, ac, W * .28, y + gap * j + gap / 2, blur=10, a=45)
+            A.shadow(im, ac, cx, y + gap * j + gap / 2, blur=10, a=45)
+        if S.get("note"): A.place(im, A.note(S["note"], 330, 210, fs=42, rot=5 if left else -5), cx, bot - 110)
     elif t == "chat":                                            # a text thread that tells the story
         y = A.marked_text(im, S["title"], W / 2, top + 80, A.font(A.F_BLACK, 76), A.FOREST, W - 120, 90, align="center") + 50
         for side, text in S["bubbles"]:
             b_ = A.bubble(text, side == "me", 760, 44); x = W - 70 - b_.width / 2 if side == "me" else 70 + b_.width / 2
             A.shadow(im, b_, x, y + b_.height / 2, blur=8, a=40); y += b_.height + 34
         if S.get("note"): A.place(im, A.note(S["note"], 380, 220, fs=44, rot=-5), W * .27, desk - 150)
+    elif t == "problem":                                         # the challenge: headline, plain explanation, one card + a sticky note
+        y = A.marked_text(im, S["title"], W / 2, top + 100, A.font(A.F_BLACK, 80), A.FOREST, W - 130, 94, align="center")
+        y = A.marked_text(im, S["body"], W / 2, y + 16, A.font(A.F_MED, 44), A.INK, W - 170, 58, align="center") + 60
+        cards = S.get("cards", []); mid_ = (y + desk) / 2
+        if len(cards) == 1:
+            ac = A.answer_card(cards[0][0], cards[0][1], 620, A.RED if cards[0][0].startswith(("−", "-")) else A.FOREST, rot=-2, seed=i)
+            ac = ac.resize((int(ac.width * 1.2), int(ac.height * 1.2)), Image.LANCZOS); A.shadow(im, ac, W * .4, mid_ - 40, blur=10, a=45)
+        else:
+            gap = (desk - y - 40) / max(1, len(cards))
+            for j, (big, small) in enumerate(cards):
+                A.shadow(im, A.answer_card(big, small, 520, A.RED if big.startswith(("−", "-")) else A.FOREST, rot=(-2, 1.5, -1)[j % 3], seed=j + i), W * (.36 if j % 2 == 0 else .44), y + gap * j + gap / 2, blur=10, a=45)
+        if S.get("note"): A.place(im, A.note(S["note"], 340, 230, fs=44, rot=6, color=tuple(S.get("note_color", (255, 236, 140)))), W * .8, desk - 150)
     elif t == "stat":                                            # one giant number that stops the scroll
         y = A.marked_text(im, S["kicker"], W / 2, top + 110, A.font(A.F_BOLD, 50), A.INK, W - 160, 62, align="center") + 30
         f = A.font(A.F_BLACK, 250)
