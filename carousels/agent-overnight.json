@@ -6,7 +6,7 @@
    "type": "cover",
    "title": "Your MLS sends listings. It doesn't say if they *cash* *flow.*",
    "sub": "The gap every investor-friendly agent knows.",
-   "phone": "portal-clean.png",
+   "phone": "portal-two.png",
    "note": "for agents with\ninvestor clients"
   },
   {
@@ -156,7 +156,7 @@
    "side": "left",
    "title": "Clients get a shortlist *with* *the* *numbers*",
    "body": "Ranked by deal score, under your name.",
-   "phone": "portal-clean.png",
+   "phone": "portal-two.png",
    "points": [
     [
      "8.1",
@@ -176,7 +176,7 @@
    "type": "screen",
    "title": "They tap *Interested* or *Pass*",
    "body": "You know what they like before you call.",
-   "phone": "portal-clean.png",
+   "phone": "portal-two.png",
    "points": [
     [
      "Interested",
@@ -193,7 +193,7 @@
    "type": "cta",
    "title": "Listings *plus* *the* *numbers.* Under your name.",
    "sub": "Client buy boxes, daily underwriting and branded portals.",
-   "phone": "portal-clean.png",
+   "phone": "portal-two.png",
    "offer": "Agents: try it\nfree for 14 days"
   }
  ],
