@@ -140,11 +140,12 @@ def slide(S, M, i, n, kind):
         y = A.marked_text(im, S["title"], W / 2, top + 80, A.font(A.F_BLACK, hs), A.FOREST, W - 120, int(hs * 1.18), align="center")
         if S.get("body"): y = A.marked_text(im, S["body"], W / 2, y + 6, A.font(A.F_MED, 40), A.INK, W - 140, 52, align="center")
         y += 30; bot = desk - 10; H_ = bot - y
-        left = S.get("side") == "left"; px, cx = (W * .27, W * .73) if left else (W * .74, W * .28)
+        left = S.get("side") == "left"; px, cx = (W * .27, W * (.68 if kind == "story" else .73)) if left else (W * .74, W * .28)
+        cwid = 420 if kind == "story" else 470
         ph = A.device(S["phone"], int(H_ * .94 / 2.1)); A.shadow(im, ph, px, (y + bot) / 2, rot=-3 if left else 3)
         pts = S.get("points", []); gap = (H_ - (240 if S.get("note") else 0)) / max(1, len(pts))
         for j, (big, small) in enumerate(pts):
-            ac = A.answer_card(big, small, 470, A.TURF if big.startswith("+") else A.FOREST, rot=(-2, 1.5, -1)[j % 3], seed=j + i * 3)
+            ac = A.answer_card(big, small, cwid, A.TURF if big.startswith("+") else A.FOREST, rot=(-2, 1.5, -1)[j % 3], seed=j + i * 3)
             A.shadow(im, ac, cx, y + gap * j + gap / 2, blur=10, a=45)
         if S.get("note"): A.place(im, A.note(S["note"], 330, 210, fs=42, rot=5 if left else -5), cx, bot - 110)
     elif t == "chat":                                            # a text thread that tells the story
