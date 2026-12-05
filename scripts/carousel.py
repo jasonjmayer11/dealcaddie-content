@@ -80,7 +80,22 @@ def v_feed(o):
         g.text((230, y + 74), "cash flow?", font=A.font(A.F_BOLD, 30), fill=A.RED)
     return im
 
-VIS = {"sheet": v_sheet, "listing": v_listing, "inbox": v_inbox, "clock": v_clock, "feed": v_feed}
+def v_chats(o):
+    w, h = 860, 760; p = A.Pen(w, h, 66); p.rect(10, 10, w - 10, h - 10, r=30, fill=(255, 255, 255)); p.rect(10, 10, 300, h - 10, r=30, fill=(244, 243, 239))
+    p.text("AI chats", 160, 60, 42); im = p.done(); g = ImageDraw.Draw(im)
+    chats = o.get("chats"); rh = (h - 120) / len(chats)
+    for k, c in enumerate(chats):
+        y = 100 + k * rh
+        if k == 0: g.rounded_rectangle([24, y + 4, 290, y + rh - 4], radius=14, fill=(226, 236, 228))
+        g.text((40, y + rh / 2), c, font=A.font(A.F_MED, 26), fill=A.INK, anchor="lm")
+    for k, (side, t) in enumerate(o.get("msgs")):
+        f = A.font(A.F_MED, 28); lines = A.wrap(t, f, 400); bw = max(f.getlength(l) for l in lines) + 40; bh = 24 + 36 * len(lines)
+        y = 110 + k * 150; x = w - 40 - bw if side == "me" else 330
+        g.rounded_rectangle([x, y, x + bw, y + bh], radius=22, fill=(10, 132, 255) if side == "me" else (236, 236, 238))
+        for j, l in enumerate(lines): g.text((x + 20, y + 14 + 36 * j), l, font=f, fill=(255, 255, 255) if side == "me" else A.INK)
+    return im
+
+VIS = {"chats": v_chats, "sheet": v_sheet, "listing": v_listing, "inbox": v_inbox, "clock": v_clock, "feed": v_feed}
 
 def page_chip(im, W, i, n, y):
     g = ImageDraw.Draw(im); t = f"{i}/{n}"; f = A.font(A.F_SEMI, 30); tw = f.getlength(t)
@@ -153,7 +168,7 @@ def slide(S, M, i, n, kind):
             gap = (desk - y - 40) / max(1, len(cards))
             for j, (big, small) in enumerate(cards):
                 A.shadow(im, A.answer_card(big, small, 520, A.RED if big.startswith(("−", "-")) else A.FOREST, rot=(-2, 1.5, -1)[j % 3], seed=j + i), W * (.36 if j % 2 == 0 else .44), y + gap * j + gap / 2, blur=10, a=45)
-        if S.get("note"): A.place(im, A.note(S["note"], 340, 230, fs=44, rot=6, color=tuple(S.get("note_color", (255, 236, 140)))), W * .8, desk - 150)
+        if S.get("note"): A.place(im, A.note(S["note"], 340, 230, fs=44, rot=6, color=tuple(S.get("note_color", (255, 236, 140)))), W * S.get("note_x", .8), desk - S.get("note_up", 150))
     elif t == "stat":                                            # one giant number that stops the scroll
         y = A.marked_text(im, S["kicker"], W / 2, top + 110, A.font(A.F_BOLD, 50), A.INK, W - 160, 62, align="center") + 30
         f = A.font(A.F_BLACK, 250)
