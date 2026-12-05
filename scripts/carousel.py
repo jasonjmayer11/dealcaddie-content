@@ -81,6 +81,63 @@ def slide(S, M, i, n, kind):
             b_ = A.bubble(text, side == "me", 760, 44); x = W - 70 - b_.width / 2 if side == "me" else 70 + b_.width / 2
             A.shadow(im, b_, x, y + b_.height / 2, blur=8, a=40); y += b_.height + 34
         if S.get("note"): A.place(im, A.note(S["note"], 380, 220, fs=44, rot=-5), W * .27, desk - 150)
+    elif t == "stat":                                            # one giant number that stops the scroll
+        y = A.marked_text(im, S["kicker"], W / 2, top + 110, A.font(A.F_BOLD, 50), A.INK, W - 160, 62, align="center") + 30
+        f = A.font(A.F_BLACK, 250)
+        while f.getlength(S["big"]) > W - 140: f = A.font(A.F_BLACK, f.size - 10)
+        p = A.Pen(W - 120, f.size + 120, 21); p.rect(8, 8, W - 128, f.size + 112, r=40, fill=(255, 255, 255), width=6); A.shadow(im, p.done(), W / 2, y + (f.size + 120) / 2, blur=12, a=45)
+        g.text((W / 2, y + (f.size + 120) / 2), S["big"], font=f, fill=A.RED if S.get("bad") else A.TURF, anchor="mm")
+        y += f.size + 170
+        y = A.marked_text(im, S["sub"], W / 2, y, A.font(A.F_BLACK, 64), A.FOREST, W - 140, 76, align="center")
+        if S.get("stamp"): A.place(im, A.stamp(S["stamp"], 470, A.RED if S.get("bad") else A.TURF, -8, 62), W / 2, min(desk - 120, y + 110))
+    elif t == "versus":                                          # old way vs DealCaddie, side by side
+        y = A.marked_text(im, S["title"], W / 2, top + 90, A.font(A.F_BLACK, 76), A.FOREST, W - 120, 90, align="center") + 40
+        cw = (W - 180) / 2; rows = max(len(S["old"]), len(S["new"])); rh = min(150, (desk - y - 150) / rows)
+        for side, (items, head, col, x0) in enumerate(((S["old"], S.get("old_head", "The old way"), A.RED, 70), (S["new"], S.get("new_head", "With DealCaddie"), A.TURF, 110 + cw))):
+            p = A.Pen(int(cw), int(rh * rows + 130), 30 + side); p.rect(6, 6, cw - 6, rh * rows + 124, r=28, fill=(255, 255, 255) if side else (252, 246, 236), width=5)
+            p.text(head, cw / 2, 60, 48, col)
+            for k, it in enumerate(items):
+                yy = 130 + rh * k + rh / 2
+                (A.cross if False else None)
+                if side: p.line([(44, yy), (60, yy + 16), (86, yy - 16)], width=8, color=A.TURF, amp=.4)
+                else: p.line([(46, yy - 14), (78, yy + 14)], width=8, color=A.RED, amp=.4); p.line([(78, yy - 14), (46, yy + 14)], width=8, color=A.RED, amp=.4)
+            card = p.done(); A.shadow(im, card, x0 + cw / 2, y + card.height / 2, blur=10, a=40, rot=(-1.5 if side == 0 else 1.5))
+            for k, it in enumerate(items):
+                A.marked_text(im, it, x0 + 120, y + 130 + rh * k + rh / 2 - 34, A.font(A.F_SEMI, 38), A.INK, cw - 150, 46)
+    elif t == "notify":                                          # lock screen full of DealCaddie alerts
+        y = A.marked_text(im, S["title"], W / 2, top + 90, A.font(A.F_BLACK, 76), A.FOREST, W - 120, 90, align="center") + 20
+        ph = A.Pen(700, desk - y - 20, 41); ph.rect(8, 8, 692, desk - y - 28, r=80, fill=(24, 40, 32), width=8); scr = ph.done(); A.shadow(im, scr, W / 2, y + scr.height / 2, blur=14, a=60)
+        g.text((W / 2, y + 120), S.get("clock", "7:12"), font=A.font(A.F_BLACK, 130), fill=(255, 255, 255), anchor="mm")
+        g.text((W / 2, y + 210), S.get("date", "Saturday, December 6"), font=A.font(A.F_SEMI, 34), fill=(210, 222, 214), anchor="mm")
+        ic = Image.open(os.path.join(A.SRC, "app-icon.png")).convert("RGBA"); yy = y + 290
+        for k, (ti, bo) in enumerate(S["alerts"]):
+            nt = A.notif(ic, ti, bo, 880); A.shadow(im, nt, W / 2, yy + nt.height / 2, blur=12, a=60); yy += nt.height + 24
+    elif t == "zoom":                                            # phone with a magnified callout of one detail
+        y = A.marked_text(im, S["title"], W / 2, top + 90, A.font(A.F_BLACK, 76), A.FOREST, W - 120, 90, align="center")
+        if S.get("body"): y = A.marked_text(im, S["body"], W / 2, y + 4, A.font(A.F_MED, 40), A.INK, W - 140, 52, align="center")
+        y += 30; ph = A.device(S["phone"], int((desk - y) * .95 / 2.1)); px = W * .3; py = (y + desk) / 2; A.shadow(im, ph, px, py, rot=-3)
+        src = Image.open(A.device.__globals__["os"].path.join(ROOT, "assets", "showcase", S["phone"] + ".png") if os.path.exists(os.path.join(ROOT, "assets", "showcase", S["phone"] + ".png")) else os.path.join(A.SRC, S["phone"])).convert("RGBA")
+        x0, y0, x1, y1 = [int(v * (src.width if k % 2 == 0 else src.height)) for k, v in enumerate(S["crop"])]
+        crop = src.crop((x0, y0, x1, y1)); zw = 520; crop = crop.resize((zw, int(crop.height * zw / crop.width)), Image.LANCZOS)
+        m = Image.new("L", crop.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, crop.width - 1, crop.height - 1], radius=30, fill=255); crop.putalpha(m)
+        fr = Image.new("RGBA", (crop.width + 24, crop.height + 24), (0, 0, 0, 0)); ImageDraw.Draw(fr).rounded_rectangle([0, 0, fr.width - 1, fr.height - 1], radius=40, fill=A.INK); fr.alpha_composite(crop, (12, 12))
+        zx, zy = W * .7, py - 60; A.shadow(im, fr, zx, zy, rot=2)
+        sx = px - ph.width / 2 + ph.width * (S["crop"][0] + S["crop"][2]) / 2; sy = py - ph.height / 2 + ph.height * (S["crop"][1] + S["crop"][3]) / 2
+        A.arrow(im, [(sx + 40, sy), (zx - fr.width / 2 - 60, (sy + zy) / 2), (zx - fr.width / 2 - 10, zy)])
+        if S.get("label"): A.place(im, A.note(S["label"], 400, 200, fs=42, rot=-4), zx, zy + fr.height / 2 + 120)
+    elif t == "pins":                                            # doodled map with cash flow pins
+        y = A.marked_text(im, S["title"], W / 2, top + 90, A.font(A.F_BLACK, 76), A.FOREST, W - 120, 90, align="center") + 30
+        mh = desk - y - 30; p = A.Pen(W - 120, int(mh), 51); p.rect(8, 8, W - 128, mh - 8, r=36, fill=(232, 240, 228), width=6)
+        for k in range(5): p.line([(30, 80 + k * mh / 5), (W - 150, 40 + k * mh / 5 + (k % 2) * 60)], width=14, color=(255, 255, 255), amp=3)
+        for k in range(4): p.line([(120 + k * 230, 20), (60 + k * 260, mh - 20)], width=12, color=(255, 255, 255), amp=3)
+        p.shape([(W * .55, mh * .15), (W * .75, mh * .35), (W * .62, mh * .6), (W * .4, mh * .45)], fill=(205, 226, 240), outline=None, width=0)
+        A.shadow(im, p.done(), W / 2, y + mh / 2, blur=10, a=40)
+        for k, (lab, px_, py_) in enumerate(S["pins"]):
+            good = lab.startswith("+"); f = A.font(A.F_BLACK, 46); tw = f.getlength(lab) + 50; c = A.TURF if good else A.RED
+            pin = Image.new("RGBA", (int(tw) + 10, 110), (0, 0, 0, 0)); gp = ImageDraw.Draw(pin)
+            gp.rounded_rectangle([5, 5, tw + 5, 75], radius=36, fill=c, outline=A.INK, width=4); gp.polygon([(tw / 2 - 12, 74), (tw / 2 + 18, 74), (tw / 2 + 3, 104)], fill=c, outline=A.INK)
+            gp.text((tw / 2 + 5, 40), lab, font=f, fill=(255, 255, 255), anchor="mm"); A.shadow(im, pin, 60 + px_ * (W - 120), y + py_ * mh, blur=6, a=50)
+        if S.get("note"): A.place(im, A.note(S["note"], 360, 210, fs=42, rot=4), W * .76, desk - 140)
     elif t == "cta":
         y = A.marked_text(im, S["title"], W / 2, top + 90, A.font(A.F_BLACK, 84), A.FOREST, W - 120, 98, align="center")
         y = A.marked_text(im, S["sub"], W / 2, y + 10, A.font(A.F_SEMI, 44), A.INK, W - 160, 56, align="center") + 20

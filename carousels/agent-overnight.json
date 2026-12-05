@@ -10,10 +10,34 @@
    "note": "for agents who\nwant nights back"
   },
   {
+   "type": "stat",
+   "kicker": "It's 10pm and you're still",
+   "big": "10:02 PM",
+   "sub": "running numbers for a client's *wish* *list.*",
+   "stamp": "AGAIN?",
+   "bad": true
+  },
+  {
+   "type": "versus",
+   "title": "Flip the *workload*",
+   "old_head": "Tonight",
+   "new_head": "With DealCaddie",
+   "old": [
+    "Search listings for each client",
+    "Run every number by hand",
+    "Email a list nobody reads"
+   ],
+   "new": [
+    "Save each client's buy box",
+    "Every match analyzed daily",
+    "A shortlist under your name"
+   ]
+  },
+  {
    "type": "screen",
    "title": "Save each client's *buy* *box*",
    "body": "Area, budget, beds and the strategy they want.",
-   "phone": "buybox",
+   "phone": "deals",
    "points": [
     [
      "Priya",
@@ -26,52 +50,32 @@
    ]
   },
   {
-   "type": "screen",
-   "title": "DealCaddie *checks* *new* *listings* *daily*",
-   "body": "It runs the rental numbers on every match for you.",
-   "phone": "deals",
-   "points": [
+   "type": "notify",
+   "title": "Your client wakes up to *this*",
+   "clock": "6:48",
+   "alerts": [
     [
-     "Every day",
-     "new listings checked"
+     "Jordan found 3 new homes for you",
+     "1105 S Zenobia St \u00b7 8.1 BUY \u00b7 +$2,211/mo"
     ],
     [
-     "Every match",
-     "fully analyzed"
+     "New this week in your shortlist",
+     "Rank them, or tap Interested / Pass"
     ]
    ]
   },
   {
-   "type": "screen",
-   "title": "Clients wake up to a *shortlist*",
-   "body": "Under your name, with a \"New this week\" tag.",
+   "type": "zoom",
+   "title": "A shortlist *under* *your* *name*",
+   "body": "Ranked picks, each one already analyzed.",
    "phone": "portal-new.webp",
-   "points": [
-    [
-     "8.1",
-     "top pick's deal score"
-    ],
-    [
-     "+$2,211/mo",
-     "best cash flow"
-    ]
-   ]
-  },
-  {
-   "type": "screen",
-   "title": "They tap *Interested* or *Pass*",
-   "body": "You know what they like before you call.",
-   "phone": "portal-new.webp",
-   "points": [
-    [
-     "Interested",
-     "book the showing"
-    ],
-    [
-     "Pass",
-     "skip it, no call needed"
-    ]
-   ]
+   "crop": [
+    0.04,
+    0.07,
+    0.96,
+    0.27
+   ],
+   "label": "Interested?\nPass? One tap."
   },
   {
    "type": "cta",

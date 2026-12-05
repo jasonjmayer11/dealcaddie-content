@@ -29,40 +29,42 @@
    "note": "sound\nfamiliar?"
   },
   {
-   "type": "screen",
-   "title": "Paste the listing. Get the answer in *seconds.*",
-   "body": "Rent, costs, cash flow and a deal score.",
-   "phone": "analysis-8",
-   "points": [
-    [
-     "8.3",
-     "deal score \u00b7 BUY"
-    ],
-    [
-     "+$672/mo",
-     "cash flow"
-    ],
-    [
-     "10.02%",
-     "cash-on-cash"
-    ]
+   "type": "stat",
+   "kicker": "Running the numbers by hand can take",
+   "big": "30 min",
+   "sub": "per listing. Your client won't *wait* *that* *long.*",
+   "stamp": "TOO SLOW",
+   "bad": true
+  },
+  {
+   "type": "versus",
+   "title": "What your client *actually* *needs*",
+   "old_head": "A listing link",
+   "new_head": "A deal report",
+   "old": [
+    "Just the price",
+    "No rent estimate",
+    "No cash flow",
+    "\"Let me check\u2026\""
+   ],
+   "new": [
+    "Real rent estimate",
+    "Monthly cash flow",
+    "Deal score + max offer",
+    "Your name on it"
    ]
   },
   {
-   "type": "screen",
-   "title": "Send a report with *your* *name* *on* *it.*",
-   "body": "Your photo and contact card on every report.",
+   "type": "zoom",
+   "title": "Your *name* *and* *photo* on every report",
    "phone": "share.jpg",
-   "points": [
-    [
-     "One tap",
-     "to text or email it"
-    ],
-    [
-     "Live",
-     "they can tweak the numbers"
-    ]
-   ]
+   "crop": [
+    0.04,
+    0.06,
+    0.96,
+    0.2
+   ],
+   "label": "one tap to\ntext it"
   },
   {
    "type": "chat",
