@@ -4,64 +4,100 @@
  "slides": [
   {
    "type": "cover",
-   "title": "Your clients' deals, *found* *overnight.*",
-   "sub": "Stop running numbers at 10pm. Here's how.",
+   "title": "Your MLS sends listings. It doesn't say if they *cash* *flow.*",
+   "sub": "The gap every investor-friendly agent knows.",
    "phone": "portal-new.webp",
-   "note": "for agents who\nwant nights back"
+   "note": "for agents with\ninvestor clients"
   },
   {
    "type": "problem",
-   "title": "Every investor client has a *different* *wish* *list*",
-   "body": "Different areas, budgets, strategies and cash flow goals.",
-   "cards": [
-    [
-     "Priya",
-     "Denver \u00b7 under $650K"
-    ],
-    [
-     "Marcus",
-     "Aurora \u00b7 duplexes"
-    ],
-    [
-     "Lena",
-     "mid-term rentals"
+   "title": "Your clients already get *automatic* *listing* *emails*",
+   "body": "Your MLS portal sends every new match. Price, beds, photos.",
+   "visual": {
+    "kind": "inbox",
+    "x": 0.48,
+    "title": "Inbox",
+    "items": [
+     [
+      "New listings for you",
+      "12 homes match your search"
+     ],
+     [
+      "Price change alert",
+      "4417 Tennyson St \u00b7 now $449,000"
+     ],
+     [
+      "New listings for you",
+      "9 homes match your search"
+     ],
+     [
+      "Back on market",
+      "2047 Dayton St"
+     ],
+     [
+      "New listings for you",
+      "15 homes match your search"
+     ]
     ]
-   ],
-   "note": "and they all\nwant it now"
+   }
   },
   {
    "type": "problem",
-   "title": "So your nights go to *searching* *and* *spreadsheets*",
-   "body": "Search listings for each client, run every number by hand, then email a list.",
-   "cards": [
-    [
-     "10:02 PM",
-     "still running numbers"
+   "title": "But investors ask: *does* *it* *cash* *flow?*",
+   "body": "Those emails never answer it. No rent, no costs, no returns.",
+   "visual": {
+    "kind": "listing",
+    "x": 0.42,
+    "price": "$449,000",
+    "missing": [
+     "Rent?",
+     "Returns?"
     ]
-   ],
-   "note_color": [
-    255,
-    205,
-    200
-   ],
-   "note": "again?"
+   },
+   "note": "so they\ntext you"
   },
   {
    "type": "problem",
-   "title": "And clients still *don't* *reply*",
-   "body": "A long email of listings is easy to ignore. You never hear what they actually liked.",
-   "cards": [
-    [
-     "0 replies",
-     "to last week's list"
+   "title": "So *you* run the numbers. At *night.*",
+   "body": "One spreadsheet per listing, per client. Every week.",
+   "visual": {
+    "kind": "sheet",
+    "x": 0.5,
+    "rot": 2,
+    "title": "priya_listings_week3.xlsx",
+    "rows": [
+     [
+      "4417 Tennyson",
+      "$449K",
+      "?"
+     ],
+     [
+      "2047 Dayton",
+      "$415K",
+      "?"
+     ],
+     [
+      "1188 Ironton",
+      "$389K",
+      "?"
+     ],
+     [
+      "5795 Biscay",
+      "$465K",
+      "?"
+     ],
+     [
+      "Cash flow",
+      "#REF!",
+      ""
+     ]
     ]
-   ],
-   "note": "crickets"
+   }
   },
   {
    "type": "screen",
-   "title": "DealCaddie saves each client's *buy* *box*",
-   "body": "Area, budget, beds and the strategy they want.",
+   "title": "DealCaddie *underwrites* every match",
+   "body": "Save each client's buy box. Every new listing gets rent, costs and cash flow, daily.",
    "phone": "deals",
    "points": [
     [
@@ -69,16 +105,16 @@
      "Denver \u00b7 $350K\u2013$650K"
     ],
     [
-     "3+ beds",
-     "long-term rental"
+     "+$200/mo",
+     "her cash flow target"
     ]
    ]
   },
   {
    "type": "screen",
    "side": "left",
-   "title": "It checks new listings *every* *day*",
-   "body": "And runs the rental numbers on every match, under your name.",
+   "title": "Clients get a shortlist *with* *the* *numbers*",
+   "body": "Ranked by deal score, under your name.",
    "phone": "portal-new.webp",
    "points": [
     [
@@ -97,7 +133,7 @@
   },
   {
    "type": "screen",
-   "title": "Clients tap *Interested* or *Pass*",
+   "title": "They tap *Interested* or *Pass*",
    "body": "You know what they like before you call.",
    "phone": "portal-new.webp",
    "points": [
@@ -114,11 +150,11 @@
   },
   {
    "type": "cta",
-   "title": "Get your *nights* *back.*",
-   "sub": "Client buy boxes, daily deal checks and branded portals.",
+   "title": "Listings *plus* *the* *numbers.* Under your name.",
+   "sub": "Client buy boxes, daily underwriting and branded portals.",
    "phone": "portal-new.webp",
    "offer": "Agents: try it\nfree for 14 days"
   }
  ],
- "caption": "Your clients' deals, found overnight.\n\n1. Save each client's buy box: area, budget, beds, strategy\n2. DealCaddie checks new listings every day and runs the rental numbers on every match\n3. Clients wake up to a shortlist under your name, with a \"New this week\" tag\n4. They tap Interested or Pass, so you know what they like before you call\n\nGet your nights back. Agents: try it free for 14 days.\n\n#realestateagent #realtorlife #investorfriendly #realestateinvesting"
+ "caption": "Your MLS portal already emails clients new listings. But investors don't ask \"how many beds?\" They ask \"does it cash flow?\"\n\nThose emails never answer it. So you end up running the numbers at night, one spreadsheet per listing, per client.\n\nDealCaddie fills the gap: save each client's buy box, and every new match gets underwritten daily (rent, costs, cash flow, deal score) and shows up in a shortlist under your name. Clients tap Interested or Pass.\n\nAgents: try it free for 14 days.\n\n#realestateagent #realtorlife #investorfriendly #realestateinvesting"
 }

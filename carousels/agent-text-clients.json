@@ -13,16 +13,14 @@
    "type": "problem",
    "title": "Investor clients don't buy *houses.* They buy *cash* *flow.*",
    "body": "A listing link answers none of their real questions.",
-   "cards": [
-    [
+   "visual": {
+    "kind": "listing",
+    "x": 0.42,
+    "missing": [
      "Rent?",
-     "not on the listing"
-    ],
-    [
-     "Cash flow?",
-     "not on the listing"
+     "Cash flow?"
     ]
-   ],
+   },
    "note": "\"does it\ncash flow?\""
   },
   {
@@ -48,18 +46,12 @@
    "type": "problem",
    "title": "Running numbers by hand is *slow* (and easy to get wrong)",
    "body": "Rent comps, taxes, insurance, financing, vacancy, repairs. For every listing.",
-   "cards": [
-    [
-     "#REF!",
-     "one broken formula"
-    ]
-   ],
-   "note_color": [
-    255,
-    205,
-    200
-   ],
-   "note": "10pm\nspreadsheet"
+   "visual": {
+    "kind": "sheet",
+    "x": 0.5,
+    "rot": 2,
+    "title": "client_deal_numbers.xlsx"
+   }
   },
   {
    "type": "screen",

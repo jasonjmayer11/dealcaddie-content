@@ -26,6 +26,62 @@ def formula_card(lines, w=900, fs=48):
     for i, l in enumerate(lines): p.text(l, w / 2, 30 + int(fs * 1.25) * i + fs * .7, fs)
     return p.done()
 
+# ------------------------------------------------------------------ doodle visuals for the problem slides
+def v_sheet(o):
+    w, h = 860, 620; p = A.Pen(w, h, 61); p.rect(10, 10, w - 10, h - 10, r=18, fill=(255, 255, 255)); p.rect(10, 10, w - 10, 96, r=18, fill=(196, 232, 200))
+    p.text(o.get("title", "rental_analysis_FINAL_v7.xlsx"), w / 2, 54, 40)
+    cols = [10, 330, 600, w - 10]
+    for c in cols[1:-1]: p.line([(c, 96), (c, h - 10)], width=3, color=(150, 160, 170), amp=.5)
+    rows = o.get("rows", [["Price", "$465,000", "listing"], ["Rent", "$2,400?", "guess"], ["Taxes", "$310?", "Google"], ["Insurance", "???", ""], ["Repairs", "$150?", "guess"], ["Cash flow", "#REF!", ""]])
+    rh = (h - 110) / len(rows)
+    for r, row in enumerate(rows):
+        y = 96 + r * rh; p.line([(10, y), (w - 10, y)], width=3, color=(150, 160, 170), amp=.5)
+        p.text(row[0], 36, y + rh / 2, 40, anchor="lm")
+        col = A.RED if row[1].startswith("#") or "?" in row[1] else A.INK
+        p.text(row[1], cols[2] - 24, y + rh / 2, 42, col, anchor="rm"); p.text(row[2], cols[2] + 24, y + rh / 2, 34, (130, 130, 136), anchor="lm")
+    return p.done()
+
+def v_listing(o):
+    w, h = 760, 720; p = A.Pen(w, h, 62); p.rect(10, 10, w - 10, h - 10, r=30, fill=(255, 255, 255)); im = p.done()
+    ph = Image.open(os.path.join(A.SRC, "house-photo.jpg")).convert("RGBA"); ph = ph.resize((w - 60, int(ph.height * (w - 60) / ph.width)), Image.LANCZOS)
+    m = Image.new("L", ph.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, ph.width - 1, ph.height - 1], radius=22, fill=255); ph.putalpha(m); im.alpha_composite(ph, (30, 30))
+    g = ImageDraw.Draw(im); y = 50 + ph.height
+    g.text((40, y), o.get("price", "$465,000"), font=A.font(A.F_BLACK, 70), fill=A.INK)
+    g.text((40, y + 86), o.get("meta", "3 bd · 2 ba · 1,780 sqft"), font=A.font(A.F_MED, 34), fill=(110, 110, 116))
+    for k, lab in enumerate(o.get("missing", ["Rent?", "Cash flow?"])):
+        x = 40 + k * 330; g.rounded_rectangle([x, y + 150, x + 300, y + 220], radius=35, fill=(253, 236, 234), outline=A.RED, width=3)
+        g.text((x + 150, y + 185), lab, font=A.font(A.F_BOLD, 36), fill=A.RED, anchor="mm")
+    return im
+
+def v_inbox(o):
+    w, h = 860, 700; p = A.Pen(w, h, 63); p.rect(10, 10, w - 10, h - 10, r=30, fill=(255, 255, 255)); p.rect(10, 10, w - 10, 100, r=30, fill=(236, 238, 242))
+    p.text(o.get("title", "Inbox"), 50, 56, 44, anchor="lm"); im = p.done(); g = ImageDraw.Draw(im)
+    items = o.get("items"); rh = (h - 120) / len(items)
+    for k, (frm, subj) in enumerate(items):
+        y = 110 + k * rh; g.ellipse([40, y + rh / 2 - 12, 64, y + rh / 2 + 12], fill=(10, 132, 255))
+        g.text((90, y + rh / 2 - 22), frm, font=A.font(A.F_BOLD, 34), fill=A.INK, anchor="lm"); g.text((90, y + rh / 2 + 24), subj, font=A.font(A.F_MED, 30), fill=(100, 100, 106), anchor="lm")
+        g.line([(40, y + rh), (w - 40, y + rh)], fill=(230, 230, 234), width=2)
+    return im
+
+def v_clock(o):
+    w = h = 520; p = A.Pen(w, h, 64); cx, cy = w / 2, h / 2 + 20
+    for side in (-1, 1): p.shape([(cx + side * 150 + 50 * __import__("math").cos(a), 70 + 40 * __import__("math").sin(a)) for a in [i * .4 for i in range(16)]], fill=A.RED, width=5)
+    p.shape([(cx + 200 * __import__("math").cos(a), cy + 200 * __import__("math").sin(a)) for a in [i * .2 for i in range(32)]], fill=(255, 255, 255), width=8)
+    p.line([(cx, cy), (cx - 6, cy - 130)], width=12); p.line([(cx, cy), (cx + 110, cy - 20)], width=9)
+    p.text(o.get("time", "10:02 PM"), cx, cy + 110, 56, A.RED); return p.done()
+
+def v_feed(o):
+    w, h = 470, 820; p = A.Pen(w, h, 65); p.rect(10, 10, w - 10, h - 10, r=60, fill=(250, 250, 250), width=7); im = p.done()
+    ph = Image.open(os.path.join(A.SRC, "house-photo.jpg")).convert("RGBA"); g = ImageDraw.Draw(im)
+    g.text((w / 2, 60), o.get("clock", "11:48 PM"), font=A.font(A.F_BOLD, 34), fill=A.INK, anchor="mm")
+    for k in range(3):
+        y = 110 + k * 230; t = ph.resize((170, 120), Image.LANCZOS); im.alpha_composite(t, (40, int(y)))
+        g.text((230, y + 20), ["$465,000", "$389,900", "$512,000"][k], font=A.font(A.F_BLACK, 40), fill=A.INK)
+        g.text((230, y + 74), "cash flow?", font=A.font(A.F_BOLD, 30), fill=A.RED)
+    return im
+
+VIS = {"sheet": v_sheet, "listing": v_listing, "inbox": v_inbox, "clock": v_clock, "feed": v_feed}
+
 def page_chip(im, W, i, n, y):
     g = ImageDraw.Draw(im); t = f"{i}/{n}"; f = A.font(A.F_SEMI, 30); tw = f.getlength(t)
     g.rounded_rectangle([W - 70 - tw - 28, y, W - 70, y + 52], radius=26, fill=(255, 255, 255), outline=A.INK, width=3)
@@ -86,7 +142,11 @@ def slide(S, M, i, n, kind):
         y = A.marked_text(im, S["title"], W / 2, top + 100, A.font(A.F_BLACK, 80), A.FOREST, W - 130, 94, align="center")
         y = A.marked_text(im, S["body"], W / 2, y + 16, A.font(A.F_MED, 44), A.INK, W - 170, 58, align="center") + 60
         cards = S.get("cards", []); mid_ = (y + desk) / 2
-        if len(cards) == 1:
+        if S.get("visual"):
+            v = VIS[S["visual"]["kind"]](S["visual"]); room = desk - y - 30
+            if v.height > room: v = v.resize((int(v.width * room / v.height), int(room)), Image.LANCZOS)
+            A.shadow(im, v, W * S["visual"].get("x", .45), y + v.height / 2 + 10, blur=12, a=50, rot=S["visual"].get("rot", -2))
+        elif len(cards) == 1:
             ac = A.answer_card(cards[0][0], cards[0][1], 620, A.RED if cards[0][0].startswith(("−", "-")) else A.FOREST, rot=-2, seed=i)
             ac = ac.resize((int(ac.width * 1.2), int(ac.height * 1.2)), Image.LANCZOS); A.shadow(im, ac, W * .4, mid_ - 40, blur=10, a=45)
         else:

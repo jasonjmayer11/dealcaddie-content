@@ -13,49 +13,31 @@
    "type": "problem",
    "title": "Listing sites show the *price.* Not the *cash* *flow.*",
    "body": "Every house looks the same until you run the numbers yourself.",
-   "cards": [
-    [
-     "$465,000",
-     "all the listing tells you"
-    ]
-   ],
+   "visual": {
+    "kind": "listing",
+    "x": 0.42
+   },
    "note": "but does it\npay me?"
   },
   {
    "type": "problem",
-   "title": "So you check them *one* *by* *one*",
-   "body": "Look up the rent. Guess taxes and insurance. Do the math. Repeat.",
-   "cards": [
-    [
-     "Rent?",
-     "look it up"
-    ],
-    [
-     "Costs?",
-     "guess them"
-    ],
-    [
-     "Cash flow?",
-     "do the math"
-    ]
-   ],
-   "note_color": [
-    190,
-    226,
-    250
-   ],
-   "note": "times 50\nlistings"
+   "title": "So you build *another* *spreadsheet*",
+   "body": "Look up the rent. Guess taxes and insurance. Hope no formula breaks.",
+   "visual": {
+    "kind": "sheet",
+    "x": 0.5,
+    "rot": 2
+   }
   },
   {
    "type": "problem",
    "title": "And the good one goes *pending*",
    "body": "By the time the numbers check out, someone faster already made an offer.",
-   "cards": [
-    [
-     "Pending",
-     "3 days on market"
-    ]
-   ],
+   "visual": {
+    "kind": "feed",
+    "x": 0.38,
+    "clock": "11:48 PM"
+   },
    "note": "missed it\nagain"
   },
   {
