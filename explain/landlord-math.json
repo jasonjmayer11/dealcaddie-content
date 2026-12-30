@@ -1,0 +1,277 @@
+{
+ "hook": {
+  "text": "Landlords are *getting rich* off you?",
+  "sub": "Here's the math on a $2,000 rental."
+ },
+ "post_title": "Landlords are getting rich off you? Here's the math on a $2,000 rental.",
+ "example": "Example: $300K home \u00b7 25% down \u00b7 7.2% \u00b7 typical expenses",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true
+   },
+   {
+    "id": "ten",
+    "kind": "person",
+    "x": 1260,
+    "on": "rent",
+    "shirt": [
+     70,
+     110,
+     168
+    ],
+    "hair_style": "long",
+    "hook": false,
+    "moves": [
+     {
+      "on": "rent",
+      "x": 870,
+      "dur": 1.1,
+      "face": -1
+     },
+     {
+      "on": "exp",
+      "x": 1320,
+      "dur": 0.9
+     }
+    ]
+   },
+   {
+    "id": "bk",
+    "kind": "bank",
+    "x": 930,
+    "size": 360,
+    "on": "mort"
+   }
+  ],
+  "flights": [
+   {
+    "on": "rent",
+    "from": "ten",
+    "to": "you",
+    "from_dy": -260,
+    "to_dy": -260,
+    "n": 4,
+    "size": 76,
+    "stagger": 0.2,
+    "arc": -200
+   },
+   {
+    "on": "mort",
+    "from": "you",
+    "to": "bk",
+    "from_dy": -260,
+    "to_dy": -240,
+    "n": 5,
+    "size": 76,
+    "stagger": 0.15
+   },
+   {
+    "on": "repairs",
+    "from": "you",
+    "to": "bk",
+    "from_dy": -260,
+    "to_dy": -240,
+    "n": 3,
+    "size": 70,
+    "stagger": 0.2
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "counter",
+    "on": "rent",
+    "off": "exp",
+    "label": "Rent coming in",
+    "keys": [
+     [
+      "rent",
+      2000
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 320,
+    "tone": "good",
+    "w": 900
+   },
+   {
+    "kind": "counter",
+    "on": "exp",
+    "off": "left",
+    "label": "Monthly costs",
+    "keys": [
+     [
+      "exp",
+      0
+     ],
+     [
+      "mort",
+      1529
+     ],
+     [
+      "tax",
+      1929
+     ],
+     [
+      "repairs",
+      2229
+     ],
+     [
+      "mgmt",
+      2389
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 320,
+    "tone": "ink",
+    "w": 900,
+    "dur": 1.0
+   },
+   {
+    "kind": "pill",
+    "on": "exp",
+    "off": "left",
+    "text": "Rent: $2,000/mo",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "counter",
+    "on": "left",
+    "off": "tt",
+    "label": "What's left",
+    "keys": [
+     [
+      "left",
+      0
+     ],
+     [
+      "neg",
+      -389
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 320,
+    "tone": "bad",
+    "w": 900
+   },
+   {
+    "kind": "title",
+    "on": "tt",
+    "text": "Lots of rentals lose. *Find the ones that don't.*",
+    "size": 78
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "Landlords are getting rich off you? Let's actually *check*.",
+     "do": [
+      "sub~check"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "Here's a three hundred thousand dollar rental. The tenant pays {two thousand dollars|$2,000} a month.",
+     "do": [
+      "rent~2,000"
+     ],
+     "pause": 0.3
+    },
+    {
+     "voice": "Sounds like a lot. Now, the *bills*.",
+     "do": [
+      "exp~bills"
+     ]
+    },
+    {
+     "voice": "The mortgage, with twenty-five percent down at about seven percent? {Fifteen twenty-nine|$1,529}.",
+     "do": [
+      "mort~1,529"
+     ]
+    },
+    {
+     "voice": "Property taxes and insurance? Another {four hundred|$400}.",
+     "do": [
+      "tax~400"
+     ]
+    },
+    {
+     "voice": "Money set aside for vacancy, repairs, and big stuff like the roof? About {three hundred|$300}.",
+     "do": [
+      "repairs~300"
+     ]
+    },
+    {
+     "voice": "And a property manager takes {one sixty|$160}.",
+     "do": [
+      "mgmt~160"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "So what's *left*?",
+     "do": [
+      "left~left"
+     ],
+     "pause": 0.7
+    },
+    {
+     "voice": "{Minus three eighty-nine|\u2212$389} a month.",
+     "do": [
+      "neg~389"
+     ],
+     "pause": 0.7
+    },
+    {
+     "voice": "At today's rates, a lot of rentals don't cash flow at all.",
+     "pause": 0.2
+    },
+    {
+     "voice": "The ones that do? You have to *hunt* for them.",
+     "do": [
+      "tt~hunt"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie runs this math on every listing, in seconds. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "Landlords are getting rich off you? Here's the math on a $2,000/mo rental.\n\nExample: $300K home, 25% down, ~7.2% rate.\n\u2022 Mortgage (principal & interest): $1,529\n\u2022 Taxes + insurance: $400\n\u2022 Vacancy, repairs, big replacements: $300\n\u2022 Property manager (8%): $160\nTotal: $2,389/mo vs $2,000 rent = \u2212$389/mo.\n\nAt today's rates, a lot of rentals don't cash flow. The ones that do take real hunting.\n\nLandlords: is this your reality? Renters: did you expect that? \ud83d\udc47\n\nExample numbers; yours depend on price, rate, taxes and rent. Not financial advice.\n\n#landlord #realestateinvesting #rentalproperty #cashflow #housingmarket",
+ "style": "cartoon",
+ "voice_speed": 1.06,
+ "beat": 0.32
+}

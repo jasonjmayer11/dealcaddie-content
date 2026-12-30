@@ -1,0 +1,219 @@
+{
+ "hook": {
+  "text": "The average first-time buyer is *40*.",
+  "sub": "In the 1980s? Late 20s."
+ },
+ "post_title": "The average first-time home buyer is 40. In the 1980s, late 20s.",
+ "example": "Source: NAR 2026 Profile of Home Buyers and Sellers",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400,
+    "reno": {
+     "on": "hack",
+     "to": "duplex",
+     "dur": 2.0
+    }
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true
+   },
+   {
+    "id": "ten",
+    "kind": "person",
+    "x": 1260,
+    "on": "rent",
+    "shirt": [
+     70,
+     110,
+     168
+    ],
+    "hair_style": "long",
+    "hook": false,
+    "moves": [
+     {
+      "on": "rent",
+      "x": 880,
+      "dur": 1.2,
+      "face": -1
+     }
+    ]
+   }
+  ],
+  "flights": [
+   {
+    "on": "pay",
+    "from": "ten",
+    "to": "you",
+    "from_dy": -260,
+    "to_dy": -260,
+    "n": 5,
+    "size": 76,
+    "stagger": 0.18,
+    "arc": -220
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "pill",
+    "on": "rec",
+    "off": "hack",
+    "text": "First-time buyers: median age 40 (record)",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 320
+   },
+   {
+    "kind": "pill",
+    "on": "late",
+    "off": "why",
+    "text": "1980s: late 20s",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "pill",
+    "on": "why",
+    "off": "hack",
+    "text": "Higher prices \u00b7 higher rates",
+    "fill": [
+     64,
+     78,
+     72
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "pill",
+    "on": "hack",
+    "off": "tt",
+    "text": "House hack: live in one, rent the rest",
+    "fill": [
+     3,
+     144,
+     58
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 320
+   },
+   {
+    "kind": "title",
+    "on": "tt",
+    "text": "Live in one. *Rent the other.*"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "The typical first-time home buyer is now {forty|*40*} years old.",
+     "do": [
+      "sub~40"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "That's a *record*.",
+     "do": [
+      "rec~record"
+     ],
+     "pause": 0.4
+    },
+    {
+     "voice": "In the nineteen eighties? First-time buyers were in their *late* twenties.",
+     "do": [
+      "late~late"
+     ],
+     "pause": 0.4
+    },
+    {
+     "voice": "So what happened? *Prices* went up. Rates went up. And saving a down payment takes years.",
+     "do": [
+      "why~prices"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "One way people get in sooner: house *hacking*.",
+     "do": [
+      "hack~hacking"
+     ],
+     "pause": 0.4
+    },
+    {
+     "voice": "Buy a duplex. Live in one side. *Rent* the other.",
+     "do": [
+      "rent~rent"
+     ]
+    },
+    {
+     "voice": "Your tenant's rent helps *pay* the mortgage.",
+     "do": [
+      "pay~pay"
+     ],
+     "pause": 0.4
+    },
+    {
+     "voice": "It's not easy. But it's how a lot of people buy *sooner*.",
+     "do": [
+      "tt~sooner"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie runs the house hack math on any listing. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "The typical first-time home buyer is now 40, matching the all-time high (NAR 2026 Profile of Home Buyers and Sellers). In the 1980s, first-time buyers were typically in their late 20s.\n\nHigher prices, higher rates, and years to save a down payment.\n\nOne way people get in sooner: house hacking. Buy a 2\u20134 unit, live in one, rent the others so the rent helps cover the mortgage.\n\nHow old were you when you bought your first place? Or are you still waiting? \ud83d\udc47\n\nNot financial advice.\n\n#firsttimehomebuyer #househacking #housingmarket #realestate",
+ "style": "cartoon",
+ "voice_speed": 1.06,
+ "beat": 0.32
+}

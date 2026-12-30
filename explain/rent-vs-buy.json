@@ -1,0 +1,212 @@
+{
+ "hook": {
+  "text": "Renting is *throwing money away?*",
+  "sub": "Same house. Let's run it."
+ },
+ "post_title": "Renting is throwing money away? Same house, let's run it.",
+ "example": "Example: $300K home \u00b7 25% down \u00b7 7.2% \u00b7 year one",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true
+   },
+   {
+    "id": "bk",
+    "kind": "bank",
+    "x": 930,
+    "size": 360,
+    "on": "buy"
+   },
+   {
+    "id": "pig",
+    "kind": "piggy",
+    "x": 330,
+    "size": 120,
+    "on": "eq",
+    "hook": false
+   }
+  ],
+  "flights": [
+   {
+    "on": "own",
+    "from": "you",
+    "to": "bk",
+    "from_dy": -260,
+    "to_dy": -240,
+    "n": 5,
+    "size": 76,
+    "stagger": 0.15
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "counter",
+    "on": "rent",
+    "off": "eq",
+    "label": "Renting",
+    "keys": [
+     [
+      "rent",
+      2000
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 320,
+    "tone": "ink",
+    "w": 900
+   },
+   {
+    "kind": "counter",
+    "on": "own",
+    "off": "eq",
+    "label": "Owning (+$75K down)",
+    "keys": [
+     [
+      "own",
+      2130
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 470,
+    "tone": "bad",
+    "w": 900
+   },
+   {
+    "kind": "counter",
+    "on": "eq",
+    "off": "tt",
+    "label": "Equity built, year one",
+    "keys": [
+     [
+      "eq",
+      0
+     ],
+     [
+      "eq",
+      2200
+     ]
+    ],
+    "y": 320,
+    "tone": "good",
+    "w": 900
+   },
+   {
+    "kind": "pill",
+    "on": "inv",
+    "off": "tt",
+    "text": "That $75K could be invested instead",
+    "fill": [
+     64,
+     78,
+     72
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "title",
+    "on": "tt",
+    "text": "Rent vs buy? *Run the numbers.*"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "Renting is throwing money away? Let's actually *run* it.",
+     "do": [
+      "sub~run"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "Same three hundred thousand dollar house. Rent it for {two thousand|$2,000} a month.",
+     "do": [
+      "rent~2,000"
+     ],
+     "pause": 0.3
+    },
+    {
+     "voice": "Or *buy* it. Twenty-five percent down, about seven percent.",
+     "do": [
+      "buy~buy"
+     ]
+    },
+    {
+     "voice": "Mortgage, taxes, insurance, and upkeep? About {twenty-one thirty|$2,130} a month.",
+     "do": [
+      "own~2,130"
+     ]
+    },
+    {
+     "voice": "Plus {seventy-five thousand dollars|$75K} down.",
+     "pause": 0.4
+    },
+    {
+     "voice": "So owning costs *more*, every month.",
+     "pause": 0.5
+    },
+    {
+     "voice": "But here's the twist. In year one, about {twenty-two hundred dollars|$2,200} of your payments becomes *equity*.",
+     "do": [
+      "eq~2,200"
+     ]
+    },
+    {
+     "voice": "That grows every year. Plus any appreciation.",
+     "pause": 0.3
+    },
+    {
+     "voice": "Meanwhile, that seventy-five thousand could've been *invested* instead.",
+     "do": [
+      "inv~invested"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "So who wins? It *depends*. On the price, the rent, and how long you stay.",
+     "do": [
+      "tt~depends"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie shows the full monthly cost of any listing, in seconds. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "Renting is throwing money away? Same house, both ways.\n\nExample: $300K home.\n\u2022 Rent: $2,000/mo\n\u2022 Buy (25% down, ~7.2%): mortgage, taxes, insurance and upkeep \u2248 $2,130/mo, plus $75K down\n\nOwning costs more each month. But about $2,200 of year-one payments goes to equity, and that grows every year, plus any appreciation. Meanwhile the $75K down could have been invested.\n\nWho wins depends on price, rent, rates and how long you stay.\n\nTeam rent or team buy? \ud83d\udc47\n\nExample numbers, simplified (ignores taxes, closing costs, appreciation rate). Not financial advice.\n\n#rentvsbuy #housingmarket #realestate #personalfinance #firsttimehomebuyer",
+ "style": "cartoon",
+ "voice_speed": 1.06,
+ "beat": 0.32
+}

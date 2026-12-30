@@ -1,0 +1,224 @@
+{
+ "hook": {
+  "text": "Home prices are *finally falling.*",
+  "sub": "By 0.1%."
+ },
+ "post_title": "Home prices are finally falling. By 0.1%.",
+ "example": "Source: NAR existing-home sales, Nov 2026 \u00b7 Realtor.com",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true
+   },
+   {
+    "id": "sel",
+    "kind": "person",
+    "x": 1260,
+    "on": "lev",
+    "shirt": [
+     150,
+     90,
+     60
+    ],
+    "hair_style": "long",
+    "hook": false,
+    "moves": [
+     {
+      "on": "lev",
+      "x": 880,
+      "dur": 1.1,
+      "face": -1
+     }
+    ]
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "pill",
+    "on": "p",
+    "off": "slow",
+    "text": "Median price: $409,400 (\u22120.1% vs last year)",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 34,
+    "y": 320
+   },
+   {
+    "kind": "pill",
+    "on": "crash",
+    "off": "slow",
+    "text": "Not a crash",
+    "fill": [
+     64,
+     78,
+     72
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "pill",
+    "on": "slow",
+    "off": "lev",
+    "text": "Slowest year for sales since 1995",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 320
+   },
+   {
+    "kind": "pill",
+    "on": "cut",
+    "off": "lev",
+    "text": "~1 in 5 listings cut its price",
+    "fill": [
+     201,
+     168,
+     76
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "bubble",
+    "on": "lev",
+    "off": "tt",
+    "at": "sel",
+    "text": "Make me an offer?",
+    "above": 560,
+    "dx": -170
+   },
+   {
+    "kind": "title",
+    "on": "tt",
+    "text": "Buyers have *leverage.*"
+   },
+   {
+    "kind": "pill",
+    "on": "tt",
+    "text": "Know your max offer first",
+    "fill": [
+     3,
+     144,
+     58
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 500
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "Home prices are finally falling. By {point one percent|*0.1%*}.",
+     "do": [
+      "sub~0.1"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "The typical home sold for about {four hundred nine thousand|$409K} last month. Basically *flat*.",
+     "do": [
+      "p~409"
+     ],
+     "pause": 0.3
+    },
+    {
+     "voice": "So no. This is not a *crash*.",
+     "do": [
+      "crash~crash"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "But something else changed. Home sales are the slowest in *decades*.",
+     "do": [
+      "slow~decades"
+     ]
+    },
+    {
+     "voice": "Homes are sitting longer. And about one in five listings has had a *price* cut.",
+     "do": [
+      "cut~price"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "Translation? Buyers have *leverage* again.",
+     "do": [
+      "lev~leverage"
+     ],
+     "pause": 0.4
+    },
+    {
+     "voice": "You can negotiate. Ask for credits. Offer under asking.",
+     "pause": 0.3
+    },
+    {
+     "voice": "Just know your *max* number before you do.",
+     "do": [
+      "tt~max"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie shows the most you can pay on any listing and still cash flow. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "Home prices are finally falling\u2026 by 0.1%.\n\nNAR: the median existing-home price was $409,400 in November 2026, down 0.1% from a year earlier, the second straight monthly decline. Not a crash.\n\nBut 2026 is on track for the fewest existing-home sales since 1995, homes are sitting longer, and about 19% of listings had a price cut (Realtor.com).\n\nTranslation: buyers have leverage again. Negotiate, ask for credits, offer under asking. Just know your max number first.\n\nIs now a good time to buy? Argue below \ud83d\udc47\n\nNot financial advice.\n\n#housingmarket #homebuying #realestate #realestateinvesting",
+ "style": "cartoon",
+ "voice_speed": 1.06,
+ "beat": 0.32
+}
