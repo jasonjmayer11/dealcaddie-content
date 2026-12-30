@@ -10,8 +10,8 @@
    {
     "id": "h",
     "kind": "house",
-    "x": 500,
-    "size": 360
+    "x": 470,
+    "size": 350
    },
    {
     "id": "you",
@@ -27,8 +27,8 @@
    {
     "id": "ha",
     "kind": "tower",
-    "x": 905,
-    "size": 360,
+    "x": 870,
+    "size": 420,
     "text": "HOUSING AUTHORITY"
    },
    {
