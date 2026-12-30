@@ -59,7 +59,8 @@ def _real_timestamps(text):
         if _pipe is None:
             from kokoro import KPipeline
             _pipe = KPipeline(lang_code="a")
-    except Exception:
+    except Exception as e:
+        import traceback, sys; traceback.print_exc(); print("wordtime: kokoro pipeline unavailable:", e, file=sys.stderr)
         return None
     audio, words, off = [], [], 0.0
     for r in _pipe(text, voice=VOICE, speed=SPEED):
