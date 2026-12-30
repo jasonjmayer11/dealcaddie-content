@@ -1,0 +1,314 @@
+{
+ "hook": {
+  "text": "Landlords *won't touch* Section 8.",
+  "sub": "Here's what they get wrong."
+ },
+ "post_title": "Landlords won't touch Section 8. Here's what they get wrong.",
+ "example": "How it usually works \u00b7 rules vary by housing authority",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true
+   },
+   {
+    "id": "ha",
+    "kind": "tower",
+    "x": 930,
+    "size": 420,
+    "text": "HOUSING AUTHORITY"
+   },
+   {
+    "id": "insp",
+    "kind": "person",
+    "x": 1260,
+    "on": "insp",
+    "shirt": [
+     90,
+     100,
+     110
+    ],
+    "hold": "briefcase",
+    "moves": [
+     {
+      "on": "insp",
+      "x": 700,
+      "dur": 1.2,
+      "face": -1
+     },
+     {
+      "on": "law",
+      "x": 1300,
+      "dur": 0.9
+     }
+    ],
+    "hook": false
+   }
+  ],
+  "flights": [
+   {
+    "on": "pay",
+    "from": "ha",
+    "to": "you",
+    "from_dy": -300,
+    "to_dy": -260,
+    "n": 6,
+    "size": 84,
+    "stagger": 0.16,
+    "arc": -220
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "pill",
+    "on": "m1",
+    "off": "m2",
+    "text": "Myth: they set your rent",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 38,
+    "y": 330
+   },
+   {
+    "kind": "pill",
+    "on": "r1",
+    "off": "m2",
+    "text": "You set it \u00b7 must be reasonable for the area",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 34,
+    "y": 450
+   },
+   {
+    "kind": "pill",
+    "on": "m2",
+    "off": "m3",
+    "text": "Myth: you can't screen",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 38,
+    "y": 330
+   },
+   {
+    "kind": "pill",
+    "on": "r2",
+    "off": "m3",
+    "text": "Same screening rules as every applicant",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 34,
+    "y": 450
+   },
+   {
+    "kind": "pill",
+    "on": "m3",
+    "off": "m4",
+    "text": "Myth: the check never shows up",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 38,
+    "y": 330
+   },
+   {
+    "kind": "pill",
+    "on": "pay",
+    "off": "m4",
+    "text": "Their share comes straight to you",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 34,
+    "y": 450
+   },
+   {
+    "kind": "pill",
+    "on": "insp",
+    "off": "m4",
+    "text": "Fail inspection? Payments can pause",
+    "fill": [
+     201,
+     168,
+     76
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 34,
+    "y": 560
+   },
+   {
+    "kind": "pill",
+    "on": "m4",
+    "off": "tt",
+    "text": "Myth: you can just say no",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 38,
+    "y": 330
+   },
+   {
+    "kind": "pill",
+    "on": "law",
+    "off": "tt",
+    "text": "Many places: illegal to refuse vouchers",
+    "fill": [
+     64,
+     78,
+     72
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 34,
+    "y": 450
+   },
+   {
+    "kind": "title",
+    "on": "tt",
+    "text": "Know the rules. *Then run the numbers.*",
+    "size": 84
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "A lot of landlords won't touch Section 8. Here's what they get *wrong*.",
+     "do": [
+      "sub~wrong"
+     ],
+     "pause": 0.15
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "*Myth* one: the government sets your rent.",
+     "do": [
+      "m1~myth"
+     ]
+    },
+    {
+     "voice": "*Reality*: you set it. It just has to be reasonable for the area and fit the voucher limit.",
+     "do": [
+      "r1~reality"
+     ]
+    },
+    {
+     "voice": "Myth *two*: you can't screen tenants.",
+     "do": [
+      "m2~two"
+     ]
+    },
+    {
+     "voice": "Reality: you can use your normal *criteria*. Same rules for every applicant.",
+     "do": [
+      "r2~criteria"
+     ]
+    },
+    {
+     "voice": "Myth *three*: the check never shows up.",
+     "do": [
+      "m3~three"
+     ]
+    },
+    {
+     "voice": "Reality: the housing authority's *share* comes straight to you. But fail an *inspection*, and payments can pause until it's fixed.",
+     "do": [
+      "pay~share",
+      "insp~inspection"
+     ]
+    },
+    {
+     "voice": "Myth *four*: you can just say no.",
+     "do": [
+      "m4~four"
+     ]
+    },
+    {
+     "voice": "In many states and cities, turning someone away for using a voucher is *illegal*.",
+     "do": [
+      "law~illegal"
+     ]
+    },
+    {
+     "voice": "Know the rules. *Then* run the numbers.",
+     "do": [
+      "tt~then"
+     ],
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie estimates Section 8 rent on any listing, right next to a regular lease. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "Section 8: 4 myths landlords believe.\n\n1. \"They set your rent.\" You set it. It has to be reasonable for the area and fit the housing authority's payment standard (usually 90\u2013110% of HUD's Fair Market Rent).\n2. \"You can't screen.\" You can use your normal screening criteria, applied the same way to every applicant.\n3. \"The check never shows up.\" The housing authority pays its share directly to you. Fail an inspection and payments can pause until repairs are done.\n4. \"You can just say no.\" Many states and cities have source-of-income laws that make refusing voucher holders illegal.\n\nLandlords: has Section 8 worked for you or not? Tell us below \ud83d\udc47\n\nRules vary by housing authority and location. Not legal or financial advice.\n\n#section8 #realestateinvesting #landlord #rentalproperty",
+ "style": "cartoon",
+ "voice_speed": 1.22
+}

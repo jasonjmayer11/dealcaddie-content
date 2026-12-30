@@ -1,0 +1,227 @@
+{
+ "hook": {
+  "text": "Marry the house, *date the rate?*",
+  "sub": "The risk nobody mentions."
+ },
+ "post_title": "Marry the house, date the rate? The risk nobody mentions.",
+ "example": "Example numbers \u00b7 not a rate prediction",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true
+   },
+   {
+    "id": "pal",
+    "kind": "person",
+    "x": 1260,
+    "on": "refi",
+    "shirt": [
+     150,
+     90,
+     60
+    ],
+    "hair_style": "long",
+    "moves": [
+     {
+      "on": "refi",
+      "x": 880,
+      "dur": 1.1,
+      "face": -1
+     },
+     {
+      "on": "math",
+      "x": 1300,
+      "dur": 0.9
+     }
+    ],
+    "hook": false
+   },
+   {
+    "id": "bk",
+    "kind": "bank",
+    "x": 930,
+    "size": 360,
+    "on": "math"
+   }
+  ],
+  "flights": [
+   {
+    "on": "wait",
+    "from": "you",
+    "to": "bk",
+    "from_dy": -260,
+    "to_dy": -240,
+    "n": 8,
+    "size": 80,
+    "stagger": 0.14,
+    "arc": -200
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "bubble",
+    "on": "refi",
+    "off": "math",
+    "at": "pal",
+    "text": "Just refi when rates drop!",
+    "above": 560,
+    "dx": -80
+   },
+   {
+    "kind": "counter",
+    "on": "math",
+    "off": "rule",
+    "label": "Cash flow at today's rate",
+    "keys": [
+     [
+      "math",
+      0
+     ],
+     [
+      "minus",
+      -300
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 330,
+    "tone": "bad"
+   },
+   {
+    "kind": "pill",
+    "on": "fall",
+    "off": "rule",
+    "text": "Nobody knows when rates drop",
+    "fill": [
+     64,
+     78,
+     72
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 500
+   },
+   {
+    "kind": "counter",
+    "on": "wait",
+    "off": "rule",
+    "label": "Two years of waiting",
+    "keys": [
+     [
+      "wait",
+      0
+     ],
+     [
+      "wait",
+      7200
+     ]
+    ],
+    "prefix": "\u2212",
+    "y": 610,
+    "tone": "bad",
+    "dur": 1.6
+   },
+   {
+    "kind": "pill",
+    "on": "costs",
+    "off": "rule",
+    "text": "Refi = new closing costs",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 790
+   },
+   {
+    "kind": "title",
+    "on": "rule",
+    "text": "Works today. *Bonus later.*"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "Marry the house, date the rate. You've *heard* it.",
+     "do": [
+      "sub~heard"
+     ],
+     "pause": 0.15
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "The pitch: buy now at seven percent, then *refinance* when rates drop.",
+     "do": [
+      "refi~refinance"
+     ]
+    },
+    {
+     "voice": "Here's the *math*. Example: this rental runs *minus* three hundred a month at today's rate.",
+     "do": [
+      "math~math",
+      "minus~minus"
+     ]
+    },
+    {
+     "voice": "You're betting rates will *fall*. Nobody knows when, or if.",
+     "do": [
+      "fall~fall"
+     ]
+    },
+    {
+     "voice": "Wait two years, and that's over *seven* thousand dollars out of pocket.",
+     "do": [
+      "wait~seven"
+     ]
+    },
+    {
+     "voice": "And refinancing isn't free. You pay closing *costs* again.",
+     "do": [
+      "costs~costs"
+     ]
+    },
+    {
+     "voice": "The safer rule: buy it if it works at *today's* rate. A lower rate later is a bonus.",
+     "do": [
+      "rule~today's"
+     ],
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie runs every deal at today's rate, before you fall in love with it. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "\"Marry the house, date the rate.\" Here's the part nobody mentions.\n\nThe plan: buy at ~7%, refinance when rates drop.\n\nExample: the rental runs \u2212$300/mo at today's rate. If rates take two years to drop, that's $7,200 out of pocket. Then the refi has its own closing costs. And nobody knows when, or if, rates fall.\n\nSafer rule: buy it if it works at today's rate. A lower rate later is a bonus, not the plan.\n\nGood advice or a trap? Fight about it in the comments \ud83d\udc47\n\nExample numbers, not a rate prediction. Not financial advice.\n\n#realestateinvesting #mortgagerates #refinance #rentalproperty #cashflow",
+ "style": "cartoon",
+ "voice_speed": 1.22
+}

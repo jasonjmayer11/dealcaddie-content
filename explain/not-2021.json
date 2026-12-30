@@ -1,0 +1,198 @@
+{
+ "hook": {
+  "text": "It's not *2021* anymore.",
+  "sub": "Same house. More than double the payment."
+ },
+ "post_title": "It's not 2021 anymore. Same house, more than double the payment.",
+ "example": "Example: U.S. median price \u00b7 20% down \u00b7 principal & interest",
+ "stage": {
+  "items": [
+   {
+    "id": "h",
+    "kind": "house",
+    "x": 520,
+    "size": 400
+   },
+   {
+    "id": "you",
+    "kind": "person",
+    "x": 150,
+    "shirt": [
+     10,
+     90,
+     50
+    ],
+    "hook_wave": true,
+    "moves": [
+     {
+      "on": "pick",
+      "x": 300,
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "id": "bk",
+    "kind": "bank",
+    "x": 930,
+    "size": 360
+   }
+  ],
+  "flights": [
+   {
+    "on": "pay21",
+    "from": "you",
+    "to": "bk",
+    "from_dy": -260,
+    "to_dy": -240,
+    "n": 3,
+    "size": 70,
+    "stagger": 0.3
+   },
+   {
+    "on": "pay26",
+    "from": "you",
+    "to": "bk",
+    "from_dy": -260,
+    "to_dy": -240,
+    "n": 8,
+    "size": 82,
+    "stagger": 0.14,
+    "arc": -220
+   }
+  ],
+  "overlays": [
+   {
+    "kind": "counter",
+    "on": "pay21",
+    "off": "dead",
+    "label": "Monthly payment",
+    "keys": [
+     [
+      "pay21",
+      980
+     ],
+     [
+      "pay26",
+      2225
+     ]
+    ],
+    "suffix": "/mo",
+    "y": 330,
+    "tone": "ink",
+    "dur": 1.4
+   },
+   {
+    "kind": "pill",
+    "on": "p21",
+    "off": "now",
+    "text": "2021: $303,900 at 2.65%",
+    "fill": [
+     255,
+     255,
+     255
+    ],
+    "size": 38,
+    "y": 520
+   },
+   {
+    "kind": "pill",
+    "on": "now",
+    "off": "dead",
+    "text": "Today: $409,400 at 7.21%",
+    "fill": [
+     200,
+     60,
+     50
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 38,
+    "y": 520
+   },
+   {
+    "kind": "bubble",
+    "on": "dead",
+    "off": "pick",
+    "at": "you",
+    "text": "So real estate is dead?",
+    "above": 560,
+    "dx": 120
+   },
+   {
+    "kind": "title",
+    "on": "pick",
+    "text": "Not dead. *Pickier.*"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "voice": "It's not twenty twenty-one anymore. And your mortgage *knows* it.",
+     "do": [
+      "sub~knows"
+     ],
+     "pause": 0.15
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "voice": "Early twenty twenty-one: the typical home sold for about *three* hundred four thousand dollars.",
+     "do": [
+      "p21~three"
+     ]
+    },
+    {
+     "voice": "Rates hit a record low, two point six five percent. Twenty percent down, the payment was about *nine* eighty a month.",
+     "do": [
+      "pay21~nine"
+     ]
+    },
+    {
+     "voice": "Today, the typical home is about *four* hundred nine thousand. Rates, around seven point two.",
+     "do": [
+      "now~four"
+     ]
+    },
+    {
+     "voice": "That payment? About *twenty-two* twenty-five a month. More than double.",
+     "do": [
+      "pay26~twenty-two"
+     ]
+    },
+    {
+     "voice": "So is real estate *dead*?",
+     "do": [
+      "dead~dead"
+     ],
+     "pause": 0.2
+    },
+    {
+     "voice": "No. It's *pickier*. At seven percent, most listings don't cash flow. A few still do.",
+     "do": [
+      "pick~pickier"
+     ],
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "end": true,
+   "lines": [
+    {
+     "voice": "DealCaddie maps cash flow on every listing, so you find the few that still work. We read the green. You take the shot."
+    }
+   ]
+  }
+ ],
+ "caption": "It's not 2021 anymore.\n\nJan 2021: median existing home $303,900, 30-yr rate at a record low 2.65%. With 20% down, principal & interest \u2248 $980/mo.\n\nNov 2026: median $409,400, rate about 7.21%. Same 20% down \u2248 $2,225/mo. More than double.\n\nSo is real estate dead? Not dead. Pickier. At 7%, most listings don't cash flow. A few still do. The job now is finding them.\n\nWould you buy a rental at 7%? Tell us below \ud83d\udc47\n\nSources: NAR existing-home sales (Jan 2021, Nov 2026), Freddie Mac PMMS. Example math, principal & interest only, excludes taxes/insurance. Not financial advice.\n\n#realestateinvesting #housingmarket #mortgagerates #rentalproperty #cashflow",
+ "style": "cartoon",
+ "voice_speed": 1.22
+}
