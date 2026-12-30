@@ -38,7 +38,7 @@
     "moves": [
      {
       "on": "refi",
-      "x": 1000,
+      "x": 880,
       "dur": 1.0,
       "face": -1
      },
@@ -79,7 +79,7 @@
     "at": "pal",
     "text": "Just refi when rates drop!",
     "above": 560,
-    "dx": -150
+    "dx": -230
    },
    {
     "kind": "counter",

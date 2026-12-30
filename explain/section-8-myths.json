@@ -16,7 +16,7 @@
    {
     "id": "you",
     "kind": "person",
-    "x": 150,
+    "x": 120,
     "shirt": [
      10,
      90,
@@ -27,14 +27,14 @@
    {
     "id": "ha",
     "kind": "tower",
-    "x": 965,
-    "size": 380,
+    "x": 905,
+    "size": 360,
     "text": "HOUSING AUTHORITY"
    },
    {
     "id": "insp",
     "kind": "person",
-    "x": 1260,
+    "x": -160,
     "on": "insp",
     "shirt": [
      90,
@@ -45,13 +45,13 @@
     "moves": [
      {
       "on": "insp",
-      "x": 745,
-      "dur": 1.2,
-      "face": -1
+      "x": 285,
+      "dur": 1.1,
+      "face": 1
      },
      {
       "on": "m4",
-      "x": 1320,
+      "x": -200,
       "dur": 0.9
      }
     ],
