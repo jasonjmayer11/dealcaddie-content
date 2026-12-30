@@ -10,8 +10,8 @@
    {
     "id": "h",
     "kind": "house",
-    "x": 520,
-    "size": 400
+    "x": 500,
+    "size": 360
    },
    {
     "id": "you",
@@ -27,8 +27,8 @@
    {
     "id": "ha",
     "kind": "tower",
-    "x": 930,
-    "size": 420,
+    "x": 965,
+    "size": 380,
     "text": "HOUSING AUTHORITY"
    },
    {
@@ -45,13 +45,13 @@
     "moves": [
      {
       "on": "insp",
-      "x": 700,
+      "x": 745,
       "dur": 1.2,
       "face": -1
      },
      {
-      "on": "law",
-      "x": 1300,
+      "on": "m4",
+      "x": 1320,
       "dur": 0.9
      }
     ],
@@ -76,7 +76,7 @@
     "kind": "pill",
     "on": "m1",
     "off": "m2",
-    "text": "Myth: they set your rent",
+    "text": "Myth: the government sets your rent",
     "fill": [
      200,
      60,
@@ -88,26 +88,26 @@
      255
     ],
     "size": 38,
-    "y": 330
+    "y": 320
    },
    {
     "kind": "pill",
     "on": "r1",
     "off": "m2",
-    "text": "You set it \u00b7 must be reasonable for the area",
+    "text": "You set it \u00b7 reasonable for the area",
     "fill": [
      255,
      255,
      255
     ],
-    "size": 34,
-    "y": 450
+    "size": 36,
+    "y": 480
    },
    {
     "kind": "pill",
     "on": "m2",
     "off": "m3",
-    "text": "Myth: you can't screen",
+    "text": "Myth: you can't screen tenants",
     "fill": [
      200,
      60,
@@ -119,20 +119,56 @@
      255
     ],
     "size": 38,
-    "y": 330
+    "y": 320
    },
    {
     "kind": "pill",
     "on": "r2",
-    "off": "m3",
-    "text": "Same screening rules as every applicant",
+    "off": "cr",
+    "text": "You can \u00b7 same process for everyone",
     "fill": [
      255,
      255,
      255
     ],
-    "size": 34,
-    "y": 450
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "pill",
+    "on": "cr",
+    "off": "inc",
+    "text": "Some states limit credit checks",
+    "fill": [
+     201,
+     168,
+     76
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
+   },
+   {
+    "kind": "pill",
+    "on": "inc",
+    "off": "m3",
+    "text": "Income rules count only their share",
+    "fill": [
+     201,
+     168,
+     76
+    ],
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 36,
+    "y": 480
    },
    {
     "kind": "pill",
@@ -150,20 +186,20 @@
      255
     ],
     "size": 38,
-    "y": 330
+    "y": 320
    },
    {
     "kind": "pill",
     "on": "pay",
-    "off": "m4",
+    "off": "insp",
     "text": "Their share comes straight to you",
     "fill": [
      255,
      255,
      255
     ],
-    "size": 34,
-    "y": 450
+    "size": 36,
+    "y": 480
    },
    {
     "kind": "pill",
@@ -180,8 +216,8 @@
      255,
      255
     ],
-    "size": 34,
-    "y": 560
+    "size": 36,
+    "y": 480
    },
    {
     "kind": "pill",
@@ -199,7 +235,7 @@
      255
     ],
     "size": 38,
-    "y": 330
+    "y": 320
    },
    {
     "kind": "pill",
@@ -216,8 +252,8 @@
      255,
      255
     ],
-    "size": 34,
-    "y": 450
+    "size": 36,
+    "y": 480
    },
    {
     "kind": "title",
@@ -235,51 +271,75 @@
      "do": [
       "sub~wrong"
      ],
-     "pause": 0.15
+     "pause": 0.3
     }
    ]
   },
   {
    "lines": [
     {
-     "voice": "*Myth* one: the government sets your rent.",
+     "voice": "Myth number one: the government sets your rent.",
      "do": [
       "m1~myth"
      ]
     },
     {
-     "voice": "*Reality*: you set it. It just has to be reasonable for the area and fit the voucher limit.",
+     "voice": "Not really. *You* set it.",
      "do": [
-      "r1~reality"
+      "r1~you"
      ]
     },
     {
-     "voice": "Myth *two*: you can't screen tenants.",
+     "voice": "It just has to be reasonable for the area, and fit the voucher limit.",
+     "pause": 0.5
+    },
+    {
+     "voice": "Myth number *two*: you can't screen tenants.",
      "do": [
       "m2~two"
      ]
     },
     {
-     "voice": "Reality: you can use your normal *criteria*. Same rules for every applicant.",
+     "voice": "You can. Rental history, references, the same process for everyone.",
      "do": [
-      "r2~criteria"
+      "r2~you"
+     ],
+     "pause": 0.3
+    },
+    {
+     "voice": "But some states, like California and *Colorado*, limit how you use a voucher holder's credit history.",
+     "do": [
+      "cr~colorado"
      ]
     },
     {
-     "voice": "Myth *three*: the check never shows up.",
+     "voice": "And income minimums only count *their* share of the rent.",
+     "do": [
+      "inc~their"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "Myth number *three*: the check never shows up.",
      "do": [
       "m3~three"
      ]
     },
     {
-     "voice": "Reality: the housing authority's *share* comes straight to you. But fail an *inspection*, and payments can pause until it's fixed.",
+     "voice": "Actually, the housing authority pays its *share* straight to you.",
      "do": [
-      "pay~share",
-      "insp~inspection"
+      "pay~share"
      ]
     },
     {
-     "voice": "Myth *four*: you can just say no.",
+     "voice": "But fail an *inspection*, and payments can pause until it's fixed.",
+     "do": [
+      "insp~inspection"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "Myth number *four*: you can just say no.",
      "do": [
       "m4~four"
      ]
@@ -288,14 +348,15 @@
      "voice": "In many states and cities, turning someone away for using a voucher is *illegal*.",
      "do": [
       "law~illegal"
-     ]
+     ],
+     "pause": 0.5
     },
     {
-     "voice": "Know the rules. *Then* run the numbers.",
+     "voice": "Know your local rules. *Then* run the numbers.",
      "do": [
       "tt~then"
      ],
-     "pause": 0.25
+     "pause": 0.4
     }
    ]
   },
@@ -308,7 +369,8 @@
    ]
   }
  ],
- "caption": "Section 8: 4 myths landlords believe.\n\n1. \"They set your rent.\" You set it. It has to be reasonable for the area and fit the housing authority's payment standard (usually 90\u2013110% of HUD's Fair Market Rent).\n2. \"You can't screen.\" You can use your normal screening criteria, applied the same way to every applicant.\n3. \"The check never shows up.\" The housing authority pays its share directly to you. Fail an inspection and payments can pause until repairs are done.\n4. \"You can just say no.\" Many states and cities have source-of-income laws that make refusing voucher holders illegal.\n\nLandlords: has Section 8 worked for you or not? Tell us below \ud83d\udc47\n\nRules vary by housing authority and location. Not legal or financial advice.\n\n#section8 #realestateinvesting #landlord #rentalproperty",
+ "caption": "Section 8: 4 myths landlords believe.\n\n1. \"The government sets your rent.\" You set it. It has to be reasonable for the area and fit the housing authority's payment standard (usually 90\u2013110% of HUD's Fair Market Rent).\n2. \"You can't screen.\" You can check rental history and references, using the same process for every applicant. But some states limit credit checks for voucher holders. In Colorado, a landlord can't consider a voucher holder's credit history. In California, you can't deny over credit without letting them show other proof they can pay. And in both, income minimums apply only to the tenant's share of the rent.\n3. \"The check never shows up.\" The housing authority pays its share directly to you. Fail an inspection and payments can pause until repairs are done.\n4. \"You can just say no.\" Many states and cities have source-of-income laws that make refusing voucher holders illegal.\n\nLandlords: has Section 8 worked for you or not? Tell us below \ud83d\udc47\n\nRules vary by state, city and housing authority. Check yours. Not legal or financial advice.\n\n#section8 #realestateinvesting #landlord #rentalproperty",
  "style": "cartoon",
- "voice_speed": 1.22
+ "voice_speed": 1.06,
+ "beat": 0.32
 }

@@ -78,7 +78,7 @@
      ]
     ],
     "suffix": "/mo",
-    "y": 330,
+    "y": 320,
     "tone": "ink",
     "dur": 1.4,
     "w": 900
@@ -94,7 +94,7 @@
      255
     ],
     "size": 38,
-    "y": 520
+    "y": 480
    },
    {
     "kind": "pill",
@@ -112,7 +112,7 @@
      255
     ],
     "size": 38,
-    "y": 520
+    "y": 480
    },
    {
     "kind": "bubble",
@@ -121,7 +121,7 @@
     "at": "you",
     "text": "So real estate is dead?",
     "above": 560,
-    "dx": 120
+    "dx": 130
    },
    {
     "kind": "title",
@@ -134,53 +134,73 @@
   {
    "lines": [
     {
-     "voice": "It's not twenty twenty-one anymore. And your mortgage *knows* it.",
+     "voice": "It's not {twenty twenty-one|2021} anymore. And your mortgage *knows* it.",
      "do": [
       "sub~knows"
      ],
-     "pause": 0.15
+     "pause": 0.3
     }
    ]
   },
   {
    "lines": [
     {
-     "voice": "Early twenty twenty-one: the typical home sold for about *three* hundred four thousand dollars.",
+     "voice": "Rewind to early {twenty twenty-one|2021}.",
+     "pause": 0.15
+    },
+    {
+     "voice": "The typical home? About {three hundred four thousand dollars|$304K}.",
      "do": [
-      "p21~three"
+      "p21~304"
      ]
     },
     {
-     "voice": "Rates hit a record low, two point six five percent. Twenty percent down, the payment was about *nine* eighty a month.",
+     "voice": "Rates hit a record low. {Two point six five percent|2.65%}."
+    },
+    {
+     "voice": "Put twenty percent down, and your payment was about {nine hundred eighty bucks|$980} a month.",
      "do": [
-      "pay21~nine"
+      "pay21~980"
+     ],
+     "pause": 0.55
+    },
+    {
+     "voice": "Now? The typical home is about {four hundred nine thousand|$409K}.",
+     "do": [
+      "now~now"
      ]
     },
     {
-     "voice": "Today, the typical home is about *four* hundred nine thousand. Rates, around seven point two.",
+     "voice": "And rates are around {seven point two percent|7.2%}.",
+     "pause": 0.2
+    },
+    {
+     "voice": "That same payment? {Twenty-two twenty-five|$2,225} a month.",
      "do": [
-      "now~four"
+      "pay26~2,225"
      ]
     },
     {
-     "voice": "That payment? About *twenty-two* twenty-five a month. More than double.",
-     "do": [
-      "pay26~twenty-two"
-     ]
+     "voice": "More than *double*.",
+     "pause": 0.6
     },
     {
-     "voice": "So is real estate *dead*?",
+     "voice": "So, is real estate *dead*?",
      "do": [
       "dead~dead"
      ],
-     "pause": 0.8
+     "pause": 0.9
     },
     {
-     "voice": "No. It's *pickier*. At seven percent, most listings don't cash flow. A few still do.",
+     "voice": "Nope. It just got *pickier*.",
      "do": [
       "pick~pickier"
      ],
-     "pause": 0.25
+     "pause": 0.2
+    },
+    {
+     "voice": "At seven percent, most listings don't cash flow. But a few still do.",
+     "pause": 0.4
     }
    ]
   },
@@ -195,5 +215,6 @@
  ],
  "caption": "It's not 2021 anymore.\n\nJan 2021: median existing home $303,900, 30-yr rate at a record low 2.65%. With 20% down, principal & interest \u2248 $980/mo.\n\nNov 2026: median $409,400, rate about 7.21%. Same 20% down \u2248 $2,225/mo. More than double.\n\nSo is real estate dead? Not dead. Pickier. At 7%, most listings don't cash flow. A few still do. The job now is finding them.\n\nWould you buy a rental at 7%? Tell us below \ud83d\udc47\n\nSources: NAR existing-home sales (Jan 2021, Nov 2026), Freddie Mac PMMS. Example math, principal & interest only, excludes taxes/insurance. Not financial advice.\n\n#realestateinvesting #housingmarket #mortgagerates #rentalproperty #cashflow",
  "style": "cartoon",
- "voice_speed": 1.22
+ "voice_speed": 1.06,
+ "beat": 0.32
 }

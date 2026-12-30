@@ -38,14 +38,14 @@
     "moves": [
      {
       "on": "refi",
-      "x": 880,
-      "dur": 1.1,
+      "x": 1000,
+      "dur": 1.0,
       "face": -1
      },
      {
-      "on": "fall",
-      "x": 1300,
-      "dur": 0.9
+      "on": "math",
+      "x": 1320,
+      "dur": 0.8
      }
     ],
     "hook": false
@@ -55,7 +55,7 @@
     "kind": "bank",
     "x": 930,
     "size": 360,
-    "on": "math"
+    "on": "wait"
    }
   ],
   "flights": [
@@ -75,16 +75,16 @@
    {
     "kind": "bubble",
     "on": "refi",
-    "off": "fall",
+    "off": "math",
     "at": "pal",
     "text": "Just refi when rates drop!",
     "above": 560,
-    "dx": -80
+    "dx": -150
    },
    {
     "kind": "counter",
     "on": "math",
-    "off": "rule",
+    "off": "wait",
     "label": "Cash flow at today's rate",
     "keys": [
      [
@@ -97,14 +97,14 @@
      ]
     ],
     "suffix": "/mo",
-    "y": 330,
+    "y": 320,
     "tone": "bad",
     "w": 900
    },
    {
     "kind": "pill",
     "on": "fall",
-    "off": "rule",
+    "off": "wait",
     "text": "Nobody knows when rates drop",
     "fill": [
      64,
@@ -117,7 +117,7 @@
      255
     ],
     "size": 36,
-    "y": 500
+    "y": 480
    },
    {
     "kind": "counter",
@@ -135,7 +135,7 @@
      ]
     ],
     "prefix": "\u2212",
-    "y": 610,
+    "y": 320,
     "tone": "bad",
     "dur": 1.6,
     "w": 900
@@ -151,7 +151,7 @@
      255
     ],
     "size": 36,
-    "y": 790
+    "y": 480
    },
    {
     "kind": "title",
@@ -168,50 +168,73 @@
      "do": [
       "sub~heard"
      ],
-     "pause": 0.15
+     "pause": 0.3
     }
    ]
   },
   {
    "lines": [
     {
-     "voice": "The pitch: buy now at seven percent, then *refinance* when rates drop.",
+     "voice": "The idea? Buy now, at around seven percent."
+    },
+    {
+     "voice": "Then *refinance* when rates drop.",
      "do": [
       "refi~refinance"
      ],
-     "pause": 0.6
+     "pause": 0.7
     },
     {
-     "voice": "Here's the *math*. Example: this rental runs *minus* three hundred a month at today's rate.",
+     "voice": "Sounds smart. But let's do the *math*.",
      "do": [
-      "math~math",
-      "minus~minus"
-     ]
+      "math~math"
+     ],
+     "pause": 0.3
     },
     {
-     "voice": "You're betting rates will *fall*. Nobody knows when, or if.",
+     "voice": "Say this rental runs {minus three hundred dollars|\u2212$300} a month, at today's rate.",
+     "do": [
+      "minus~300"
+     ],
+     "pause": 0.3
+    },
+    {
+     "voice": "Now you're betting rates will *fall*.",
      "do": [
       "fall~fall"
      ]
     },
     {
-     "voice": "Wait two years, and that's over *seven* thousand dollars out of pocket.",
-     "do": [
-      "wait~seven"
-     ]
+     "voice": "Nobody knows when. Or if.",
+     "pause": 0.5
     },
     {
-     "voice": "And refinancing isn't free. You pay closing *costs* again.",
+     "voice": "Wait two years? That's over {seven thousand dollars|$7,200} out of your pocket.",
+     "do": [
+      "wait~7,200"
+     ],
+     "pause": 0.4
+    },
+    {
+     "voice": "And refinancing isn't free. You pay closing *costs*, again.",
      "do": [
       "costs~costs"
+     ],
+     "pause": 0.5
+    },
+    {
+     "voice": "So here's the safer rule.",
+     "pause": 0.3
+    },
+    {
+     "voice": "Buy it only if it works at *today's* rate.",
+     "do": [
+      "rule~today's"
      ]
     },
     {
-     "voice": "The safer rule: buy it if it works at *today's* rate. A lower rate later is a bonus.",
-     "do": [
-      "rule~today's"
-     ],
-     "pause": 0.25
+     "voice": "A lower rate later? That's a bonus. Not the plan.",
+     "pause": 0.4
     }
    ]
   },
@@ -226,5 +249,6 @@
  ],
  "caption": "\"Marry the house, date the rate.\" Here's the part nobody mentions.\n\nThe plan: buy at ~7%, refinance when rates drop.\n\nExample: the rental runs \u2212$300/mo at today's rate. If rates take two years to drop, that's $7,200 out of pocket. Then the refi has its own closing costs. And nobody knows when, or if, rates fall.\n\nSafer rule: buy it if it works at today's rate. A lower rate later is a bonus, not the plan.\n\nGood advice or a trap? Fight about it in the comments \ud83d\udc47\n\nExample numbers, not a rate prediction. Not financial advice.\n\n#realestateinvesting #mortgagerates #refinance #rentalproperty #cashflow",
  "style": "cartoon",
- "voice_speed": 1.22
+ "voice_speed": 1.06,
+ "beat": 0.32
 }
