@@ -125,25 +125,14 @@
    },
    {
     "kind": "title",
-    "on": "tt",
+    "on": "lev",
+    "off": "tt",
     "text": "Buyers have *leverage.*"
    },
    {
-    "kind": "pill",
+    "kind": "title",
     "on": "tt",
-    "text": "Know your max offer first",
-    "fill": [
-     3,
-     144,
-     58
-    ],
-    "color": [
-     255,
-     255,
-     255
-    ],
-    "size": 36,
-    "y": 500
+    "text": "Know your *max offer* first."
    }
   ]
  },
