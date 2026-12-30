@@ -80,7 +80,8 @@
     "suffix": "/mo",
     "y": 330,
     "tone": "ink",
-    "dur": 1.4
+    "dur": 1.4,
+    "w": 900
    },
    {
     "kind": "pill",
@@ -172,7 +173,7 @@
      "do": [
       "dead~dead"
      ],
-     "pause": 0.2
+     "pause": 0.8
     },
     {
      "voice": "No. It's *pickier*. At seven percent, most listings don't cash flow. A few still do.",

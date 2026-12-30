@@ -43,7 +43,7 @@
       "face": -1
      },
      {
-      "on": "math",
+      "on": "fall",
       "x": 1300,
       "dur": 0.9
      }
@@ -75,7 +75,7 @@
    {
     "kind": "bubble",
     "on": "refi",
-    "off": "math",
+    "off": "fall",
     "at": "pal",
     "text": "Just refi when rates drop!",
     "above": 560,
@@ -98,7 +98,8 @@
     ],
     "suffix": "/mo",
     "y": 330,
-    "tone": "bad"
+    "tone": "bad",
+    "w": 900
    },
    {
     "kind": "pill",
@@ -136,7 +137,8 @@
     "prefix": "\u2212",
     "y": 610,
     "tone": "bad",
-    "dur": 1.6
+    "dur": 1.6,
+    "w": 900
    },
    {
     "kind": "pill",
@@ -176,7 +178,8 @@
      "voice": "The pitch: buy now at seven percent, then *refinance* when rates drop.",
      "do": [
       "refi~refinance"
-     ]
+     ],
+     "pause": 0.6
     },
     {
      "voice": "Here's the *math*. Example: this rental runs *minus* three hundred a month at today's rate.",
